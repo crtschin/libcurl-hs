@@ -39,16 +39,17 @@ import qualified HsBindgen.Runtime.HasBaseForeignType
 import qualified HsBindgen.Runtime.HasCField
 import qualified HsBindgen.Runtime.Prelude
 import qualified HsBindgen.Runtime.SizedByteArray
+import qualified Prelude as P
 import qualified Text.Read
 import Data.Bits (FiniteBits)
 import Data.Void (Void)
-import GHC.Prim ((*#), (+#))
+import GHC.Exts ((*#), (+#))
 import HsBindgen.Runtime.TypeEquality (TyEq)
 import Prelude ((<*>), (>>), Bounded, Enum, Eq, IO, Int, Integral, Num, Ord, Read, Real, Show, pure, showsPrec)
 
 {-| __C declaration:__ @__fd_mask@
 
-    __defined at:__ @sys\/select.h:49:18@
+    __defined at:__ @sys\/select.h 49:18@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -72,7 +73,7 @@ instance HsBindgen.Runtime.HasCField.HasCField C__Fd_mask "un_C__Fd_mask" where
 
 {-| __C declaration:__ @struct fd_set@
 
-    __defined at:__ @sys\/select.h:59:9@
+    __defined at:__ @sys\/select.h 59:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -80,7 +81,7 @@ data Fd_set = Fd_set
   { fd_set___fds_bits :: (HsBindgen.Runtime.ConstantArray.ConstantArray 16) C__Fd_mask
     {- ^ __C declaration:__ @__fds_bits@
 
-         __defined at:__ @sys\/select.h:67:15@
+         __defined at:__ @sys\/select.h 67:15@
 
          __exported by:__ @curl\/curl.h@
     -}
@@ -120,7 +121,7 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Fd_set) "fd_set___fd
 
 {-| __C declaration:__ @CURL_SOCKET_BAD@
 
-    __defined at:__ @curl\/curl.h:145:9@
+    __defined at:__ @curl\/curl.h 145:9@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
@@ -129,7 +130,7 @@ cURL_SOCKET_BAD = C.negate (1 :: FC.CInt)
 
 {-| __C declaration:__ @CURLM@
 
-    __defined at:__ @multi.h:57:14@
+    __defined at:__ @multi.h 57:14@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -137,7 +138,7 @@ data CURLM
 
 {-| __C declaration:__ @enum CURLMcode@
 
-    __defined at:__ @multi.h:59:9@
+    __defined at:__ @multi.h 59:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -224,7 +225,7 @@ instance Read CURLMcode where
 
 {-| __C declaration:__ @CURLM_CALL_MULTI_PERFORM@
 
-    __defined at:__ @multi.h:60:3@
+    __defined at:__ @multi.h 60:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -233,7 +234,7 @@ pattern CURLM_CALL_MULTI_PERFORM = CURLMcode (-1)
 
 {-| __C declaration:__ @CURLM_OK@
 
-    __defined at:__ @multi.h:62:3@
+    __defined at:__ @multi.h 62:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -242,7 +243,7 @@ pattern CURLM_OK = CURLMcode 0
 
 {-| __C declaration:__ @CURLM_BAD_HANDLE@
 
-    __defined at:__ @multi.h:63:3@
+    __defined at:__ @multi.h 63:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -251,7 +252,7 @@ pattern CURLM_BAD_HANDLE = CURLMcode 1
 
 {-| __C declaration:__ @CURLM_BAD_EASY_HANDLE@
 
-    __defined at:__ @multi.h:64:3@
+    __defined at:__ @multi.h 64:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -260,7 +261,7 @@ pattern CURLM_BAD_EASY_HANDLE = CURLMcode 2
 
 {-| __C declaration:__ @CURLM_OUT_OF_MEMORY@
 
-    __defined at:__ @multi.h:65:3@
+    __defined at:__ @multi.h 65:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -269,7 +270,7 @@ pattern CURLM_OUT_OF_MEMORY = CURLMcode 3
 
 {-| __C declaration:__ @CURLM_INTERNAL_ERROR@
 
-    __defined at:__ @multi.h:66:3@
+    __defined at:__ @multi.h 66:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -278,7 +279,7 @@ pattern CURLM_INTERNAL_ERROR = CURLMcode 4
 
 {-| __C declaration:__ @CURLM_BAD_SOCKET@
 
-    __defined at:__ @multi.h:67:3@
+    __defined at:__ @multi.h 67:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -287,7 +288,7 @@ pattern CURLM_BAD_SOCKET = CURLMcode 5
 
 {-| __C declaration:__ @CURLM_UNKNOWN_OPTION@
 
-    __defined at:__ @multi.h:68:3@
+    __defined at:__ @multi.h 68:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -296,7 +297,7 @@ pattern CURLM_UNKNOWN_OPTION = CURLMcode 6
 
 {-| __C declaration:__ @CURLM_ADDED_ALREADY@
 
-    __defined at:__ @multi.h:69:3@
+    __defined at:__ @multi.h 69:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -305,7 +306,7 @@ pattern CURLM_ADDED_ALREADY = CURLMcode 7
 
 {-| __C declaration:__ @CURLM_RECURSIVE_API_CALL@
 
-    __defined at:__ @multi.h:71:3@
+    __defined at:__ @multi.h 71:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -314,7 +315,7 @@ pattern CURLM_RECURSIVE_API_CALL = CURLMcode 8
 
 {-| __C declaration:__ @CURLM_WAKEUP_FAILURE@
 
-    __defined at:__ @multi.h:73:3@
+    __defined at:__ @multi.h 73:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -323,7 +324,7 @@ pattern CURLM_WAKEUP_FAILURE = CURLMcode 9
 
 {-| __C declaration:__ @CURLM_BAD_FUNCTION_ARGUMENT@
 
-    __defined at:__ @multi.h:74:3@
+    __defined at:__ @multi.h 74:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -332,7 +333,7 @@ pattern CURLM_BAD_FUNCTION_ARGUMENT = CURLMcode 10
 
 {-| __C declaration:__ @CURLM_ABORTED_BY_CALLBACK@
 
-    __defined at:__ @multi.h:75:3@
+    __defined at:__ @multi.h 75:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -341,7 +342,7 @@ pattern CURLM_ABORTED_BY_CALLBACK = CURLMcode 11
 
 {-| __C declaration:__ @CURLM_UNRECOVERABLE_POLL@
 
-    __defined at:__ @multi.h:76:3@
+    __defined at:__ @multi.h 76:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -350,7 +351,7 @@ pattern CURLM_UNRECOVERABLE_POLL = CURLMcode 12
 
 {-| __C declaration:__ @CURLM_LAST@
 
-    __defined at:__ @multi.h:77:3@
+    __defined at:__ @multi.h 77:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -359,7 +360,7 @@ pattern CURLM_LAST = CURLMcode 13
 
 {-| __C declaration:__ @CURLPIPE_NOTHING@
 
-    __defined at:__ @multi.h:86:9@
+    __defined at:__ @multi.h 86:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -368,7 +369,7 @@ cURLPIPE_NOTHING = (0 :: FC.CLong)
 
 {-| __C declaration:__ @CURLPIPE_HTTP1@
 
-    __defined at:__ @multi.h:87:9@
+    __defined at:__ @multi.h 87:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -377,7 +378,7 @@ cURLPIPE_HTTP1 = (1 :: FC.CLong)
 
 {-| __C declaration:__ @CURLPIPE_MULTIPLEX@
 
-    __defined at:__ @multi.h:88:9@
+    __defined at:__ @multi.h 88:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -386,7 +387,7 @@ cURLPIPE_MULTIPLEX = (2 :: FC.CLong)
 
 {-| __C declaration:__ @enum CURLMSG@
 
-    __defined at:__ @multi.h:90:9@
+    __defined at:__ @multi.h 90:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -461,7 +462,7 @@ instance Read CURLMSG where
 
 {-| __C declaration:__ @CURLMSG_NONE@
 
-    __defined at:__ @multi.h:91:3@
+    __defined at:__ @multi.h 91:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -470,7 +471,7 @@ pattern CURLMSG_NONE = CURLMSG 0
 
 {-| __C declaration:__ @CURLMSG_DONE@
 
-    __defined at:__ @multi.h:92:3@
+    __defined at:__ @multi.h 92:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -479,7 +480,7 @@ pattern CURLMSG_DONE = CURLMSG 1
 
 {-| __C declaration:__ @CURLMSG_LAST@
 
-    __defined at:__ @multi.h:94:3@
+    __defined at:__ @multi.h 94:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -488,7 +489,7 @@ pattern CURLMSG_LAST = CURLMSG 2
 
 {-| __C declaration:__ @union \@CURLMsg_data@
 
-    __defined at:__ @multi.h:100:3@
+    __defined at:__ @multi.h 100:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -506,7 +507,7 @@ deriving via (HsBindgen.Runtime.SizedByteArray.SizedByteArray 8) 8 instance Data
 
 __C declaration:__ @whatever@
 
-__defined at:__ @multi.h:101:11@
+__defined at:__ @multi.h 101:11@
 
 __exported by:__ @curl\/curl.h@
 -}
@@ -533,7 +534,7 @@ set_cURLMsg_data_whatever =
 
 __C declaration:__ @result@
 
-__defined at:__ @multi.h:102:14@
+__defined at:__ @multi.h 102:14@
 
 __exported by:__ @curl\/curl.h@
 -}
@@ -582,7 +583,7 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType CURLMsg_data) "cURLM
 
 {-| __C declaration:__ @struct CURLMsg@
 
-    __defined at:__ @multi.h:97:8@
+    __defined at:__ @multi.h 97:8@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -590,21 +591,21 @@ data CURLMsg = CURLMsg
   { cURLMsg_msg :: CURLMSG
     {- ^ __C declaration:__ @msg@
 
-         __defined at:__ @multi.h:98:11@
+         __defined at:__ @multi.h 98:11@
 
          __exported by:__ @curl\/curl.h@
     -}
   , cURLMsg_easy_handle :: Ptr.Ptr Generated.Curl.Curl.CURL
     {- ^ __C declaration:__ @easy_handle@
 
-         __defined at:__ @multi.h:99:9@
+         __defined at:__ @multi.h 99:9@
 
          __exported by:__ @curl\/curl.h@
     -}
   , cURLMsg_data :: CURLMsg_data
     {- ^ __C declaration:__ @data@
 
-         __defined at:__ @multi.h:103:5@
+         __defined at:__ @multi.h 103:5@
 
          __exported by:__ @curl\/curl.h@
     -}
@@ -671,7 +672,7 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType CURLMsg) "cURLMsg_da
 
 {-| __C declaration:__ @CURL_WAIT_POLLIN@
 
-    __defined at:__ @multi.h:110:9@
+    __defined at:__ @multi.h 110:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -680,7 +681,7 @@ cURL_WAIT_POLLIN = (1 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_WAIT_POLLPRI@
 
-    __defined at:__ @multi.h:111:9@
+    __defined at:__ @multi.h 111:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -689,7 +690,7 @@ cURL_WAIT_POLLPRI = (2 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_WAIT_POLLOUT@
 
-    __defined at:__ @multi.h:112:9@
+    __defined at:__ @multi.h 112:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -698,7 +699,7 @@ cURL_WAIT_POLLOUT = (4 :: FC.CInt)
 
 {-| __C declaration:__ @struct curl_waitfd@
 
-    __defined at:__ @multi.h:114:8@
+    __defined at:__ @multi.h 114:8@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -706,21 +707,21 @@ data Curl_waitfd = Curl_waitfd
   { curl_waitfd_fd :: Generated.Curl.Curl.Curl_socket_t
     {- ^ __C declaration:__ @fd@
 
-         __defined at:__ @multi.h:115:17@
+         __defined at:__ @multi.h 115:17@
 
          __exported by:__ @curl\/curl.h@
     -}
   , curl_waitfd_events :: FC.CShort
     {- ^ __C declaration:__ @events@
 
-         __defined at:__ @multi.h:116:9@
+         __defined at:__ @multi.h 116:9@
 
          __exported by:__ @curl\/curl.h@
     -}
   , curl_waitfd_revents :: FC.CShort
     {- ^ __C declaration:__ @revents@
 
-         __defined at:__ @multi.h:117:9@
+         __defined at:__ @multi.h 117:9@
 
          __exported by:__ @curl\/curl.h@
     -}
@@ -854,7 +855,7 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_waitfd) "curl_w
 
 {-| __C declaration:__ @CURL_POLL_NONE@
 
-    __defined at:__ @multi.h:283:9@
+    __defined at:__ @multi.h 283:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -863,7 +864,7 @@ cURL_POLL_NONE = (0 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_POLL_IN@
 
-    __defined at:__ @multi.h:284:9@
+    __defined at:__ @multi.h 284:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -872,7 +873,7 @@ cURL_POLL_IN = (1 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_POLL_OUT@
 
-    __defined at:__ @multi.h:285:9@
+    __defined at:__ @multi.h 285:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -881,7 +882,7 @@ cURL_POLL_OUT = (2 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_POLL_INOUT@
 
-    __defined at:__ @multi.h:286:9@
+    __defined at:__ @multi.h 286:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -890,7 +891,7 @@ cURL_POLL_INOUT = (3 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_POLL_REMOVE@
 
-    __defined at:__ @multi.h:287:9@
+    __defined at:__ @multi.h 287:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -899,7 +900,7 @@ cURL_POLL_REMOVE = (4 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_SOCKET_TIMEOUT@
 
-    __defined at:__ @multi.h:289:9@
+    __defined at:__ @multi.h 289:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -908,7 +909,7 @@ cURL_SOCKET_TIMEOUT = cURL_SOCKET_BAD
 
 {-| __C declaration:__ @CURL_CSELECT_IN@
 
-    __defined at:__ @multi.h:291:9@
+    __defined at:__ @multi.h 291:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -917,7 +918,7 @@ cURL_CSELECT_IN = (1 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_CSELECT_OUT@
 
-    __defined at:__ @multi.h:292:9@
+    __defined at:__ @multi.h 292:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -926,7 +927,7 @@ cURL_CSELECT_OUT = (2 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_CSELECT_ERR@
 
-    __defined at:__ @multi.h:293:9@
+    __defined at:__ @multi.h 293:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -937,54 +938,68 @@ cURL_CSELECT_ERR = (4 :: FC.CInt)
 
 __C declaration:__ @curl_socket_callback@
 
-__defined at:__ @multi.h:295:15@
+__defined at:__ @multi.h 295:15@
 
 __exported by:__ @curl\/curl.h@
 -}
-newtype Curl_socket_callback_Deref = Curl_socket_callback_Deref
-  { un_Curl_socket_callback_Deref :: (Ptr.Ptr Generated.Curl.Curl.CURL) -> Generated.Curl.Curl.Curl_socket_t -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt
+newtype Curl_socket_callback_Aux = Curl_socket_callback_Aux
+  { un_Curl_socket_callback_Aux :: (Ptr.Ptr Generated.Curl.Curl.CURL) -> Generated.Curl.Curl.Curl_socket_t -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt
   }
   deriving newtype (HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
 
--- __unique:__ @toCurl_socket_callback_Deref@
-foreign import ccall safe "wrapper" hs_bindgen_717ce1c77cc4e341 ::
-     Curl_socket_callback_Deref
-  -> IO (Ptr.FunPtr Curl_socket_callback_Deref)
+foreign import ccall safe "wrapper" hs_bindgen_e3ffbcf379c43a42_base ::
+     ((Ptr.Ptr Void) -> FC.CInt -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt)
+  -> IO (Ptr.FunPtr ((Ptr.Ptr Void) -> FC.CInt -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt))
 
--- __unique:__ @fromCurl_socket_callback_Deref@
-foreign import ccall safe "dynamic" hs_bindgen_14cd48941998d2b5 ::
-     Ptr.FunPtr Curl_socket_callback_Deref
-  -> Curl_socket_callback_Deref
+-- __unique:__ @toCurl_socket_callback_Aux@
+hs_bindgen_e3ffbcf379c43a42 ::
+     Curl_socket_callback_Aux
+  -> IO (Ptr.FunPtr Curl_socket_callback_Aux)
+hs_bindgen_e3ffbcf379c43a42 =
+  \fun0 ->
+    P.fmap HsBindgen.Runtime.HasBaseForeignType.castFunPtrFromBaseForeignType (hs_bindgen_e3ffbcf379c43a42_base (HsBindgen.Runtime.HasBaseForeignType.toBaseForeignType fun0))
 
-instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_socket_callback_Deref where
+foreign import ccall safe "dynamic" hs_bindgen_26e9fc8a44e4fbd2_base ::
+     Ptr.FunPtr ((Ptr.Ptr Void) -> FC.CInt -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt)
+  -> (Ptr.Ptr Void) -> FC.CInt -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt
 
-  toFunPtr = hs_bindgen_717ce1c77cc4e341
+-- __unique:__ @fromCurl_socket_callback_Aux@
+hs_bindgen_26e9fc8a44e4fbd2 ::
+     Ptr.FunPtr Curl_socket_callback_Aux
+  -> Curl_socket_callback_Aux
+hs_bindgen_26e9fc8a44e4fbd2 =
+  \funPtr0 ->
+    HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType (hs_bindgen_26e9fc8a44e4fbd2_base (HsBindgen.Runtime.HasBaseForeignType.castFunPtrToBaseForeignType funPtr0))
 
-instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_socket_callback_Deref where
+instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_socket_callback_Aux where
 
-  fromFunPtr = hs_bindgen_14cd48941998d2b5
+  toFunPtr = hs_bindgen_e3ffbcf379c43a42
 
-instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_socket_callback_Deref) "un_Curl_socket_callback_Deref")
-         ) => GHC.Records.HasField "un_Curl_socket_callback_Deref" (Ptr.Ptr Curl_socket_callback_Deref) (Ptr.Ptr ty) where
+instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_socket_callback_Aux where
+
+  fromFunPtr = hs_bindgen_26e9fc8a44e4fbd2
+
+instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_socket_callback_Aux) "un_Curl_socket_callback_Aux")
+         ) => GHC.Records.HasField "un_Curl_socket_callback_Aux" (Ptr.Ptr Curl_socket_callback_Aux) (Ptr.Ptr ty) where
 
   getField =
-    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_socket_callback_Deref")
+    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_socket_callback_Aux")
 
-instance HsBindgen.Runtime.HasCField.HasCField Curl_socket_callback_Deref "un_Curl_socket_callback_Deref" where
+instance HsBindgen.Runtime.HasCField.HasCField Curl_socket_callback_Aux "un_Curl_socket_callback_Aux" where
 
-  type CFieldType Curl_socket_callback_Deref "un_Curl_socket_callback_Deref" =
+  type CFieldType Curl_socket_callback_Aux "un_Curl_socket_callback_Aux" =
     (Ptr.Ptr Generated.Curl.Curl.CURL) -> Generated.Curl.Curl.Curl_socket_t -> FC.CInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt
 
   offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @curl_socket_callback@
 
-    __defined at:__ @multi.h:295:15@
+    __defined at:__ @multi.h 295:15@
 
     __exported by:__ @curl\/curl.h@
 -}
 newtype Curl_socket_callback = Curl_socket_callback
-  { un_Curl_socket_callback :: Ptr.FunPtr Curl_socket_callback_Deref
+  { un_Curl_socket_callback :: Ptr.FunPtr Curl_socket_callback_Aux
   }
   deriving stock (Eq, Ord, Show)
   deriving newtype (F.Storable, HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
@@ -998,7 +1013,7 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_socket_callback
 instance HsBindgen.Runtime.HasCField.HasCField Curl_socket_callback "un_Curl_socket_callback" where
 
   type CFieldType Curl_socket_callback "un_Curl_socket_callback" =
-    Ptr.FunPtr Curl_socket_callback_Deref
+    Ptr.FunPtr Curl_socket_callback_Aux
 
   offset# = \_ -> \_ -> 0
 
@@ -1006,54 +1021,68 @@ instance HsBindgen.Runtime.HasCField.HasCField Curl_socket_callback "un_Curl_soc
 
 __C declaration:__ @curl_multi_timer_callback@
 
-__defined at:__ @multi.h:312:15@
+__defined at:__ @multi.h 312:15@
 
 __exported by:__ @curl\/curl.h@
 -}
-newtype Curl_multi_timer_callback_Deref = Curl_multi_timer_callback_Deref
-  { un_Curl_multi_timer_callback_Deref :: (Ptr.Ptr CURLM) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt
+newtype Curl_multi_timer_callback_Aux = Curl_multi_timer_callback_Aux
+  { un_Curl_multi_timer_callback_Aux :: (Ptr.Ptr CURLM) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt
   }
   deriving newtype (HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
 
--- __unique:__ @toCurl_multi_timer_callback_Deref@
-foreign import ccall safe "wrapper" hs_bindgen_8504e36e073cb71d ::
-     Curl_multi_timer_callback_Deref
-  -> IO (Ptr.FunPtr Curl_multi_timer_callback_Deref)
+foreign import ccall safe "wrapper" hs_bindgen_c6c5e4ef34ce9551_base ::
+     ((Ptr.Ptr Void) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt)
+  -> IO (Ptr.FunPtr ((Ptr.Ptr Void) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt))
 
--- __unique:__ @fromCurl_multi_timer_callback_Deref@
-foreign import ccall safe "dynamic" hs_bindgen_9da15322060da085 ::
-     Ptr.FunPtr Curl_multi_timer_callback_Deref
-  -> Curl_multi_timer_callback_Deref
+-- __unique:__ @toCurl_multi_timer_callback_Aux@
+hs_bindgen_c6c5e4ef34ce9551 ::
+     Curl_multi_timer_callback_Aux
+  -> IO (Ptr.FunPtr Curl_multi_timer_callback_Aux)
+hs_bindgen_c6c5e4ef34ce9551 =
+  \fun0 ->
+    P.fmap HsBindgen.Runtime.HasBaseForeignType.castFunPtrFromBaseForeignType (hs_bindgen_c6c5e4ef34ce9551_base (HsBindgen.Runtime.HasBaseForeignType.toBaseForeignType fun0))
 
-instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_multi_timer_callback_Deref where
+foreign import ccall safe "dynamic" hs_bindgen_fe42ec3eec82dd7a_base ::
+     Ptr.FunPtr ((Ptr.Ptr Void) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt)
+  -> (Ptr.Ptr Void) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt
 
-  toFunPtr = hs_bindgen_8504e36e073cb71d
+-- __unique:__ @fromCurl_multi_timer_callback_Aux@
+hs_bindgen_fe42ec3eec82dd7a ::
+     Ptr.FunPtr Curl_multi_timer_callback_Aux
+  -> Curl_multi_timer_callback_Aux
+hs_bindgen_fe42ec3eec82dd7a =
+  \funPtr0 ->
+    HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType (hs_bindgen_fe42ec3eec82dd7a_base (HsBindgen.Runtime.HasBaseForeignType.castFunPtrToBaseForeignType funPtr0))
 
-instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_multi_timer_callback_Deref where
+instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_multi_timer_callback_Aux where
 
-  fromFunPtr = hs_bindgen_9da15322060da085
+  toFunPtr = hs_bindgen_c6c5e4ef34ce9551
 
-instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_multi_timer_callback_Deref) "un_Curl_multi_timer_callback_Deref")
-         ) => GHC.Records.HasField "un_Curl_multi_timer_callback_Deref" (Ptr.Ptr Curl_multi_timer_callback_Deref) (Ptr.Ptr ty) where
+instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_multi_timer_callback_Aux where
+
+  fromFunPtr = hs_bindgen_fe42ec3eec82dd7a
+
+instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_multi_timer_callback_Aux) "un_Curl_multi_timer_callback_Aux")
+         ) => GHC.Records.HasField "un_Curl_multi_timer_callback_Aux" (Ptr.Ptr Curl_multi_timer_callback_Aux) (Ptr.Ptr ty) where
 
   getField =
-    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_multi_timer_callback_Deref")
+    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_multi_timer_callback_Aux")
 
-instance HsBindgen.Runtime.HasCField.HasCField Curl_multi_timer_callback_Deref "un_Curl_multi_timer_callback_Deref" where
+instance HsBindgen.Runtime.HasCField.HasCField Curl_multi_timer_callback_Aux "un_Curl_multi_timer_callback_Aux" where
 
-  type CFieldType Curl_multi_timer_callback_Deref "un_Curl_multi_timer_callback_Deref" =
+  type CFieldType Curl_multi_timer_callback_Aux "un_Curl_multi_timer_callback_Aux" =
     (Ptr.Ptr CURLM) -> FC.CLong -> (Ptr.Ptr Void) -> IO FC.CInt
 
   offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @curl_multi_timer_callback@
 
-    __defined at:__ @multi.h:312:15@
+    __defined at:__ @multi.h 312:15@
 
     __exported by:__ @curl\/curl.h@
 -}
 newtype Curl_multi_timer_callback = Curl_multi_timer_callback
-  { un_Curl_multi_timer_callback :: Ptr.FunPtr Curl_multi_timer_callback_Deref
+  { un_Curl_multi_timer_callback :: Ptr.FunPtr Curl_multi_timer_callback_Aux
   }
   deriving stock (Eq, Ord, Show)
   deriving newtype (F.Storable, HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
@@ -1067,13 +1096,13 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_multi_timer_cal
 instance HsBindgen.Runtime.HasCField.HasCField Curl_multi_timer_callback "un_Curl_multi_timer_callback" where
 
   type CFieldType Curl_multi_timer_callback "un_Curl_multi_timer_callback" =
-    Ptr.FunPtr Curl_multi_timer_callback_Deref
+    Ptr.FunPtr Curl_multi_timer_callback_Aux
 
   offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @enum CURLMoption@
 
-    __defined at:__ @multi.h:347:9@
+    __defined at:__ @multi.h 347:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1155,7 +1184,7 @@ instance Read CURLMoption where
 
 {-| __C declaration:__ @CURLMOPT_SOCKETFUNCTION@
 
-    __defined at:__ @multi.h:349:3@
+    __defined at:__ @multi.h 349:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1164,7 +1193,7 @@ pattern CURLMOPT_SOCKETFUNCTION = CURLMoption 20001
 
 {-| __C declaration:__ @CURLMOPT_SOCKETDATA@
 
-    __defined at:__ @multi.h:352:3@
+    __defined at:__ @multi.h 352:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1173,7 +1202,7 @@ pattern CURLMOPT_SOCKETDATA = CURLMoption 10002
 
 {-| __C declaration:__ @CURLMOPT_PIPELINING@
 
-    __defined at:__ @multi.h:355:3@
+    __defined at:__ @multi.h 355:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1182,7 +1211,7 @@ pattern CURLMOPT_PIPELINING = CURLMoption 3
 
 {-| __C declaration:__ @CURLMOPT_TIMERFUNCTION@
 
-    __defined at:__ @multi.h:358:3@
+    __defined at:__ @multi.h 358:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1191,7 +1220,7 @@ pattern CURLMOPT_TIMERFUNCTION = CURLMoption 20004
 
 {-| __C declaration:__ @CURLMOPT_TIMERDATA@
 
-    __defined at:__ @multi.h:361:3@
+    __defined at:__ @multi.h 361:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1200,7 +1229,7 @@ pattern CURLMOPT_TIMERDATA = CURLMoption 10005
 
 {-| __C declaration:__ @CURLMOPT_MAXCONNECTS@
 
-    __defined at:__ @multi.h:364:3@
+    __defined at:__ @multi.h 364:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1209,7 +1238,7 @@ pattern CURLMOPT_MAXCONNECTS = CURLMoption 6
 
 {-| __C declaration:__ @CURLMOPT_MAX_HOST_CONNECTIONS@
 
-    __defined at:__ @multi.h:367:3@
+    __defined at:__ @multi.h 367:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1218,7 +1247,7 @@ pattern CURLMOPT_MAX_HOST_CONNECTIONS = CURLMoption 7
 
 {-| __C declaration:__ @CURLMOPT_MAX_PIPELINE_LENGTH@
 
-    __defined at:__ @multi.h:370:3@
+    __defined at:__ @multi.h 370:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1227,7 +1256,7 @@ pattern CURLMOPT_MAX_PIPELINE_LENGTH = CURLMoption 8
 
 {-| __C declaration:__ @CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE@
 
-    __defined at:__ @multi.h:374:3@
+    __defined at:__ @multi.h 374:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1236,7 +1265,7 @@ pattern CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE = CURLMoption 30009
 
 {-| __C declaration:__ @CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE@
 
-    __defined at:__ @multi.h:378:3@
+    __defined at:__ @multi.h 378:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1245,7 +1274,7 @@ pattern CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE = CURLMoption 30010
 
 {-| __C declaration:__ @CURLMOPT_PIPELINING_SITE_BL@
 
-    __defined at:__ @multi.h:381:3@
+    __defined at:__ @multi.h 381:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1254,7 +1283,7 @@ pattern CURLMOPT_PIPELINING_SITE_BL = CURLMoption 10011
 
 {-| __C declaration:__ @CURLMOPT_PIPELINING_SERVER_BL@
 
-    __defined at:__ @multi.h:384:3@
+    __defined at:__ @multi.h 384:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1263,7 +1292,7 @@ pattern CURLMOPT_PIPELINING_SERVER_BL = CURLMoption 10012
 
 {-| __C declaration:__ @CURLMOPT_MAX_TOTAL_CONNECTIONS@
 
-    __defined at:__ @multi.h:387:3@
+    __defined at:__ @multi.h 387:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1272,7 +1301,7 @@ pattern CURLMOPT_MAX_TOTAL_CONNECTIONS = CURLMoption 13
 
 {-| __C declaration:__ @CURLMOPT_PUSHFUNCTION@
 
-    __defined at:__ @multi.h:390:3@
+    __defined at:__ @multi.h 390:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1281,7 +1310,7 @@ pattern CURLMOPT_PUSHFUNCTION = CURLMoption 20014
 
 {-| __C declaration:__ @CURLMOPT_PUSHDATA@
 
-    __defined at:__ @multi.h:393:3@
+    __defined at:__ @multi.h 393:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1290,7 +1319,7 @@ pattern CURLMOPT_PUSHDATA = CURLMoption 10015
 
 {-| __C declaration:__ @CURLMOPT_MAX_CONCURRENT_STREAMS@
 
-    __defined at:__ @multi.h:396:3@
+    __defined at:__ @multi.h 396:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1299,7 +1328,7 @@ pattern CURLMOPT_MAX_CONCURRENT_STREAMS = CURLMoption 16
 
 {-| __C declaration:__ @CURLMOPT_NETWORK_CHANGED@
 
-    __defined at:__ @multi.h:399:3@
+    __defined at:__ @multi.h 399:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1308,7 +1337,7 @@ pattern CURLMOPT_NETWORK_CHANGED = CURLMoption 17
 
 {-| __C declaration:__ @CURLMOPT_NOTIFYFUNCTION@
 
-    __defined at:__ @multi.h:402:3@
+    __defined at:__ @multi.h 402:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1317,7 +1346,7 @@ pattern CURLMOPT_NOTIFYFUNCTION = CURLMoption 20018
 
 {-| __C declaration:__ @CURLMOPT_NOTIFYDATA@
 
-    __defined at:__ @multi.h:405:3@
+    __defined at:__ @multi.h 405:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1326,7 +1355,7 @@ pattern CURLMOPT_NOTIFYDATA = CURLMoption 10019
 
 {-| __C declaration:__ @CURLMOPT_LASTENTRY@
 
-    __defined at:__ @multi.h:407:3@
+    __defined at:__ @multi.h 407:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1335,7 +1364,7 @@ pattern CURLMOPT_LASTENTRY = CURLMoption 10020
 
 {-| __C declaration:__ @CURLMNWC_CLEAR_CONNS@
 
-    __defined at:__ @multi.h:415:9@
+    __defined at:__ @multi.h 415:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1345,7 +1374,7 @@ cURLMNWC_CLEAR_CONNS =
 
 {-| __C declaration:__ @CURLMNWC_CLEAR_DNS@
 
-    __defined at:__ @multi.h:420:9@
+    __defined at:__ @multi.h 420:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1355,7 +1384,7 @@ cURLMNWC_CLEAR_DNS =
 
 {-| __C declaration:__ @enum CURLMinfo_offt@
 
-    __defined at:__ @multi.h:458:9@
+    __defined at:__ @multi.h 458:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1434,7 +1463,7 @@ instance Read CURLMinfo_offt where
 
 {-| __C declaration:__ @CURLMINFO_NONE@
 
-    __defined at:__ @multi.h:459:3@
+    __defined at:__ @multi.h 459:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1443,7 +1472,7 @@ pattern CURLMINFO_NONE = CURLMinfo_offt 0
 
 {-| __C declaration:__ @CURLMINFO_XFERS_CURRENT@
 
-    __defined at:__ @multi.h:462:3@
+    __defined at:__ @multi.h 462:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1452,7 +1481,7 @@ pattern CURLMINFO_XFERS_CURRENT = CURLMinfo_offt 1
 
 {-| __C declaration:__ @CURLMINFO_XFERS_RUNNING@
 
-    __defined at:__ @multi.h:464:3@
+    __defined at:__ @multi.h 464:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1461,7 +1490,7 @@ pattern CURLMINFO_XFERS_RUNNING = CURLMinfo_offt 2
 
 {-| __C declaration:__ @CURLMINFO_XFERS_PENDING@
 
-    __defined at:__ @multi.h:468:3@
+    __defined at:__ @multi.h 468:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1470,7 +1499,7 @@ pattern CURLMINFO_XFERS_PENDING = CURLMinfo_offt 3
 
 {-| __C declaration:__ @CURLMINFO_XFERS_DONE@
 
-    __defined at:__ @multi.h:471:3@
+    __defined at:__ @multi.h 471:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1479,7 +1508,7 @@ pattern CURLMINFO_XFERS_DONE = CURLMinfo_offt 4
 
 {-| __C declaration:__ @CURLMINFO_XFERS_ADDED@
 
-    __defined at:__ @multi.h:473:3@
+    __defined at:__ @multi.h 473:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1488,7 +1517,7 @@ pattern CURLMINFO_XFERS_ADDED = CURLMinfo_offt 5
 
 {-| __C declaration:__ @CURLMINFO_LASTENTRY@
 
-    __defined at:__ @multi.h:475:3@
+    __defined at:__ @multi.h 475:3@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1497,7 +1526,7 @@ pattern CURLMINFO_LASTENTRY = CURLMinfo_offt 6
 
 {-| __C declaration:__ @CURL_PUSH_OK@
 
-    __defined at:__ @multi.h:498:9@
+    __defined at:__ @multi.h 498:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1506,7 +1535,7 @@ cURL_PUSH_OK = (0 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_PUSH_DENY@
 
-    __defined at:__ @multi.h:499:9@
+    __defined at:__ @multi.h 499:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1515,7 +1544,7 @@ cURL_PUSH_DENY = (1 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_PUSH_ERROROUT@
 
-    __defined at:__ @multi.h:500:9@
+    __defined at:__ @multi.h 500:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1524,7 +1553,7 @@ cURL_PUSH_ERROROUT = (2 :: FC.CInt)
 
 {-| __C declaration:__ @struct curl_pushheaders@
 
-    __defined at:__ @multi.h:502:8@
+    __defined at:__ @multi.h 502:8@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1534,54 +1563,68 @@ data Curl_pushheaders
 
 __C declaration:__ @curl_push_callback@
 
-__defined at:__ @multi.h:509:15@
+__defined at:__ @multi.h 509:15@
 
 __exported by:__ @curl\/curl.h@
 -}
-newtype Curl_push_callback_Deref = Curl_push_callback_Deref
-  { un_Curl_push_callback_Deref :: (Ptr.Ptr Generated.Curl.Curl.CURL) -> (Ptr.Ptr Generated.Curl.Curl.CURL) -> HsBindgen.Runtime.Prelude.CSize -> (Ptr.Ptr Curl_pushheaders) -> (Ptr.Ptr Void) -> IO FC.CInt
+newtype Curl_push_callback_Aux = Curl_push_callback_Aux
+  { un_Curl_push_callback_Aux :: (Ptr.Ptr Generated.Curl.Curl.CURL) -> (Ptr.Ptr Generated.Curl.Curl.CURL) -> HsBindgen.Runtime.Prelude.CSize -> (Ptr.Ptr Curl_pushheaders) -> (Ptr.Ptr Void) -> IO FC.CInt
   }
   deriving newtype (HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
 
--- __unique:__ @toCurl_push_callback_Deref@
-foreign import ccall safe "wrapper" hs_bindgen_a914bed813711eb2 ::
-     Curl_push_callback_Deref
-  -> IO (Ptr.FunPtr Curl_push_callback_Deref)
+foreign import ccall safe "wrapper" hs_bindgen_0f755ad055df963e_base ::
+     ((Ptr.Ptr Void) -> (Ptr.Ptr Void) -> FC.CSize -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt)
+  -> IO (Ptr.FunPtr ((Ptr.Ptr Void) -> (Ptr.Ptr Void) -> FC.CSize -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt))
 
--- __unique:__ @fromCurl_push_callback_Deref@
-foreign import ccall safe "dynamic" hs_bindgen_1f10f784a5ef35b4 ::
-     Ptr.FunPtr Curl_push_callback_Deref
-  -> Curl_push_callback_Deref
+-- __unique:__ @toCurl_push_callback_Aux@
+hs_bindgen_0f755ad055df963e ::
+     Curl_push_callback_Aux
+  -> IO (Ptr.FunPtr Curl_push_callback_Aux)
+hs_bindgen_0f755ad055df963e =
+  \fun0 ->
+    P.fmap HsBindgen.Runtime.HasBaseForeignType.castFunPtrFromBaseForeignType (hs_bindgen_0f755ad055df963e_base (HsBindgen.Runtime.HasBaseForeignType.toBaseForeignType fun0))
 
-instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_push_callback_Deref where
+foreign import ccall safe "dynamic" hs_bindgen_19729b84a8c7d80f_base ::
+     Ptr.FunPtr ((Ptr.Ptr Void) -> (Ptr.Ptr Void) -> FC.CSize -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt)
+  -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> FC.CSize -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO FC.CInt
 
-  toFunPtr = hs_bindgen_a914bed813711eb2
+-- __unique:__ @fromCurl_push_callback_Aux@
+hs_bindgen_19729b84a8c7d80f ::
+     Ptr.FunPtr Curl_push_callback_Aux
+  -> Curl_push_callback_Aux
+hs_bindgen_19729b84a8c7d80f =
+  \funPtr0 ->
+    HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType (hs_bindgen_19729b84a8c7d80f_base (HsBindgen.Runtime.HasBaseForeignType.castFunPtrToBaseForeignType funPtr0))
 
-instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_push_callback_Deref where
+instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_push_callback_Aux where
 
-  fromFunPtr = hs_bindgen_1f10f784a5ef35b4
+  toFunPtr = hs_bindgen_0f755ad055df963e
 
-instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_push_callback_Deref) "un_Curl_push_callback_Deref")
-         ) => GHC.Records.HasField "un_Curl_push_callback_Deref" (Ptr.Ptr Curl_push_callback_Deref) (Ptr.Ptr ty) where
+instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_push_callback_Aux where
+
+  fromFunPtr = hs_bindgen_19729b84a8c7d80f
+
+instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_push_callback_Aux) "un_Curl_push_callback_Aux")
+         ) => GHC.Records.HasField "un_Curl_push_callback_Aux" (Ptr.Ptr Curl_push_callback_Aux) (Ptr.Ptr ty) where
 
   getField =
-    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_push_callback_Deref")
+    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_push_callback_Aux")
 
-instance HsBindgen.Runtime.HasCField.HasCField Curl_push_callback_Deref "un_Curl_push_callback_Deref" where
+instance HsBindgen.Runtime.HasCField.HasCField Curl_push_callback_Aux "un_Curl_push_callback_Aux" where
 
-  type CFieldType Curl_push_callback_Deref "un_Curl_push_callback_Deref" =
+  type CFieldType Curl_push_callback_Aux "un_Curl_push_callback_Aux" =
     (Ptr.Ptr Generated.Curl.Curl.CURL) -> (Ptr.Ptr Generated.Curl.Curl.CURL) -> HsBindgen.Runtime.Prelude.CSize -> (Ptr.Ptr Curl_pushheaders) -> (Ptr.Ptr Void) -> IO FC.CInt
 
   offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @curl_push_callback@
 
-    __defined at:__ @multi.h:509:15@
+    __defined at:__ @multi.h 509:15@
 
     __exported by:__ @curl\/curl.h@
 -}
 newtype Curl_push_callback = Curl_push_callback
-  { un_Curl_push_callback :: Ptr.FunPtr Curl_push_callback_Deref
+  { un_Curl_push_callback :: Ptr.FunPtr Curl_push_callback_Aux
   }
   deriving stock (Eq, Ord, Show)
   deriving newtype (F.Storable, HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
@@ -1595,13 +1638,13 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_push_callback) 
 instance HsBindgen.Runtime.HasCField.HasCField Curl_push_callback "un_Curl_push_callback" where
 
   type CFieldType Curl_push_callback "un_Curl_push_callback" =
-    Ptr.FunPtr Curl_push_callback_Deref
+    Ptr.FunPtr Curl_push_callback_Aux
 
   offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @CURLMNOTIFY_INFO_READ@
 
-    __defined at:__ @multi.h:532:9@
+    __defined at:__ @multi.h 532:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1610,7 +1653,7 @@ cURLMNOTIFY_INFO_READ = (0 :: FC.CInt)
 
 {-| __C declaration:__ @CURLMNOTIFY_EASY_DONE@
 
-    __defined at:__ @multi.h:533:9@
+    __defined at:__ @multi.h 533:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -1621,54 +1664,68 @@ cURLMNOTIFY_EASY_DONE = (1 :: FC.CInt)
 
 __C declaration:__ @curl_notify_callback@
 
-__defined at:__ @multi.h:538:16@
+__defined at:__ @multi.h 538:16@
 
 __exported by:__ @curl\/curl.h@
 -}
-newtype Curl_notify_callback_Deref = Curl_notify_callback_Deref
-  { un_Curl_notify_callback_Deref :: (Ptr.Ptr CURLM) -> FC.CUInt -> (Ptr.Ptr Generated.Curl.Curl.CURL) -> (Ptr.Ptr Void) -> IO ()
+newtype Curl_notify_callback_Aux = Curl_notify_callback_Aux
+  { un_Curl_notify_callback_Aux :: (Ptr.Ptr CURLM) -> FC.CUInt -> (Ptr.Ptr Generated.Curl.Curl.CURL) -> (Ptr.Ptr Void) -> IO ()
   }
   deriving newtype (HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
 
--- __unique:__ @toCurl_notify_callback_Deref@
-foreign import ccall safe "wrapper" hs_bindgen_ac3eb492bde05179 ::
-     Curl_notify_callback_Deref
-  -> IO (Ptr.FunPtr Curl_notify_callback_Deref)
+foreign import ccall safe "wrapper" hs_bindgen_10a9f25de289da08_base ::
+     ((Ptr.Ptr Void) -> FC.CUInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO ())
+  -> IO (Ptr.FunPtr ((Ptr.Ptr Void) -> FC.CUInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO ()))
 
--- __unique:__ @fromCurl_notify_callback_Deref@
-foreign import ccall safe "dynamic" hs_bindgen_9c6288ce7900faf4 ::
-     Ptr.FunPtr Curl_notify_callback_Deref
-  -> Curl_notify_callback_Deref
+-- __unique:__ @toCurl_notify_callback_Aux@
+hs_bindgen_10a9f25de289da08 ::
+     Curl_notify_callback_Aux
+  -> IO (Ptr.FunPtr Curl_notify_callback_Aux)
+hs_bindgen_10a9f25de289da08 =
+  \fun0 ->
+    P.fmap HsBindgen.Runtime.HasBaseForeignType.castFunPtrFromBaseForeignType (hs_bindgen_10a9f25de289da08_base (HsBindgen.Runtime.HasBaseForeignType.toBaseForeignType fun0))
 
-instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_notify_callback_Deref where
+foreign import ccall safe "dynamic" hs_bindgen_c78eaf9cfee876a6_base ::
+     Ptr.FunPtr ((Ptr.Ptr Void) -> FC.CUInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO ())
+  -> (Ptr.Ptr Void) -> FC.CUInt -> (Ptr.Ptr Void) -> (Ptr.Ptr Void) -> IO ()
 
-  toFunPtr = hs_bindgen_ac3eb492bde05179
+-- __unique:__ @fromCurl_notify_callback_Aux@
+hs_bindgen_c78eaf9cfee876a6 ::
+     Ptr.FunPtr Curl_notify_callback_Aux
+  -> Curl_notify_callback_Aux
+hs_bindgen_c78eaf9cfee876a6 =
+  \funPtr0 ->
+    HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType (hs_bindgen_c78eaf9cfee876a6_base (HsBindgen.Runtime.HasBaseForeignType.castFunPtrToBaseForeignType funPtr0))
 
-instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_notify_callback_Deref where
+instance HsBindgen.Runtime.FunPtr.ToFunPtr Curl_notify_callback_Aux where
 
-  fromFunPtr = hs_bindgen_9c6288ce7900faf4
+  toFunPtr = hs_bindgen_10a9f25de289da08
 
-instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_notify_callback_Deref) "un_Curl_notify_callback_Deref")
-         ) => GHC.Records.HasField "un_Curl_notify_callback_Deref" (Ptr.Ptr Curl_notify_callback_Deref) (Ptr.Ptr ty) where
+instance HsBindgen.Runtime.FunPtr.FromFunPtr Curl_notify_callback_Aux where
+
+  fromFunPtr = hs_bindgen_c78eaf9cfee876a6
+
+instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_notify_callback_Aux) "un_Curl_notify_callback_Aux")
+         ) => GHC.Records.HasField "un_Curl_notify_callback_Aux" (Ptr.Ptr Curl_notify_callback_Aux) (Ptr.Ptr ty) where
 
   getField =
-    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_notify_callback_Deref")
+    HsBindgen.Runtime.HasCField.ptrToCField (Data.Proxy.Proxy @"un_Curl_notify_callback_Aux")
 
-instance HsBindgen.Runtime.HasCField.HasCField Curl_notify_callback_Deref "un_Curl_notify_callback_Deref" where
+instance HsBindgen.Runtime.HasCField.HasCField Curl_notify_callback_Aux "un_Curl_notify_callback_Aux" where
 
-  type CFieldType Curl_notify_callback_Deref "un_Curl_notify_callback_Deref" =
+  type CFieldType Curl_notify_callback_Aux "un_Curl_notify_callback_Aux" =
     (Ptr.Ptr CURLM) -> FC.CUInt -> (Ptr.Ptr Generated.Curl.Curl.CURL) -> (Ptr.Ptr Void) -> IO ()
 
   offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @curl_notify_callback@
 
-    __defined at:__ @multi.h:538:16@
+    __defined at:__ @multi.h 538:16@
 
     __exported by:__ @curl\/curl.h@
 -}
 newtype Curl_notify_callback = Curl_notify_callback
-  { un_Curl_notify_callback :: Ptr.FunPtr Curl_notify_callback_Deref
+  { un_Curl_notify_callback :: Ptr.FunPtr Curl_notify_callback_Aux
   }
   deriving stock (Eq, Ord, Show)
   deriving newtype (F.Storable, HsBindgen.Runtime.HasBaseForeignType.HasBaseForeignType)
@@ -1682,6 +1739,6 @@ instance ( TyEq ty ((HsBindgen.Runtime.HasCField.CFieldType Curl_notify_callback
 instance HsBindgen.Runtime.HasCField.HasCField Curl_notify_callback "un_Curl_notify_callback" where
 
   type CFieldType Curl_notify_callback "un_Curl_notify_callback" =
-    Ptr.FunPtr Curl_notify_callback_Deref
+    Ptr.FunPtr Curl_notify_callback_Aux
 
   offset# = \_ -> \_ -> 0

@@ -25,7 +25,7 @@ import Prelude ((<*>), (>>), Eq, Int, Show, pure)
 
 {-| __C declaration:__ @CURL_BLOB_COPY@
 
-    __defined at:__ @easy.h:31:9@
+    __defined at:__ @easy.h 31:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -34,7 +34,7 @@ cURL_BLOB_COPY = (1 :: FC.CInt)
 
 {-| __C declaration:__ @CURL_BLOB_NOCOPY@
 
-    __defined at:__ @easy.h:32:9@
+    __defined at:__ @easy.h 32:9@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -43,7 +43,7 @@ cURL_BLOB_NOCOPY = (0 :: FC.CInt)
 
 {-| __C declaration:__ @struct curl_blob@
 
-    __defined at:__ @easy.h:34:8@
+    __defined at:__ @easy.h 34:8@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -51,21 +51,21 @@ data Curl_blob = Curl_blob
   { curl_blob_data :: Ptr.Ptr Void
     {- ^ __C declaration:__ @data@
 
-         __defined at:__ @easy.h:35:9@
+         __defined at:__ @easy.h 35:9@
 
          __exported by:__ @curl\/curl.h@
     -}
   , curl_blob_len :: HsBindgen.Runtime.Prelude.CSize
     {- ^ __C declaration:__ @len@
 
-         __defined at:__ @easy.h:36:10@
+         __defined at:__ @easy.h 36:10@
 
          __exported by:__ @curl\/curl.h@
     -}
   , curl_blob_flags :: FC.CUInt
     {- ^ __C declaration:__ @flags@
 
-         __defined at:__ @easy.h:37:16@
+         __defined at:__ @easy.h 37:16@
 
          __exported by:__ @curl\/curl.h@
     -}

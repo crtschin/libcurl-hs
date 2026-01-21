@@ -41,5 +41,5 @@ setSocketFunction curlSocketData curlSocketFunction =
   setOption Unsafe.CurlmoptSocketdata (castPtr (castStablePtrToPtr curlSocketData))
     . setOptionM Unsafe.CurlmoptSocketfunction (N.fmap castFunPtrToPtr writeFunction)
  where
-  writeFunction = toFunPtr $ C.Curl_socket_callback_Deref $ \easy s what clientp socketp -> do
+  writeFunction = toFunPtr $ C.Curl_socket_callback_Aux $ \easy s what clientp socketp -> do
     unCurlSocketFunction curlSocketFunction easy s what (castPtrToStablePtr (castPtr clientp)) socketp

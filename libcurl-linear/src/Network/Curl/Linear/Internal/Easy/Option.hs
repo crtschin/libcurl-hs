@@ -92,5 +92,5 @@ setWriteFunction curlWriteData curlWriteFunction =
   setOption Unsafe.CurloptWritedata (castPtr (castStablePtrToPtr curlWriteData))
     . setOptionM Unsafe.CurloptWritefunction (N.fmap castFunPtrToPtr writeFunction)
  where
-  writeFunction = toFunPtr $ C.Curl_write_callback_Deref $ \contents size nmemb userdata -> do
+  writeFunction = toFunPtr $ C.Curl_write_callback_Aux $ \contents size nmemb userdata -> do
     unCurlWriteFunction curlWriteFunction contents size nmemb (castPtrToStablePtr (castPtr userdata))

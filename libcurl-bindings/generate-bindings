@@ -13,9 +13,7 @@ module_flags=(
 )
 
 # Command line flags affecting `libclang`.
-libclang_flags=(
-    --gnu
-)
+libclang_flags=( )
 
 # `hs-bindgen` parses the C header files using `libclang` and interprets/reifies
 # the declarations into an `hs-bindgen`-internal abstract syntax tree. These

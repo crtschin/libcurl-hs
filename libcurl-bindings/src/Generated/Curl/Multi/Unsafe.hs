@@ -9,6 +9,7 @@ import qualified Foreign.C as FC
 import qualified GHC.Ptr as Ptr
 import qualified Generated.Curl.Curl
 import qualified HsBindgen.Runtime.ConstPtr
+import qualified HsBindgen.Runtime.HasBaseForeignType
 import qualified HsBindgen.Runtime.Prelude
 import Data.Void (Void)
 import Generated.Curl.Multi
@@ -174,12 +175,17 @@ $(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
   ]))
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_init@
-foreign import ccall unsafe "hs_bindgen_5210dec81be6d9a1" hs_bindgen_5210dec81be6d9a1 ::
-     IO (Ptr.Ptr CURLM)
+foreign import ccall unsafe "hs_bindgen_5210dec81be6d9a1" hs_bindgen_5210dec81be6d9a1_base ::
+     IO (Ptr.Ptr Void)
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_init@
+hs_bindgen_5210dec81be6d9a1 :: IO (Ptr.Ptr CURLM)
+hs_bindgen_5210dec81be6d9a1 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_5210dec81be6d9a1_base
 
 {-| __C declaration:__ @curl_multi_init@
 
-    __defined at:__ @multi.h:127:20@
+    __defined at:__ @multi.h 127:20@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -187,14 +193,22 @@ curl_multi_init :: IO (Ptr.Ptr CURLM)
 curl_multi_init = hs_bindgen_5210dec81be6d9a1
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_add_handle@
-foreign import ccall unsafe "hs_bindgen_149e44641ed2cace" hs_bindgen_149e44641ed2cace ::
+foreign import ccall unsafe "hs_bindgen_149e44641ed2cace" hs_bindgen_149e44641ed2cace_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_add_handle@
+hs_bindgen_149e44641ed2cace ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr Generated.Curl.Curl.CURL
   -> IO CURLMcode
+hs_bindgen_149e44641ed2cace =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_149e44641ed2cace_base
 
 {-| __C declaration:__ @curl_multi_add_handle@
 
-    __defined at:__ @multi.h:136:23@
+    __defined at:__ @multi.h 136:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -207,14 +221,22 @@ curl_multi_add_handle ::
 curl_multi_add_handle = hs_bindgen_149e44641ed2cace
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_remove_handle@
-foreign import ccall unsafe "hs_bindgen_4838146363a63a09" hs_bindgen_4838146363a63a09 ::
+foreign import ccall unsafe "hs_bindgen_4838146363a63a09" hs_bindgen_4838146363a63a09_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_remove_handle@
+hs_bindgen_4838146363a63a09 ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr Generated.Curl.Curl.CURL
   -> IO CURLMcode
+hs_bindgen_4838146363a63a09 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_4838146363a63a09_base
 
 {-| __C declaration:__ @curl_multi_remove_handle@
 
-    __defined at:__ @multi.h:146:23@
+    __defined at:__ @multi.h 146:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -228,17 +250,28 @@ curl_multi_remove_handle =
   hs_bindgen_4838146363a63a09
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_fdset@
-foreign import ccall unsafe "hs_bindgen_62d32c40b58de7f4" hs_bindgen_62d32c40b58de7f4 ::
+foreign import ccall unsafe "hs_bindgen_62d32c40b58de7f4" hs_bindgen_62d32c40b58de7f4_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_fdset@
+hs_bindgen_62d32c40b58de7f4 ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr Fd_set
   -> Ptr.Ptr Fd_set
   -> Ptr.Ptr Fd_set
   -> Ptr.Ptr FC.CInt
   -> IO CURLMcode
+hs_bindgen_62d32c40b58de7f4 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_62d32c40b58de7f4_base
 
 {-| __C declaration:__ @curl_multi_fdset@
 
-    __defined at:__ @multi.h:158:23@
+    __defined at:__ @multi.h 158:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -257,17 +290,28 @@ curl_multi_fdset ::
 curl_multi_fdset = hs_bindgen_62d32c40b58de7f4
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_wait@
-foreign import ccall unsafe "hs_bindgen_c31556a5b58e7bfa" hs_bindgen_c31556a5b58e7bfa ::
+foreign import ccall unsafe "hs_bindgen_c31556a5b58e7bfa" hs_bindgen_c31556a5b58e7bfa_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> FC.CUInt
+  -> FC.CInt
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_wait@
+hs_bindgen_c31556a5b58e7bfa ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr Curl_waitfd
   -> FC.CUInt
   -> FC.CInt
   -> Ptr.Ptr FC.CInt
   -> IO CURLMcode
+hs_bindgen_c31556a5b58e7bfa =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_c31556a5b58e7bfa_base
 
 {-| __C declaration:__ @curl_multi_wait@
 
-    __defined at:__ @multi.h:172:23@
+    __defined at:__ @multi.h 172:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -286,17 +330,28 @@ curl_multi_wait ::
 curl_multi_wait = hs_bindgen_c31556a5b58e7bfa
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_poll@
-foreign import ccall unsafe "hs_bindgen_8377090fc27f1287" hs_bindgen_8377090fc27f1287 ::
+foreign import ccall unsafe "hs_bindgen_8377090fc27f1287" hs_bindgen_8377090fc27f1287_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> FC.CUInt
+  -> FC.CInt
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_poll@
+hs_bindgen_8377090fc27f1287 ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr Curl_waitfd
   -> FC.CUInt
   -> FC.CInt
   -> Ptr.Ptr FC.CInt
   -> IO CURLMcode
+hs_bindgen_8377090fc27f1287 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_8377090fc27f1287_base
 
 {-| __C declaration:__ @curl_multi_poll@
 
-    __defined at:__ @multi.h:186:23@
+    __defined at:__ @multi.h 186:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -315,13 +370,20 @@ curl_multi_poll ::
 curl_multi_poll = hs_bindgen_8377090fc27f1287
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_wakeup@
-foreign import ccall unsafe "hs_bindgen_a834d0eb4209e3eb" hs_bindgen_a834d0eb4209e3eb ::
+foreign import ccall unsafe "hs_bindgen_a834d0eb4209e3eb" hs_bindgen_a834d0eb4209e3eb_base ::
+     Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_wakeup@
+hs_bindgen_a834d0eb4209e3eb ::
      Ptr.Ptr CURLM
   -> IO CURLMcode
+hs_bindgen_a834d0eb4209e3eb =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_a834d0eb4209e3eb_base
 
 {-| __C declaration:__ @curl_multi_wakeup@
 
-    __defined at:__ @multi.h:199:23@
+    __defined at:__ @multi.h 199:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -332,14 +394,22 @@ curl_multi_wakeup ::
 curl_multi_wakeup = hs_bindgen_a834d0eb4209e3eb
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_perform@
-foreign import ccall unsafe "hs_bindgen_9526d1734b175803" hs_bindgen_9526d1734b175803 ::
+foreign import ccall unsafe "hs_bindgen_9526d1734b175803" hs_bindgen_9526d1734b175803_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_perform@
+hs_bindgen_9526d1734b175803 ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr FC.CInt
   -> IO CURLMcode
+hs_bindgen_9526d1734b175803 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_9526d1734b175803_base
 
 {-| __C declaration:__ @curl_multi_perform@
 
-    __defined at:__ @multi.h:217:23@
+    __defined at:__ @multi.h 217:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -352,13 +422,20 @@ curl_multi_perform ::
 curl_multi_perform = hs_bindgen_9526d1734b175803
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_cleanup@
-foreign import ccall unsafe "hs_bindgen_9d431a9e505fe6b2" hs_bindgen_9d431a9e505fe6b2 ::
+foreign import ccall unsafe "hs_bindgen_9d431a9e505fe6b2" hs_bindgen_9d431a9e505fe6b2_base ::
+     Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_cleanup@
+hs_bindgen_9d431a9e505fe6b2 ::
      Ptr.Ptr CURLM
   -> IO CURLMcode
+hs_bindgen_9d431a9e505fe6b2 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_9d431a9e505fe6b2_base
 
 {-| __C declaration:__ @curl_multi_cleanup@
 
-    __defined at:__ @multi.h:230:23@
+    __defined at:__ @multi.h 230:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -369,14 +446,22 @@ curl_multi_cleanup ::
 curl_multi_cleanup = hs_bindgen_9d431a9e505fe6b2
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_info_read@
-foreign import ccall unsafe "hs_bindgen_c1b821ff46a0d432" hs_bindgen_c1b821ff46a0d432 ::
+foreign import ccall unsafe "hs_bindgen_c1b821ff46a0d432" hs_bindgen_c1b821ff46a0d432_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> IO (Ptr.Ptr Void)
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_info_read@
+hs_bindgen_c1b821ff46a0d432 ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr FC.CInt
   -> IO (Ptr.Ptr CURLMsg)
+hs_bindgen_c1b821ff46a0d432 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_c1b821ff46a0d432_base
 
 {-| __C declaration:__ @curl_multi_info_read@
 
-    __defined at:__ @multi.h:260:22@
+    __defined at:__ @multi.h 260:22@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -389,13 +474,20 @@ curl_multi_info_read ::
 curl_multi_info_read = hs_bindgen_c1b821ff46a0d432
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_strerror@
-foreign import ccall unsafe "hs_bindgen_dd78b544d9e86c30" hs_bindgen_dd78b544d9e86c30 ::
+foreign import ccall unsafe "hs_bindgen_dd78b544d9e86c30" hs_bindgen_dd78b544d9e86c30_base ::
+     FC.CInt
+  -> IO (HsBindgen.Runtime.ConstPtr.ConstPtr Void)
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_strerror@
+hs_bindgen_dd78b544d9e86c30 ::
      CURLMcode
   -> IO (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar)
+hs_bindgen_dd78b544d9e86c30 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_dd78b544d9e86c30_base
 
 {-| __C declaration:__ @curl_multi_strerror@
 
-    __defined at:__ @multi.h:272:25@
+    __defined at:__ @multi.h 272:25@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -405,16 +497,26 @@ curl_multi_strerror ::
 curl_multi_strerror = hs_bindgen_dd78b544d9e86c30
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_socket_action@
-foreign import ccall unsafe "hs_bindgen_975ee8d3f3d351c4" hs_bindgen_975ee8d3f3d351c4 ::
+foreign import ccall unsafe "hs_bindgen_975ee8d3f3d351c4" hs_bindgen_975ee8d3f3d351c4_base ::
+     Ptr.Ptr Void
+  -> FC.CInt
+  -> FC.CInt
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_socket_action@
+hs_bindgen_975ee8d3f3d351c4 ::
      Ptr.Ptr CURLM
   -> Generated.Curl.Curl.Curl_socket_t
   -> FC.CInt
   -> Ptr.Ptr FC.CInt
   -> IO CURLMcode
+hs_bindgen_975ee8d3f3d351c4 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_975ee8d3f3d351c4_base
 
 {-| __C declaration:__ @curl_multi_socket_action@
 
-    __defined at:__ @multi.h:320:23@
+    __defined at:__ @multi.h 320:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -432,14 +534,22 @@ curl_multi_socket_action =
   hs_bindgen_975ee8d3f3d351c4
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_timeout@
-foreign import ccall unsafe "hs_bindgen_a76c5716c816626d" hs_bindgen_a76c5716c816626d ::
+foreign import ccall unsafe "hs_bindgen_a76c5716c816626d" hs_bindgen_a76c5716c816626d_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_timeout@
+hs_bindgen_a76c5716c816626d ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr FC.CLong
   -> IO CURLMcode
+hs_bindgen_a76c5716c816626d =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_a76c5716c816626d_base
 
 {-| __C declaration:__ @curl_multi_timeout@
 
-    __defined at:__ @multi.h:344:23@
+    __defined at:__ @multi.h 344:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -452,15 +562,24 @@ curl_multi_timeout ::
 curl_multi_timeout = hs_bindgen_a76c5716c816626d
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_assign@
-foreign import ccall unsafe "hs_bindgen_5b8298ba25ec5b8c" hs_bindgen_5b8298ba25ec5b8c ::
+foreign import ccall unsafe "hs_bindgen_5b8298ba25ec5b8c" hs_bindgen_5b8298ba25ec5b8c_base ::
+     Ptr.Ptr Void
+  -> FC.CInt
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_assign@
+hs_bindgen_5b8298ba25ec5b8c ::
      Ptr.Ptr CURLM
   -> Generated.Curl.Curl.Curl_socket_t
   -> Ptr.Ptr Void
   -> IO CURLMcode
+hs_bindgen_5b8298ba25ec5b8c =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_5b8298ba25ec5b8c_base
 
 {-| __C declaration:__ @curl_multi_assign@
 
-    __defined at:__ @multi.h:442:23@
+    __defined at:__ @multi.h 442:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -475,13 +594,20 @@ curl_multi_assign ::
 curl_multi_assign = hs_bindgen_5b8298ba25ec5b8c
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_get_handles@
-foreign import ccall unsafe "hs_bindgen_e1886d9409e31fa4" hs_bindgen_e1886d9409e31fa4 ::
+foreign import ccall unsafe "hs_bindgen_e1886d9409e31fa4" hs_bindgen_e1886d9409e31fa4_base ::
+     Ptr.Ptr Void
+  -> IO (Ptr.Ptr Void)
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_get_handles@
+hs_bindgen_e1886d9409e31fa4 ::
      Ptr.Ptr CURLM
   -> IO (Ptr.Ptr (Ptr.Ptr Generated.Curl.Curl.CURL))
+hs_bindgen_e1886d9409e31fa4 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_e1886d9409e31fa4_base
 
 {-| __C declaration:__ @curl_multi_get_handles@
 
-    __defined at:__ @multi.h:455:20@
+    __defined at:__ @multi.h 455:20@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -492,15 +618,24 @@ curl_multi_get_handles ::
 curl_multi_get_handles = hs_bindgen_e1886d9409e31fa4
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_get_offt@
-foreign import ccall unsafe "hs_bindgen_07d8ed366707171f" hs_bindgen_07d8ed366707171f ::
+foreign import ccall unsafe "hs_bindgen_07d8ed366707171f" hs_bindgen_07d8ed366707171f_base ::
+     Ptr.Ptr Void
+  -> FC.CUInt
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_get_offt@
+hs_bindgen_07d8ed366707171f ::
      Ptr.Ptr CURLM
   -> CURLMinfo_offt
   -> Ptr.Ptr Generated.Curl.Curl.Curl_off_t
   -> IO CURLMcode
+hs_bindgen_07d8ed366707171f =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_07d8ed366707171f_base
 
 {-| __C declaration:__ @curl_multi_get_offt@
 
-    __defined at:__ @multi.h:485:23@
+    __defined at:__ @multi.h 485:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -515,14 +650,22 @@ curl_multi_get_offt ::
 curl_multi_get_offt = hs_bindgen_07d8ed366707171f
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_pushheader_bynum@
-foreign import ccall unsafe "hs_bindgen_b892dc9afa0c386c" hs_bindgen_b892dc9afa0c386c ::
+foreign import ccall unsafe "hs_bindgen_b892dc9afa0c386c" hs_bindgen_b892dc9afa0c386c_base ::
+     Ptr.Ptr Void
+  -> FC.CSize
+  -> IO (Ptr.Ptr Void)
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_pushheader_bynum@
+hs_bindgen_b892dc9afa0c386c ::
      Ptr.Ptr Curl_pushheaders
   -> HsBindgen.Runtime.Prelude.CSize
   -> IO (Ptr.Ptr FC.CChar)
+hs_bindgen_b892dc9afa0c386c =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_b892dc9afa0c386c_base
 
 {-| __C declaration:__ @curl_pushheader_bynum@
 
-    __defined at:__ @multi.h:504:19@
+    __defined at:__ @multi.h 504:19@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -535,14 +678,22 @@ curl_pushheader_bynum ::
 curl_pushheader_bynum = hs_bindgen_b892dc9afa0c386c
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_pushheader_byname@
-foreign import ccall unsafe "hs_bindgen_e8233069b0aaffd6" hs_bindgen_e8233069b0aaffd6 ::
+foreign import ccall unsafe "hs_bindgen_e8233069b0aaffd6" hs_bindgen_e8233069b0aaffd6_base ::
+     Ptr.Ptr Void
+  -> HsBindgen.Runtime.ConstPtr.ConstPtr Void
+  -> IO (Ptr.Ptr Void)
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_pushheader_byname@
+hs_bindgen_e8233069b0aaffd6 ::
      Ptr.Ptr Curl_pushheaders
   -> HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar
   -> IO (Ptr.Ptr FC.CChar)
+hs_bindgen_e8233069b0aaffd6 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_e8233069b0aaffd6_base
 
 {-| __C declaration:__ @curl_pushheader_byname@
 
-    __defined at:__ @multi.h:506:19@
+    __defined at:__ @multi.h 506:19@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -555,16 +706,26 @@ curl_pushheader_byname ::
 curl_pushheader_byname = hs_bindgen_e8233069b0aaffd6
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_waitfds@
-foreign import ccall unsafe "hs_bindgen_6c2631cb96323bff" hs_bindgen_6c2631cb96323bff ::
+foreign import ccall unsafe "hs_bindgen_6c2631cb96323bff" hs_bindgen_6c2631cb96323bff_base ::
+     Ptr.Ptr Void
+  -> Ptr.Ptr Void
+  -> FC.CUInt
+  -> Ptr.Ptr Void
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_waitfds@
+hs_bindgen_6c2631cb96323bff ::
      Ptr.Ptr CURLM
   -> Ptr.Ptr Curl_waitfd
   -> FC.CUInt
   -> Ptr.Ptr FC.CUInt
   -> IO CURLMcode
+hs_bindgen_6c2631cb96323bff =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_6c2631cb96323bff_base
 
 {-| __C declaration:__ @curl_multi_waitfds@
 
-    __defined at:__ @multi.h:524:23@
+    __defined at:__ @multi.h 524:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -581,14 +742,22 @@ curl_multi_waitfds ::
 curl_multi_waitfds = hs_bindgen_6c2631cb96323bff
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_notify_disable@
-foreign import ccall unsafe "hs_bindgen_00a2aacfbe929422" hs_bindgen_00a2aacfbe929422 ::
+foreign import ccall unsafe "hs_bindgen_00a2aacfbe929422" hs_bindgen_00a2aacfbe929422_base ::
+     Ptr.Ptr Void
+  -> FC.CUInt
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_notify_disable@
+hs_bindgen_00a2aacfbe929422 ::
      Ptr.Ptr CURLM
   -> FC.CUInt
   -> IO CURLMcode
+hs_bindgen_00a2aacfbe929422 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_00a2aacfbe929422_base
 
 {-| __C declaration:__ @curl_multi_notify_disable@
 
-    __defined at:__ @multi.h:543:23@
+    __defined at:__ @multi.h 543:23@
 
     __exported by:__ @curl\/curl.h@
 -}
@@ -602,14 +771,22 @@ curl_multi_notify_disable =
   hs_bindgen_00a2aacfbe929422
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_notify_enable@
-foreign import ccall unsafe "hs_bindgen_2bc85ea870c79691" hs_bindgen_2bc85ea870c79691 ::
+foreign import ccall unsafe "hs_bindgen_2bc85ea870c79691" hs_bindgen_2bc85ea870c79691_base ::
+     Ptr.Ptr Void
+  -> FC.CUInt
+  -> IO FC.CInt
+
+-- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Unsafe_curl_multi_notify_enable@
+hs_bindgen_2bc85ea870c79691 ::
      Ptr.Ptr CURLM
   -> FC.CUInt
   -> IO CURLMcode
+hs_bindgen_2bc85ea870c79691 =
+  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_2bc85ea870c79691_base
 
 {-| __C declaration:__ @curl_multi_notify_enable@
 
-    __defined at:__ @multi.h:546:23@
+    __defined at:__ @multi.h 546:23@
 
     __exported by:__ @curl\/curl.h@
 -}
