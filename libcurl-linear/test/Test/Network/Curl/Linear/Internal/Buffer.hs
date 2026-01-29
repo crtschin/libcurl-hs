@@ -24,7 +24,7 @@ import Test.Sandwich.QuickCheck (introduceQuickCheck, prop)
 import Prelude
 
 tests :: TopSpec
-tests = describe "RingBuffer" $ do
+tests = describe "Buffer" $ do
   describe "Basic Properties" $ do
     it "new buffer has size 0" $ liftIO $ do
       Buffer.new 1024 $ \buf -> do

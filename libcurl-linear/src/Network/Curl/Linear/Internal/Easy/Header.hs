@@ -9,7 +9,6 @@ import Foreign.C (peekCString)
 import Generated.Curl.Curl qualified as C
 import Generated.Curl.Curl.Safe qualified as Safe
 import Network.Curl.Linear.Internal.Types
-import Network.Curl.Linear.Internal.Utils qualified as Linear
 import Prelude.Linear as L
 import Streaming.Linear qualified as Linear
 import Streaming.Prelude.Linear qualified as Linear
@@ -29,25 +28,47 @@ curlGetLastHeaders = Unsafe.toLinear helper
     (headers, handle) <- Linear.foldM addHeader (L.pure (CurlHeaders N.mempty)) L.pure $ headerStream h
     L.pure (handle, headers)
 
-  getHeader :: CurlEasy %1 -> Linear.IO (CurlEasy, Maybe (Text, Text))
-  getHeader = Unsafe.toLinear $ \h -> Linear.fromSystemIO $ do
-    headerPtr <-
-      Safe.curl_easy_nextheader
-        (easyHandle h)
-        (fromIntegral C.cURLH_HEADER)
-        (-1)
-        nullPtr
-    if headerPtr N.== nullPtr
-      then N.pure (h, Nothing)
-      else do
-        curlHeader <- peek headerPtr
-        curlHeaderName <- T.pack N.<$> peekCString (C.curl_header_name curlHeader)
-        curlHeaderValue <- T.pack N.<$> peekCString (C.curl_header_value curlHeader)
-        N.pure (h, Just (curlHeaderName, curlHeaderValue))
+getLastHeadersIO :: CurlEasy -> IO CurlHeaders
+getLastHeadersIO (CurlEasy h _) = do
+  let
+    loop prevPtr acc = do
+      nextPtr <-
+        Safe.curl_easy_nextheader
+          h
+          (fromIntegral C.cURLH_HEADER)
+          (-1)
+          prevPtr
+      if nextPtr N.== nullPtr
+        then N.return acc
+        else do
+          curlHeader <- peek nextPtr
+          curlHeaderName <- T.pack N.<$> peekCString (C.curl_header_name curlHeader)
+          curlHeaderValue <- T.pack N.<$> peekCString (C.curl_header_value curlHeader)
+          loop nextPtr (M.insert curlHeaderName curlHeaderValue acc)
+  CurlHeaders N.<$> loop nullPtr M.empty
 
-  headerStream :: CurlEasy %1 -> Linear.Stream (Linear.Of (Text, Text)) Linear.IO CurlEasy
-  headerStream = Linear.unfold $ Unsafe.toLinear $ \h -> Linear.fromSystemIO $ do
-    (h', result) <- Linear.toSystemIO $ getHeader h
-    case result of
-      Nothing -> N.pure $ Left h'
-      Just (name, value) -> N.pure $ Right ((name, value) Linear.:> h')
+getHeader :: (CurlEasy, Ptr C.Curl_header) %1 -> Linear.IO (CurlEasy, Maybe (Ur (Text, Text), Ptr C.Curl_header))
+getHeader = Unsafe.toLinear $ \(h, prevPtr) -> Linear.fromSystemIO $ do
+  headerPtr <-
+    Safe.curl_easy_nextheader
+      h.easyHandle
+      (fromIntegral C.cURLH_HEADER)
+      (-1)
+      prevPtr
+  if headerPtr N.== nullPtr
+    then N.pure (h, Nothing)
+    else do
+      curlHeader <- peek headerPtr
+      curlHeaderName <- T.pack N.<$> peekCString (C.curl_header_name curlHeader)
+      curlHeaderValue <- T.pack N.<$> peekCString (C.curl_header_value curlHeader)
+      N.pure (h, Just (Ur (curlHeaderName, curlHeaderValue), headerPtr))
+
+headerStream :: CurlEasy %1 -> Linear.Stream (Linear.Of (Text, Text)) Linear.IO CurlEasy
+headerStream = Linear.unfold (\s -> runState s) . (,nullPtr)
+ where
+   runState :: (CurlEasy, Ptr C.Curl_header) %1 -> Linear.IO (Either CurlEasy (Linear.Of (Text, Text) (CurlEasy, Ptr C.Curl_header)))
+   runState = Unsafe.toLinear $ \s -> L.do
+     (h, res) <- getHeader s
+     case res of
+       Nothing -> L.pure $ Left h
+       Just (Ur val, nextPtr) -> L.pure $ Right (val Linear.:> (h, nextPtr))

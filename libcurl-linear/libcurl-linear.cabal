@@ -16,9 +16,12 @@ common shared
     DataKinds
     DeriveGeneric
     DerivingVia
+    DuplicateRecordFields
     GADTs
     LinearTypes
+    NoFieldSelectors
     NoImplicitPrelude
+    OverloadedRecordDot
     QualifiedDo
     RecordWildCards
     TypeData
@@ -37,6 +40,7 @@ library
     , atomic-primops
     , bytestring
     , containers
+    , deepseq
     , fin
     , hs-bindgen-runtime
     , libcurl-bindings
@@ -50,10 +54,12 @@ library
   exposed-modules:
     Network.Curl.Linear.Easy
     Network.Curl.Linear.Internal.Buffer
+    Network.Curl.Linear.Internal.ByteView
     Network.Curl.Linear.Internal.Easy.Header
     Network.Curl.Linear.Internal.Easy.Info
     Network.Curl.Linear.Internal.Easy.Option
     Network.Curl.Linear.Internal.Easy.Perform
+    Network.Curl.Linear.Internal.Easy.Stream
     Network.Curl.Linear.Internal.Handle
     Network.Curl.Linear.Internal.Multi
     Network.Curl.Linear.Internal.Multi.Option
@@ -74,6 +80,7 @@ test-suite libcurl-linear-tests
     , QuickCheck
     , sandwich
     , sandwich-quickcheck
+    , stm
     , temporary
     , text
 
@@ -81,6 +88,7 @@ test-suite libcurl-linear-tests
   other-modules:
     Test.Network.Curl.Linear
     Test.Network.Curl.Linear.Internal.Buffer
+    Test.Network.Curl.Linear.Internal.ByteView
 
 executable example-libcurl-linear-client
   import:         shared, executable-shared

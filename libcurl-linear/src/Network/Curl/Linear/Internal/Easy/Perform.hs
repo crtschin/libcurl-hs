@@ -1,156 +1,122 @@
-module Network.Curl.Linear.Internal.Easy.Perform where
+module Network.Curl.Linear.Internal.Easy.Perform
+  ( curlResult,
+    perform,
+    perform_,
+    performStream,
+  )
+where
 
-import Control.Concurrent.Async (Async, wait, withAsync)
+import Control.Concurrent.Async (link, withAsync)
 import Control.Concurrent.STM
-import Control.Exception (bracket)
-import Control.Functor.Linear qualified as L
-import Control.Monad (unless, when)
+import Control.Exception (bracket, finally)
+import Control.Monad (when)
 import Data.ByteString qualified as BS
 import Data.ByteString.Unsafe qualified as BS
+import Data.Void (Void)
 import Foreign
 import Foreign.C.String (peekCString)
 import Generated.Curl.Curl qualified as C
 import Generated.Curl.Easy.Safe qualified as Safe
+import Generated.Curl.Easy.SetOpt.Instances.Unsafe qualified as Opt
 import Network.Curl.Linear.Internal.Buffer qualified as Buffer
+import Network.Curl.Linear.Internal.ByteView
 import Network.Curl.Linear.Internal.Easy.Header
 import Network.Curl.Linear.Internal.Easy.Option
+import Network.Curl.Linear.Internal.Easy.Stream
 import Network.Curl.Linear.Internal.Types
-import Network.Curl.Linear.Internal.Utils qualified as Linear
-import Prelude.Linear as L
-import Streaming.Linear qualified as Linear
+import Network.Curl.Linear.Internal.Utils qualified as Utils
+import Prelude.Linear
+import Streaming.Linear qualified as S
+import System.IO.Linear qualified as LIO
 import System.IO.Linear qualified as Linear
+import System.IO.Unsafe qualified as Unsafe
 import Unsafe.Linear qualified as Unsafe
 import Prelude qualified as N
 
 -- | Perform the CURL request.
-perform_ :: CurlEasy %1 -> Linear.IO CurlEasy
-perform_ = Unsafe.toLinear doPerform
- where
-  doPerform handle@(CurlEasy h _) = Linear.fromSystemIO $ do
-    _ <- Safe.curl_easy_perform h
-    N.pure handle
+--
+-- Note that this will swallow failures.
+perform_ :: CurlEasy %1 -> CurlEasy
+perform_ curlHandle =
+  case perform curlHandle of
+    (handle', result) -> (result `lseq` handle')
 
 -- | Perform the CURL request and return the result.
 --
 -- Requires 'CurloptErrorbuffer' to be set, otherwise a placeholder error
 -- message will be used to derive the result.
-perform :: CurlEasy %1 -> Linear.IO (CurlEasy, Ur CurlEasyResult)
+perform :: CurlEasy %1 -> (CurlEasy, Ur CurlEasyResult)
 perform = Unsafe.toLinear doPerform
- where
-  doPerform handle@(CurlEasy h bufRef) = L.do
-    code <- Linear.fromSystemIO $ Safe.curl_easy_perform h
-    result <- curlResult bufRef code
-    L.pure (handle, result)
-
-data StreamBuffer = StreamBuffer
-  { curlHandle :: CurlEasy
-  , getStreamBuffer :: Buffer.Buffer
-  , bufferIsEmpty :: TVar Bool
-  , requestFinished :: TVar Bool
-  , responseHeaders :: TVar (Maybe CurlHeaders)
-  }
-
-newtype StreamResult = StreamResult
-  { getStreamResult :: Ur CurlEasyResult
-  }
-
-instance Consumable StreamResult where
-  consume StreamResult{..} = consume getStreamResult
-
-instance Dupable StreamResult where
-  dup2 = Unsafe.toLinear $ \e -> (e, e)
-
-instance Movable StreamResult where
-  move = Unsafe.toLinear Ur
+  where
+    doPerform curlHandle@(CurlEasy h _) =
+      let code = Unsafe.unsafePerformIO $ Safe.curl_easy_perform h
+          result = curlResult curlHandle code
+       in result
 
 -- | Perform the CURL request and return the result.
 --
+-- This function implements a zero-copy, double-buffered streaming interface.
+-- It runs the libcurl 'perform' operation in a background thread and provides
+-- the results to the caller as a linear stream.
+--
+-- Overwrites the following options:
+-- - CurloptWritedata
+-- - CurloptWritefunction
+--
 -- Requires 'CurloptErrorbuffer' to be set, otherwise a placeholder error
--- message will be used to derive the result. Will overwrite `CurloptWritedata`
--- and `CurloptWritefunction`, using a relatively simple buffer
-performStream
-  :: StreamOptions
-  -> CurlEasy
-  %1 -> ( Ur CurlHeaders
-          %1 -> Linear.Stream (Linear.Of BS.ByteString) Linear.IO StreamResult
-          %1 -> Linear.IO (Ur r)
-        )
-  %1 -> Linear.IO (CurlEasy, Ur r)
-performStream streamOption = do
-  Unsafe.toLinear2 (doPerform streamOption)
- where
-  createStream
-    :: Async C.CURLcode
-    -> CurlErrorBuffer
-    -> StreamBuffer
-    -> Linear.IO (Either StreamResult (Linear.Of BS.ByteString StreamBuffer))
-  createStream curlThread curlErrorBuffer performBuffer = L.do
-    -- Check if we should stop: download finished AND buffer has no data
-    shouldStop <- Linear.fromSystemIO $ atomically $ do
-      isFinished <- readTVar (requestFinished performBuffer)
-      if not isFinished
-        then do
-          isEmpty <- readTVar (bufferIsEmpty performBuffer)
-          when isEmpty retry
-          N.pure False
-        else do
-          readTVar (bufferIsEmpty performBuffer)
+-- message will be used to derive the result.
+performStream ::
+  StreamOptions ->
+  CurlEasy %1 ->
+  ( CurlHeaders ->
+    S.Stream (S.Of ByteView) LIO.IO StreamResult %1 ->
+    LIO.IO (Ur r)
+  ) %1 ->
+  (CurlEasy, Ur r)
+performStream streamOption = Unsafe.toLinear2 (doPerform streamOption)
+  where
+    doPerform ::
+      StreamOptions ->
+      CurlEasy ->
+      ( CurlHeaders ->
+        S.Stream (S.Of ByteView) LIO.IO StreamResult %1 ->
+        LIO.IO (Ur r)
+      ) ->
+      (CurlEasy, Ur r)
+    doPerform streamOptions curlHandle act = Unsafe.unsafePerformIO $ do
+      Buffer.new streamOptions.bufferSizeBytes $ \payloadBuffer -> do
+        buffer <-
+          StreamBuffer curlHandle payloadBuffer
+            N.<$> newTVarIO Awaiting
+            N.<*> newTVarIO False
+            N.<*> newTVarIO Nothing
 
-    if shouldStop
-      then L.do
-        code <- Linear.fromSystemIO $ wait curlThread
-        result <- curlResult curlErrorBuffer code
-        L.pure $ Left $ StreamResult result
-      else Linear.fromSystemIO $ do
-        contents <- Buffer.unsafeToByteString (getStreamBuffer performBuffer)
-        -- Mark buffer as empty after reading
-        atomically $ writeTVar (bufferIsEmpty performBuffer) True
-        N.pure $ Right (contents Linear.:> performBuffer)
+        let actionOn handle' = do
+              -- Wait for headers before starting the user-provided action.
+              headers <- atomically $ do
+                headers <- readTVar buffer.responseHeaders
+                N.maybe retry N.pure headers
 
-  doPerform
-    :: StreamOptions
-    -> CurlEasy
-    -> ( Ur CurlHeaders
-         %1 -> Linear.Stream (Linear.Of BS.ByteString) Linear.IO StreamResult
-         %1 -> Linear.IO (Ur r)
-       )
-    -> Linear.IO (CurlEasy, Ur r)
-  doPerform streamOptions handle act = Linear.fromSystemIO $ do
-    Buffer.new (bufferSizeBytes streamOptions) $ \payloadBuffer -> do
-      buffer <-
-        StreamBuffer handle payloadBuffer
-          N.<$> newTVarIO True
-          N.<*> newTVarIO False
-          N.<*> newTVarIO Nothing
+              -- Wait for the user-provided action to complete.
+              res <- Utils.toSystemIO $ act headers $ flip S.unfold buffer $ Unsafe.toLinear createStream
 
-      bracket (newStablePtr buffer) freeStablePtr $ \stableBuffer -> do
-        let handle' = setWriteFunction @StreamBuffer stableBuffer performStreamWriteFunction handle
-            doDownload = do
-              result <- Safe.curl_easy_perform (easyHandle handle')
-              atomically (writeTVar (requestFinished buffer) True)
-              N.pure result
+              N.pure (handle', res)
 
-        withAsync doDownload $ \threadId -> Linear.toSystemIO $ L.do
-          headers <- Linear.fromSystemIOU $ atomically $ do
-            isFinished <- readTVar (requestFinished buffer)
-            headers <- readTVar (responseHeaders buffer)
-            let checkWait = if isFinished then N.pure (CurlHeaders N.mempty) else retry
-            N.maybe checkWait N.pure headers
+        bracket (newStablePtr buffer) freeStablePtr $ \stableBuffer -> do
+          let handle' = setWriteFunction @StreamBuffer stableBuffer performStreamWriteFunction curlHandle
+          (handle_out, result) <- withAsync (doDownload handle' buffer payloadBuffer) $ \thread ->
+            link thread N.>> do
+              actionOn handle' `finally` atomically (writeTVar buffer.cancelFlag True)
 
-          result <-
-            act headers
-              $ flip Linear.unfold buffer
-              $ Unsafe.toLinear
-              $ createStream threadId
-              $ easyErrorBuffer handle'
+          -- Reset callbacks to avoid use-after-free of the StablePtr after
+          -- bracket exits. Need to do this after the background thread has
+          -- joined, as the perform needs to be done.
+          let handle_final =
+                setOption Opt.CurloptWritefunction (nullPtr :: Ptr Void)
+                  . setOption Opt.CurloptWritedata (nullPtr :: Ptr Void)
+                  $ handle_out
 
-          -- NB: the handle doesn't escape while curl_easy_perform is executed.
-          -- The thread doing the FFI call will get a `uninterruptibleCancel`,
-          -- blocking until the call returns.
-          Linear.fromSystemIO $ atomically $ do
-            isFinished <- readTVar (requestFinished buffer)
-            unless isFinished retry
-          L.pure (handle', result)
+          N.pure (handle_final, result)
 
 -- | The consumer loop (unfolded into a linear stream).
 -- It waits for data to become ready, then hands it to the user.
@@ -223,6 +189,7 @@ doDownload (curlHandle) buffer payloadBuffer = do
       when canFinish $ do
         let (_, code) = curlResult curlHandle result
         atomically $ writeTVar buffer.streamState (Finished $ StreamResult $ unur code)
+
       N.pure result
 
 -- | The write callback provided to libcurl.
@@ -231,39 +198,48 @@ doDownload (curlHandle) buffer payloadBuffer = do
 performStreamWriteFunction :: CurlWriteFunction StreamBuffer
 performStreamWriteFunction = CurlWriteFunction $ \content _ bsLen innerBufferPtr -> do
   buffer <- deRefStablePtr innerBufferPtr
-  headers <- readTVarIO (responseHeaders buffer)
-  case headers of
-    Nothing -> do
-      (_, h) <- Linear.toSystemIO $ curlGetLastHeaders (curlHandle buffer)
-      atomically $ writeTVar (responseHeaders buffer) (Just h)
-    Just _ -> N.pure ()
 
-  -- SAFETY: Writing entails copying over the bytes from the given pointer to
-  -- the destination buffer. We do not keep references to the buffer around
-  next <- BS.unsafePackCStringLen (content, fromIntegral bsLen)
-  let
-    continueWriting toWrite = do
-      atomically $ writeTVar (bufferIsEmpty buffer) False
-      unwritten <- Buffer.write toWrite (getStreamBuffer buffer)
-      if BS.null unwritten
-        then N.pure ()
-        else do
-          atomically $ do
-            isEmpty <- readTVar (bufferIsEmpty buffer)
-            unless isEmpty retry
-          continueWriting unwritten
+  -- Check for cancellation signal at the start
+  canceled <- readTVarIO buffer.cancelFlag
+  if canceled
+    then N.pure 0
+    else do
+      headers <- readTVarIO buffer.responseHeaders
+      case headers of
+        Nothing -> do
+          (_, h) <- Utils.toSystemIO $ curlGetLastHeaders buffer.easyHandle
+          atomically $ writeTVar buffer.responseHeaders (Just h)
+        Just _ -> N.pure ()
 
-  continueWriting next
-  N.pure bsLen
+      -- SAFETY: Writing entails copying over the bytes from the given pointer to
+      -- the destination buffer. We do not keep references to the buffer around.
+      next <- BS.unsafePackCStringLen (castPtr content, fromIntegral bsLen)
+      let continueWriting toWrite = do
+            unwritten <- Buffer.write toWrite buffer.getStreamBuffer
 
-curlResult :: CurlErrorBuffer -> C.CURLcode %1 -> Linear.IO (Ur CurlEasyResult)
-curlResult (CurlErrorBuffer bufRef) = Unsafe.toLinear $ \code -> L.do
+            if BS.null unwritten
+              then N.pure bsLen
+              else do
+                -- The primary buffer is full.
+                -- Wait for the secondary buffer to be released by the consumer or cancellation.
+                bufferFree <- atomically $ waitForAwaiting buffer
+
+                if N.not bufferFree
+                  then N.pure 0
+                  else do
+                    -- Transition: Awaiting -> Available
+                    -- Swap the primary buffer contents into a ByteString and signal availability.
+                    bs <- Buffer.unsafeToByteString buffer.getStreamBuffer
+                    atomically $ writeTVar buffer.streamState (Available bs)
+                    continueWriting unwritten
+
+      continueWriting next
+
+curlResult :: CurlEasy %1 -> C.CURLcode %1 -> (CurlEasy, Ur CurlEasyResult)
+curlResult = Unsafe.toLinear2 $ \curlHandle@(CurlEasy _ errorBuffer) code -> do
   if code N.== C.CURLE_OK
-    then L.pure $ move CurlEasyResultOk
-    else L.do
+    then (curlHandle, move CurlEasyResultOk)
+    else
       -- Try to read error message from buffer if one was set
-      Ur mbuf <- Linear.readIORef (unur bufRef)
-      errMsg <- case mbuf of
-        N.Just buf -> Linear.fromSystemIO $ peekCString buf
-        N.Nothing -> L.pure "Error occurred"
-      L.pure $ move $ CurlEasyResultError (CurlError (N.fromIntegral $ C.un_CURLcode code) errMsg)
+      let errMsg = Unsafe.unsafePerformIO $ peekCString errorBuffer
+       in errMsg `seq` (curlHandle, move (CurlEasyResultError (CurlError (N.fromIntegral (C.unwrapCURLcode code)) errMsg)))

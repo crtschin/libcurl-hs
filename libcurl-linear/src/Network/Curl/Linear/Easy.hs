@@ -36,7 +36,6 @@ module Network.Curl.Linear.Easy
 
     -- * curl_easy_perform
   , StreamOptions (..)
-  , StreamResult (..)
   , perform
   , perform_
   , performStream

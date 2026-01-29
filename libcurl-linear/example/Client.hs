@@ -2,23 +2,23 @@ module Main where
 
 import Control.Applicative qualified as N
 import Control.Functor.Linear qualified as L
-import Data.ByteString qualified as BS
 import Data.Text (Text)
 import Data.Text qualified as T
 import Network.Curl.Linear.Easy
+import Network.Curl.Linear.Internal.ByteView
+import Network.Curl.Linear.Internal.Easy.Stream
 import Network.Curl.Linear.Internal.Utils qualified as Linear
 import Options.Applicative
-import Prelude.Linear as L
-import Streaming.Prelude.Linear qualified as L
+import Prelude.Linear
 import System.Directory
 import System.IO
 import System.IO.Linear qualified as Linear
 import Prelude qualified as N
 
 data Options = Options
-  { url :: Text
-  , output :: FilePath
-  , verbose :: N.Bool
+  { url :: Text,
+    output :: FilePath,
+    verbose :: N.Bool
   }
   deriving (N.Show)
 
@@ -41,30 +41,33 @@ opts =
 main :: N.IO ()
 main = do
   options <- execParser opts
-  result <- withFile (output options) WriteMode $ \file -> do
+  result <- withFile options.output WriteMode $ \file -> do
     let streamOptions = StreamOptions (256 * 1024)
     Linear.withLinearIO $ L.do
-      withCurlGlobal $ \global -> L.do
-        result <- withCurlEasy global $ \handle -> L.do
-          (handle', result) <- performStream
-            streamOptions
-            ( handle
-                & setUrl (url options)
-                & setFollowLocation N.True
-                & setTimeout 10
-                & setVerbose (verbose options)
-                & setErrorBuffer
-            )
-            $ \headers stream -> L.do
-              let writeHandle bs = Linear.fromSystemIO $ BS.hPut file bs
-              StreamResult result <- L.mapM_ writeHandle stream
-              L.pure $ headers `lseq` result
-          L.pure (Linear.ScopedResult handle' result)
-        L.pure $ Linear.ScopedResult global result
+      L.pure $! move $! withCurlGlobal $ \global -> move $ withCurlEasy global $ \h ->
+        let createHandle =
+              setUrl options.url
+                . setFollowLocation N.True
+                . setTimeout 10
+                . setVerbose options.verbose
+                . setErrorBuffer
+            performIt handle =
+              performStream
+                streamOptions
+                handle
+                ( \headers stream -> L.do
+                    let writeHandle = writeView file
+                    StreamResult result <- Linear.mapML_ @_ @Linear.IO writeHandle stream
+                    L.pure (headers `lseq` move result)
+                )
+         in case createHandle h of
+              handle' -> case performIt handle' of
+                (handle'', result') ->
+                  Linear.ScopedResult handle'' result'
 
   case result of
     CurlEasyResultOk -> do
-      N.putStrLn $ "Downloaded " N.<> T.unpack (url options) N.<> " to " N.<> output options
+      N.putStrLn $ "Downloaded " N.<> T.unpack options.url N.<> " to " N.<> options.output
     CurlEasyResultError err -> do
-      removeFile (output options)
-      N.putStrLn $ "Error: " N.<> errorMessage err
+      removeFile options.output
+      N.putStrLn $ "Error: " N.<> err.errorMessage
