@@ -152,6 +152,82 @@ performStream streamOption = do
             unless isFinished retry
           L.pure (handle', result)
 
+-- | The consumer loop (unfolded into a linear stream).
+-- It waits for data to become ready, then hands it to the user.
+createStream ::
+  StreamBuffer %1 ->
+  Linear.IO (Either StreamResult (S.Of ByteView StreamBuffer))
+createStream = Unsafe.toLinear $ \performBuffer -> Linear.fromSystemIO $ do
+  res <- atomically $ do
+    canceled <- readTVar performBuffer.cancelFlag
+    if canceled
+      then N.pure $ N.Left (StreamResult CurlEasyResultOk)
+      else do
+        state <- readTVar performBuffer.streamState
+        case state of
+          -- Wait for the producer to provide data or finish.
+          Awaiting -> retry
+          Available bs -> N.pure $ N.Right bs
+          Finished res -> N.pure $ N.Left res
+
+  case res of
+    N.Left result -> N.pure $ Left result
+    N.Right bs -> do
+      -- The release action for the ByteView.
+      -- Transition: Available -> Awaiting
+      let release = writeTVar performBuffer.streamState Awaiting
+      N.pure $ Right (ByteView bs release S.:> performBuffer)
+
+-- | STM action that waits for the stream state to reach 'Awaiting' (buffer
+-- free), or returns early if the cancel flag is set.
+-- Returns 'True' if 'Awaiting' was reached, 'False' if cancelled.
+waitForAwaiting :: StreamBuffer -> STM Bool
+waitForAwaiting buffer = do
+  c <- readTVar buffer.cancelFlag
+  if c
+    then N.pure False
+    else do
+      state <- readTVar buffer.streamState
+      case state of
+        Awaiting -> N.pure True
+        _ -> retry
+
+-- | The background download thread logic.
+-- It runs libcurl, flushes the final buffer, and signals completion.
+doDownload :: CurlEasy -> StreamBuffer -> Buffer.Buffer -> N.IO C.CURLcode
+doDownload (curlHandle) buffer payloadBuffer = do
+  result <- Safe.curl_easy_perform curlHandle.easyHandle
+  canceled <- readTVarIO buffer.cancelFlag
+
+  if canceled
+    then N.pure result
+    else do
+      -- Ensure headers are populated even if body was empty
+      h <- readTVarIO buffer.responseHeaders
+      when (N.null h) $ do
+        headers <- getLastHeadersIO curlHandle
+        atomically $ writeTVar buffer.responseHeaders (Just headers)
+
+      -- Flush the final primary buffer.
+      sz <- Buffer.size payloadBuffer
+      when (sz N.> 0) $ do
+        canFlush <- atomically $ waitForAwaiting buffer
+        when canFlush $ do
+          bs <- Buffer.unsafeToByteString payloadBuffer
+          atomically $ writeTVar buffer.streamState (Available bs)
+
+      -- Wait for the consumer to finish the just emitted last block.
+      canFinish <- atomically $ waitForAwaiting buffer
+
+      -- Wrap up and return the result.
+      when canFinish $ do
+        let (_, code) = curlResult curlHandle result
+        atomically $ writeTVar buffer.streamState (Finished $ StreamResult $ unur code)
+      N.pure result
+
+-- | The write callback provided to libcurl.
+-- It writes data into the primary buffer. If the buffer is full, it blocks
+-- until the secondary buffer is free, swaps them, and signals the consumer.
 performStreamWriteFunction :: CurlWriteFunction StreamBuffer
 performStreamWriteFunction = CurlWriteFunction $ \content _ bsLen innerBufferPtr -> do
   buffer <- deRefStablePtr innerBufferPtr

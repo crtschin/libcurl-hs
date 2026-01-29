@@ -1,3 +1,4 @@
 packages:
   libcurl-bindings
   libcurl-linear
+  libcurl-benches

@@ -1,0 +1,42 @@
+cabal-version:   3.8
+name:            libcurl-benches
+version:         0.1.0.0
+license:         BSD-3-Clause
+author:          Curtis Chin Jen Sem
+maintainer:      csochinjensem@gmail.com
+build-type:      Simple
+
+common shared
+  default-language:   GHC2021
+  default-extensions:
+    DataKinds
+    DeriveGeneric
+    DerivingVia
+    GADTs
+    LinearTypes
+    NoImplicitPrelude
+    QualifiedDo
+    RecordWildCards
+    TypeData
+
+  ghc-options:        -Wall
+
+benchmark libcurl-benchmarks
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: bench
+  main-is:        Main.hs
+  ghc-options:    -threaded -rtsopts "-with-rtsopts=-A32M"
+  build-depends:
+    , base
+    , bytestring
+    , deepseq
+    , directory
+    , hs-bindgen-runtime
+    , libcurl-bindings
+    , libcurl-linear
+    , linear-base
+    , tasty
+    , tasty-bench
+    , tasty-hunit
+    , text
