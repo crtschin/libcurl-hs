@@ -74,57 +74,88 @@ hstypes:
     newtype:
       constructor: CURLMSG
       fields:
-      - un_CURLMSG
-      ffitype: CUInt
+      - unwrapCURLMSG
   instances:
+  - CEnum
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - Prim
   - Read
+  - ReadRaw
+  - SequentialCEnum
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: CURLMcode
   representation:
     newtype:
       constructor: CURLMcode
       fields:
-      - un_CURLMcode
-      ffitype: CInt
+      - unwrapCURLMcode
   instances:
+  - CEnum
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - Prim
   - Read
+  - ReadRaw
+  - SequentialCEnum
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: CURLMinfo_offt
   representation:
     newtype:
       constructor: CURLMinfo_offt
       fields:
-      - un_CURLMinfo_offt
-      ffitype: CUInt
+      - unwrapCURLMinfo_offt
   instances:
+  - CEnum
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - Prim
   - Read
+  - ReadRaw
+  - SequentialCEnum
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: CURLMoption
   representation:
     newtype:
       constructor: CURLMoption
       fields:
-      - un_CURLMoption
-      ffitype: CUInt
+      - unwrapCURLMoption
   instances:
+  - CEnum
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - Prim
   - Read
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: CURLMsg
   representation:
     record:
@@ -134,77 +165,110 @@ hstypes:
       - cURLMsg_easy_handle
       - cURLMsg_data
   instances:
+  - Generic
+  - HasCField
+  - HasField
+  - ReadRaw
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: CURLMsg_data
   representation:
     newtype:
       constructor: CURLMsg_data
       fields:
-      - un_CURLMsg_data
+      - unwrapCURLMsg_data
   instances:
+  - Generic
+  - HasCField
+  - HasField
+  - ReadRaw
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: C__Fd_mask
   representation:
     newtype:
       constructor: C__Fd_mask
       fields:
-      - un_C__Fd_mask
-      ffitype: CLong
+      - unwrapC__Fd_mask
   instances:
+  - Bitfield
   - Bits
   - Bounded
   - Enum
   - Eq
   - FiniteBits
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Integral
   - Ix
   - Num
   - Ord
   - Prim
   - Read
+  - ReadRaw
   - Real
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: Curl_multi_timer_callback
   representation:
     newtype:
       constructor: Curl_multi_timer_callback
       fields:
-      - un_Curl_multi_timer_callback
-      ffitype: FunPtr
+      - unwrapCurl_multi_timer_callback
   instances:
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: Curl_notify_callback
   representation:
     newtype:
       constructor: Curl_notify_callback
       fields:
-      - un_Curl_notify_callback
-      ffitype: FunPtr
+      - unwrapCurl_notify_callback
   instances:
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: Curl_push_callback
   representation:
     newtype:
       constructor: Curl_push_callback
       fields:
-      - un_Curl_push_callback
-      ffitype: FunPtr
+      - unwrapCurl_push_callback
   instances:
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: Curl_pushheaders
   representation: emptydata
 - hsname: Curl_socket_callback
@@ -212,14 +276,19 @@ hstypes:
     newtype:
       constructor: Curl_socket_callback
       fields:
-      - un_Curl_socket_callback
-      ffitype: FunPtr
+      - unwrapCurl_socket_callback
   instances:
   - Eq
-  - HasBaseForeignType
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
   - Ord
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: Curl_waitfd
   representation:
     record:
@@ -230,9 +299,14 @@ hstypes:
       - curl_waitfd_revents
   instances:
   - Eq
-  - Prim
+  - Generic
+  - HasCField
+  - HasField
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
 - hsname: Fd_set
   representation:
     record:
@@ -241,5 +315,11 @@ hstypes:
       - fd_set___fds_bits
   instances:
   - Eq
+  - Generic
+  - HasCField
+  - HasField
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw

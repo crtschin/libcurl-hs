@@ -1,21 +1,57 @@
 {-# LANGUAGE CApiFFI #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_HADDOCK prune #-}
 
-module Generated.Curl.Curl.FunPtr where
+module Generated.Curl.Curl.FunPtr
+    ( Generated.Curl.Curl.FunPtr.curl_easy_header
+    , Generated.Curl.Curl.FunPtr.curl_easy_nextheader
+    , Generated.Curl.Curl.FunPtr.curl_strequal
+    , Generated.Curl.Curl.FunPtr.curl_strnequal
+    , Generated.Curl.Curl.FunPtr.curl_mime_init
+    , Generated.Curl.Curl.FunPtr.curl_mime_free
+    , Generated.Curl.Curl.FunPtr.curl_mime_addpart
+    , Generated.Curl.Curl.FunPtr.curl_mime_name
+    , Generated.Curl.Curl.FunPtr.curl_mime_filename
+    , Generated.Curl.Curl.FunPtr.curl_mime_type
+    , Generated.Curl.Curl.FunPtr.curl_mime_encoder
+    , Generated.Curl.Curl.FunPtr.curl_mime_data
+    , Generated.Curl.Curl.FunPtr.curl_mime_filedata
+    , Generated.Curl.Curl.FunPtr.curl_mime_data_cb
+    , Generated.Curl.Curl.FunPtr.curl_mime_subparts
+    , Generated.Curl.Curl.FunPtr.curl_mime_headers
+    , Generated.Curl.Curl.FunPtr.curl_getenv
+    , Generated.Curl.Curl.FunPtr.curl_version
+    , Generated.Curl.Curl.FunPtr.curl_easy_escape
+    , Generated.Curl.Curl.FunPtr.curl_escape
+    , Generated.Curl.Curl.FunPtr.curl_easy_unescape
+    , Generated.Curl.Curl.FunPtr.curl_unescape
+    , Generated.Curl.Curl.FunPtr.curl_free
+    , Generated.Curl.Curl.FunPtr.curl_global_init
+    , Generated.Curl.Curl.FunPtr.curl_global_init_mem
+    , Generated.Curl.Curl.FunPtr.curl_global_cleanup
+    , Generated.Curl.Curl.FunPtr.curl_global_trace
+    , Generated.Curl.Curl.FunPtr.curl_global_sslset
+    , Generated.Curl.Curl.FunPtr.curl_slist_append
+    , Generated.Curl.Curl.FunPtr.curl_slist_free_all
+    , Generated.Curl.Curl.FunPtr.curl_getdate
+    , Generated.Curl.Curl.FunPtr.curl_share_init
+    , Generated.Curl.Curl.FunPtr.curl_share_cleanup
+    , Generated.Curl.Curl.FunPtr.curl_version_info
+    , Generated.Curl.Curl.FunPtr.curl_easy_strerror
+    , Generated.Curl.Curl.FunPtr.curl_share_strerror
+    , Generated.Curl.Curl.FunPtr.curl_easy_pause
+    , Generated.Curl.Curl.FunPtr.curl_easy_ssls_import
+    , Generated.Curl.Curl.FunPtr.curl_easy_ssls_export
+    )
+  where
 
-import qualified Foreign.C as FC
-import qualified GHC.IO.Unsafe
-import qualified GHC.Ptr as Ptr
-import qualified HsBindgen.Runtime.ConstPtr
-import qualified HsBindgen.Runtime.HasBaseForeignType
-import qualified HsBindgen.Runtime.Prelude
-import Data.Void (Void)
+import qualified HsBindgen.Runtime.Internal.CAPI
+import qualified HsBindgen.Runtime.Internal.Prelude as RIP
+import qualified HsBindgen.Runtime.LibC
+import qualified HsBindgen.Runtime.PtrConst as PtrConst
 import Generated.Curl.Curl
-import Prelude (IO)
 
-$(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
+$(HsBindgen.Runtime.Internal.CAPI.addCSource (HsBindgen.Runtime.Internal.CAPI.unlines
   [ "#include <curl/curl.h>"
   , "/* org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_header */"
   , "__attribute__ ((const))"
@@ -377,12 +413,12 @@ $(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_header@
 foreign import ccall unsafe "hs_bindgen_9c9be084963ed276" hs_bindgen_9c9be084963ed276_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_header@
-hs_bindgen_9c9be084963ed276 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> HsBindgen.Runtime.Prelude.CSize -> FC.CUInt -> FC.CInt -> (Ptr.Ptr (Ptr.Ptr Curl_header)) -> IO CURLHcode))
+hs_bindgen_9c9be084963ed276 :: IO (RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> HsBindgen.Runtime.LibC.CSize -> RIP.CUInt -> RIP.CInt -> RIP.Ptr (RIP.Ptr Curl_header) -> IO CURLHcode))
 hs_bindgen_9c9be084963ed276 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_9c9be084963ed276_base
+  RIP.fromFFIType hs_bindgen_9c9be084963ed276_base
 
 {-# NOINLINE curl_easy_header #-}
 {-| __C declaration:__ @curl_easy_header@
@@ -391,18 +427,18 @@ hs_bindgen_9c9be084963ed276 =
 
     __exported by:__ @curl\/curl.h@
 -}
-curl_easy_header :: Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> HsBindgen.Runtime.Prelude.CSize -> FC.CUInt -> FC.CInt -> (Ptr.Ptr (Ptr.Ptr Curl_header)) -> IO CURLHcode)
+curl_easy_header :: RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> HsBindgen.Runtime.LibC.CSize -> RIP.CUInt -> RIP.CInt -> RIP.Ptr (RIP.Ptr Curl_header) -> IO CURLHcode)
 curl_easy_header =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_9c9be084963ed276
+  RIP.unsafePerformIO hs_bindgen_9c9be084963ed276
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_nextheader@
 foreign import ccall unsafe "hs_bindgen_cd365156b6d754dc" hs_bindgen_cd365156b6d754dc_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_nextheader@
-hs_bindgen_cd365156b6d754dc :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> FC.CUInt -> FC.CInt -> (Ptr.Ptr Curl_header) -> IO (Ptr.Ptr Curl_header)))
+hs_bindgen_cd365156b6d754dc :: IO (RIP.FunPtr (RIP.Ptr CURL -> RIP.CUInt -> RIP.CInt -> RIP.Ptr Curl_header -> IO (RIP.Ptr Curl_header)))
 hs_bindgen_cd365156b6d754dc =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_cd365156b6d754dc_base
+  RIP.fromFFIType hs_bindgen_cd365156b6d754dc_base
 
 {-# NOINLINE curl_easy_nextheader #-}
 {-| __C declaration:__ @curl_easy_nextheader@
@@ -411,746 +447,746 @@ hs_bindgen_cd365156b6d754dc =
 
     __exported by:__ @curl\/curl.h@
 -}
-curl_easy_nextheader :: Ptr.FunPtr ((Ptr.Ptr CURL) -> FC.CUInt -> FC.CInt -> (Ptr.Ptr Curl_header) -> IO (Ptr.Ptr Curl_header))
+curl_easy_nextheader :: RIP.FunPtr (RIP.Ptr CURL -> RIP.CUInt -> RIP.CInt -> RIP.Ptr Curl_header -> IO (RIP.Ptr Curl_header))
 curl_easy_nextheader =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_cd365156b6d754dc
+  RIP.unsafePerformIO hs_bindgen_cd365156b6d754dc
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_strequal@
 foreign import ccall unsafe "hs_bindgen_c85e4780f6f09da6" hs_bindgen_c85e4780f6f09da6_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_strequal@
-hs_bindgen_c85e4780f6f09da6 :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO FC.CInt))
+hs_bindgen_c85e4780f6f09da6 :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst RIP.CChar -> IO RIP.CInt))
 hs_bindgen_c85e4780f6f09da6 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_c85e4780f6f09da6_base
+  RIP.fromFFIType hs_bindgen_c85e4780f6f09da6_base
 
 {-# NOINLINE curl_strequal #-}
 {-| __C declaration:__ @curl_strequal@
 
-    __defined at:__ @curl\/curl.h 2425:17@
+    __defined at:__ @curl\/curl.h 2423:17@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_strequal :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO FC.CInt)
+curl_strequal :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst RIP.CChar -> IO RIP.CInt)
 curl_strequal =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_c85e4780f6f09da6
+  RIP.unsafePerformIO hs_bindgen_c85e4780f6f09da6
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_strnequal@
 foreign import ccall unsafe "hs_bindgen_f5186ddd7db257e7" hs_bindgen_f5186ddd7db257e7_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_strnequal@
-hs_bindgen_f5186ddd7db257e7 :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> HsBindgen.Runtime.Prelude.CSize -> IO FC.CInt))
+hs_bindgen_f5186ddd7db257e7 :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst RIP.CChar -> HsBindgen.Runtime.LibC.CSize -> IO RIP.CInt))
 hs_bindgen_f5186ddd7db257e7 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_f5186ddd7db257e7_base
+  RIP.fromFFIType hs_bindgen_f5186ddd7db257e7_base
 
 {-# NOINLINE curl_strnequal #-}
 {-| __C declaration:__ @curl_strnequal@
 
-    __defined at:__ @curl\/curl.h 2426:17@
+    __defined at:__ @curl\/curl.h 2424:17@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_strnequal :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> HsBindgen.Runtime.Prelude.CSize -> IO FC.CInt)
+curl_strnequal :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst RIP.CChar -> HsBindgen.Runtime.LibC.CSize -> IO RIP.CInt)
 curl_strnequal =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_f5186ddd7db257e7
+  RIP.unsafePerformIO hs_bindgen_f5186ddd7db257e7
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_init@
 foreign import ccall unsafe "hs_bindgen_84576b3d5bbec243" hs_bindgen_84576b3d5bbec243_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_init@
-hs_bindgen_84576b3d5bbec243 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> IO (Ptr.Ptr Curl_mime)))
+hs_bindgen_84576b3d5bbec243 :: IO (RIP.FunPtr (RIP.Ptr CURL -> IO (RIP.Ptr Curl_mime)))
 hs_bindgen_84576b3d5bbec243 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_84576b3d5bbec243_base
+  RIP.fromFFIType hs_bindgen_84576b3d5bbec243_base
 
 {-# NOINLINE curl_mime_init #-}
 {-| __C declaration:__ @curl_mime_init@
 
-    __defined at:__ @curl\/curl.h 2443:24@
+    __defined at:__ @curl\/curl.h 2441:24@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_init :: Ptr.FunPtr ((Ptr.Ptr CURL) -> IO (Ptr.Ptr Curl_mime))
+curl_mime_init :: RIP.FunPtr (RIP.Ptr CURL -> IO (RIP.Ptr Curl_mime))
 curl_mime_init =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_84576b3d5bbec243
+  RIP.unsafePerformIO hs_bindgen_84576b3d5bbec243
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_free@
 foreign import ccall unsafe "hs_bindgen_4097680a3e2dd699" hs_bindgen_4097680a3e2dd699_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_free@
-hs_bindgen_4097680a3e2dd699 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mime) -> IO ()))
+hs_bindgen_4097680a3e2dd699 :: IO (RIP.FunPtr (RIP.Ptr Curl_mime -> IO ()))
 hs_bindgen_4097680a3e2dd699 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_4097680a3e2dd699_base
+  RIP.fromFFIType hs_bindgen_4097680a3e2dd699_base
 
 {-# NOINLINE curl_mime_free #-}
 {-| __C declaration:__ @curl_mime_free@
 
-    __defined at:__ @curl\/curl.h 2452:18@
+    __defined at:__ @curl\/curl.h 2450:18@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_free :: Ptr.FunPtr ((Ptr.Ptr Curl_mime) -> IO ())
+curl_mime_free :: RIP.FunPtr (RIP.Ptr Curl_mime -> IO ())
 curl_mime_free =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_4097680a3e2dd699
+  RIP.unsafePerformIO hs_bindgen_4097680a3e2dd699
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_addpart@
 foreign import ccall unsafe "hs_bindgen_25dce966c8eb20b5" hs_bindgen_25dce966c8eb20b5_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_addpart@
-hs_bindgen_25dce966c8eb20b5 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mime) -> IO (Ptr.Ptr Curl_mimepart)))
+hs_bindgen_25dce966c8eb20b5 :: IO (RIP.FunPtr (RIP.Ptr Curl_mime -> IO (RIP.Ptr Curl_mimepart)))
 hs_bindgen_25dce966c8eb20b5 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_25dce966c8eb20b5_base
+  RIP.fromFFIType hs_bindgen_25dce966c8eb20b5_base
 
 {-# NOINLINE curl_mime_addpart #-}
 {-| __C declaration:__ @curl_mime_addpart@
 
-    __defined at:__ @curl\/curl.h 2462:28@
+    __defined at:__ @curl\/curl.h 2460:28@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_addpart :: Ptr.FunPtr ((Ptr.Ptr Curl_mime) -> IO (Ptr.Ptr Curl_mimepart))
+curl_mime_addpart :: RIP.FunPtr (RIP.Ptr Curl_mime -> IO (RIP.Ptr Curl_mimepart))
 curl_mime_addpart =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_25dce966c8eb20b5
+  RIP.unsafePerformIO hs_bindgen_25dce966c8eb20b5
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_name@
 foreign import ccall unsafe "hs_bindgen_b92e4ab1d4c13bf1" hs_bindgen_b92e4ab1d4c13bf1_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_name@
-hs_bindgen_b92e4ab1d4c13bf1 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode))
+hs_bindgen_b92e4ab1d4c13bf1 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode))
 hs_bindgen_b92e4ab1d4c13bf1 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_b92e4ab1d4c13bf1_base
+  RIP.fromFFIType hs_bindgen_b92e4ab1d4c13bf1_base
 
 {-# NOINLINE curl_mime_name #-}
 {-| __C declaration:__ @curl_mime_name@
 
-    __defined at:__ @curl\/curl.h 2471:22@
+    __defined at:__ @curl\/curl.h 2469:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_name :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode)
+curl_mime_name :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode)
 curl_mime_name =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_b92e4ab1d4c13bf1
+  RIP.unsafePerformIO hs_bindgen_b92e4ab1d4c13bf1
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_filename@
 foreign import ccall unsafe "hs_bindgen_b38558238de2ea57" hs_bindgen_b38558238de2ea57_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_filename@
-hs_bindgen_b38558238de2ea57 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode))
+hs_bindgen_b38558238de2ea57 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode))
 hs_bindgen_b38558238de2ea57 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_b38558238de2ea57_base
+  RIP.fromFFIType hs_bindgen_b38558238de2ea57_base
 
 {-# NOINLINE curl_mime_filename #-}
 {-| __C declaration:__ @curl_mime_filename@
 
-    __defined at:__ @curl\/curl.h 2480:22@
+    __defined at:__ @curl\/curl.h 2478:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_filename :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode)
+curl_mime_filename :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode)
 curl_mime_filename =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_b38558238de2ea57
+  RIP.unsafePerformIO hs_bindgen_b38558238de2ea57
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_type@
 foreign import ccall unsafe "hs_bindgen_3d07597dc2266044" hs_bindgen_3d07597dc2266044_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_type@
-hs_bindgen_3d07597dc2266044 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode))
+hs_bindgen_3d07597dc2266044 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode))
 hs_bindgen_3d07597dc2266044 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_3d07597dc2266044_base
+  RIP.fromFFIType hs_bindgen_3d07597dc2266044_base
 
 {-# NOINLINE curl_mime_type #-}
 {-| __C declaration:__ @curl_mime_type@
 
-    __defined at:__ @curl\/curl.h 2490:22@
+    __defined at:__ @curl\/curl.h 2488:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_type :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode)
+curl_mime_type :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode)
 curl_mime_type =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_3d07597dc2266044
+  RIP.unsafePerformIO hs_bindgen_3d07597dc2266044
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_encoder@
 foreign import ccall unsafe "hs_bindgen_c75603c01f768e04" hs_bindgen_c75603c01f768e04_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_encoder@
-hs_bindgen_c75603c01f768e04 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode))
+hs_bindgen_c75603c01f768e04 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode))
 hs_bindgen_c75603c01f768e04 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_c75603c01f768e04_base
+  RIP.fromFFIType hs_bindgen_c75603c01f768e04_base
 
 {-# NOINLINE curl_mime_encoder #-}
 {-| __C declaration:__ @curl_mime_encoder@
 
-    __defined at:__ @curl\/curl.h 2499:22@
+    __defined at:__ @curl\/curl.h 2497:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_encoder :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode)
+curl_mime_encoder :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode)
 curl_mime_encoder =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_c75603c01f768e04
+  RIP.unsafePerformIO hs_bindgen_c75603c01f768e04
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_data@
 foreign import ccall unsafe "hs_bindgen_32a90da5d32ff1f8" hs_bindgen_32a90da5d32ff1f8_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_data@
-hs_bindgen_32a90da5d32ff1f8 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> HsBindgen.Runtime.Prelude.CSize -> IO CURLcode))
+hs_bindgen_32a90da5d32ff1f8 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> HsBindgen.Runtime.LibC.CSize -> IO CURLcode))
 hs_bindgen_32a90da5d32ff1f8 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_32a90da5d32ff1f8_base
+  RIP.fromFFIType hs_bindgen_32a90da5d32ff1f8_base
 
 {-# NOINLINE curl_mime_data #-}
 {-| __C declaration:__ @curl_mime_data@
 
-    __defined at:__ @curl\/curl.h 2509:22@
+    __defined at:__ @curl\/curl.h 2507:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_data :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> HsBindgen.Runtime.Prelude.CSize -> IO CURLcode)
+curl_mime_data :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> HsBindgen.Runtime.LibC.CSize -> IO CURLcode)
 curl_mime_data =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_32a90da5d32ff1f8
+  RIP.unsafePerformIO hs_bindgen_32a90da5d32ff1f8
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_filedata@
 foreign import ccall unsafe "hs_bindgen_7a48fb5977223df2" hs_bindgen_7a48fb5977223df2_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_filedata@
-hs_bindgen_7a48fb5977223df2 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode))
+hs_bindgen_7a48fb5977223df2 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode))
 hs_bindgen_7a48fb5977223df2 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_7a48fb5977223df2_base
+  RIP.fromFFIType hs_bindgen_7a48fb5977223df2_base
 
 {-# NOINLINE curl_mime_filedata #-}
 {-| __C declaration:__ @curl_mime_filedata@
 
-    __defined at:__ @curl\/curl.h 2519:22@
+    __defined at:__ @curl\/curl.h 2517:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_filedata :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode)
+curl_mime_filedata :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> PtrConst.PtrConst RIP.CChar -> IO CURLcode)
 curl_mime_filedata =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_7a48fb5977223df2
+  RIP.unsafePerformIO hs_bindgen_7a48fb5977223df2
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_data_cb@
 foreign import ccall unsafe "hs_bindgen_88803e3a0ed8daac" hs_bindgen_88803e3a0ed8daac_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_data_cb@
-hs_bindgen_88803e3a0ed8daac :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> Curl_off_t -> Curl_read_callback -> Curl_seek_callback -> Curl_free_callback -> (Ptr.Ptr Void) -> IO CURLcode))
+hs_bindgen_88803e3a0ed8daac :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> Curl_off_t -> Curl_read_callback -> Curl_seek_callback -> Curl_free_callback -> RIP.Ptr RIP.Void -> IO CURLcode))
 hs_bindgen_88803e3a0ed8daac =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_88803e3a0ed8daac_base
+  RIP.fromFFIType hs_bindgen_88803e3a0ed8daac_base
 
 {-# NOINLINE curl_mime_data_cb #-}
 {-| __C declaration:__ @curl_mime_data_cb@
 
-    __defined at:__ @curl\/curl.h 2529:22@
+    __defined at:__ @curl\/curl.h 2527:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_data_cb :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> Curl_off_t -> Curl_read_callback -> Curl_seek_callback -> Curl_free_callback -> (Ptr.Ptr Void) -> IO CURLcode)
+curl_mime_data_cb :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> Curl_off_t -> Curl_read_callback -> Curl_seek_callback -> Curl_free_callback -> RIP.Ptr RIP.Void -> IO CURLcode)
 curl_mime_data_cb =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_88803e3a0ed8daac
+  RIP.unsafePerformIO hs_bindgen_88803e3a0ed8daac
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_subparts@
 foreign import ccall unsafe "hs_bindgen_a58a8a05463a78ca" hs_bindgen_a58a8a05463a78ca_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_subparts@
-hs_bindgen_a58a8a05463a78ca :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (Ptr.Ptr Curl_mime) -> IO CURLcode))
+hs_bindgen_a58a8a05463a78ca :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> RIP.Ptr Curl_mime -> IO CURLcode))
 hs_bindgen_a58a8a05463a78ca =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_a58a8a05463a78ca_base
+  RIP.fromFFIType hs_bindgen_a58a8a05463a78ca_base
 
 {-# NOINLINE curl_mime_subparts #-}
 {-| __C declaration:__ @curl_mime_subparts@
 
-    __defined at:__ @curl\/curl.h 2543:22@
+    __defined at:__ @curl\/curl.h 2541:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_subparts :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (Ptr.Ptr Curl_mime) -> IO CURLcode)
+curl_mime_subparts :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> RIP.Ptr Curl_mime -> IO CURLcode)
 curl_mime_subparts =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_a58a8a05463a78ca
+  RIP.unsafePerformIO hs_bindgen_a58a8a05463a78ca
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_headers@
 foreign import ccall unsafe "hs_bindgen_78a2c468e700af25" hs_bindgen_78a2c468e700af25_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_mime_headers@
-hs_bindgen_78a2c468e700af25 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (Ptr.Ptr Curl_slist) -> FC.CInt -> IO CURLcode))
+hs_bindgen_78a2c468e700af25 :: IO (RIP.FunPtr (RIP.Ptr Curl_mimepart -> RIP.Ptr Curl_slist -> RIP.CInt -> IO CURLcode))
 hs_bindgen_78a2c468e700af25 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_78a2c468e700af25_base
+  RIP.fromFFIType hs_bindgen_78a2c468e700af25_base
 
 {-# NOINLINE curl_mime_headers #-}
 {-| __C declaration:__ @curl_mime_headers@
 
-    __defined at:__ @curl\/curl.h 2552:22@
+    __defined at:__ @curl\/curl.h 2550:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_mime_headers :: Ptr.FunPtr ((Ptr.Ptr Curl_mimepart) -> (Ptr.Ptr Curl_slist) -> FC.CInt -> IO CURLcode)
+curl_mime_headers :: RIP.FunPtr (RIP.Ptr Curl_mimepart -> RIP.Ptr Curl_slist -> RIP.CInt -> IO CURLcode)
 curl_mime_headers =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_78a2c468e700af25
+  RIP.unsafePerformIO hs_bindgen_78a2c468e700af25
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_getenv@
 foreign import ccall unsafe "hs_bindgen_33f948adf7558769" hs_bindgen_33f948adf7558769_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_getenv@
-hs_bindgen_33f948adf7558769 :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO (Ptr.Ptr FC.CChar)))
+hs_bindgen_33f948adf7558769 :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> IO (RIP.Ptr RIP.CChar)))
 hs_bindgen_33f948adf7558769 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_33f948adf7558769_base
+  RIP.fromFFIType hs_bindgen_33f948adf7558769_base
 
 {-# NOINLINE curl_getenv #-}
 {-| __C declaration:__ @curl_getenv@
 
-    __defined at:__ @curl\/curl.h 2680:19@
+    __defined at:__ @curl\/curl.h 2678:19@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_getenv :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO (Ptr.Ptr FC.CChar))
+curl_getenv :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> IO (RIP.Ptr RIP.CChar))
 curl_getenv =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_33f948adf7558769
+  RIP.unsafePerformIO hs_bindgen_33f948adf7558769
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_version@
 foreign import ccall unsafe "hs_bindgen_255cc4b92771a7aa" hs_bindgen_255cc4b92771a7aa_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_version@
-hs_bindgen_255cc4b92771a7aa :: IO (Ptr.FunPtr (IO (Ptr.Ptr FC.CChar)))
+hs_bindgen_255cc4b92771a7aa :: IO (RIP.FunPtr (IO (RIP.Ptr RIP.CChar)))
 hs_bindgen_255cc4b92771a7aa =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_255cc4b92771a7aa_base
+  RIP.fromFFIType hs_bindgen_255cc4b92771a7aa_base
 
 {-# NOINLINE curl_version #-}
 {-| __C declaration:__ @curl_version@
 
-    __defined at:__ @curl\/curl.h 2689:19@
+    __defined at:__ @curl\/curl.h 2687:19@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_version :: Ptr.FunPtr (IO (Ptr.Ptr FC.CChar))
+curl_version :: RIP.FunPtr (IO (RIP.Ptr RIP.CChar))
 curl_version =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_255cc4b92771a7aa
+  RIP.unsafePerformIO hs_bindgen_255cc4b92771a7aa
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_escape@
 foreign import ccall unsafe "hs_bindgen_ef5e36d59d7c5892" hs_bindgen_ef5e36d59d7c5892_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_escape@
-hs_bindgen_ef5e36d59d7c5892 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> IO (Ptr.Ptr FC.CChar)))
+hs_bindgen_ef5e36d59d7c5892 :: IO (RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> RIP.CInt -> IO (RIP.Ptr RIP.CChar)))
 hs_bindgen_ef5e36d59d7c5892 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_ef5e36d59d7c5892_base
+  RIP.fromFFIType hs_bindgen_ef5e36d59d7c5892_base
 
 {-# NOINLINE curl_easy_escape #-}
 {-| __C declaration:__ @curl_easy_escape@
 
-    __defined at:__ @curl\/curl.h 2700:19@
+    __defined at:__ @curl\/curl.h 2698:19@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_easy_escape :: Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> IO (Ptr.Ptr FC.CChar))
+curl_easy_escape :: RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> RIP.CInt -> IO (RIP.Ptr RIP.CChar))
 curl_easy_escape =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_ef5e36d59d7c5892
+  RIP.unsafePerformIO hs_bindgen_ef5e36d59d7c5892
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_escape@
 foreign import ccall unsafe "hs_bindgen_0ad57236b3168309" hs_bindgen_0ad57236b3168309_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_escape@
-hs_bindgen_0ad57236b3168309 :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> IO (Ptr.Ptr FC.CChar)))
+hs_bindgen_0ad57236b3168309 :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> RIP.CInt -> IO (RIP.Ptr RIP.CChar)))
 hs_bindgen_0ad57236b3168309 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_0ad57236b3168309_base
+  RIP.fromFFIType hs_bindgen_0ad57236b3168309_base
 
 {-# NOINLINE curl_escape #-}
 {-| __C declaration:__ @curl_escape@
 
-    __defined at:__ @curl\/curl.h 2705:19@
+    __defined at:__ @curl\/curl.h 2703:19@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_escape :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> IO (Ptr.Ptr FC.CChar))
+curl_escape :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> RIP.CInt -> IO (RIP.Ptr RIP.CChar))
 curl_escape =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_0ad57236b3168309
+  RIP.unsafePerformIO hs_bindgen_0ad57236b3168309
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_unescape@
 foreign import ccall unsafe "hs_bindgen_1d4146c27d024242" hs_bindgen_1d4146c27d024242_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_unescape@
-hs_bindgen_1d4146c27d024242 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> (Ptr.Ptr FC.CInt) -> IO (Ptr.Ptr FC.CChar)))
+hs_bindgen_1d4146c27d024242 :: IO (RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> RIP.CInt -> RIP.Ptr RIP.CInt -> IO (RIP.Ptr RIP.CChar)))
 hs_bindgen_1d4146c27d024242 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_1d4146c27d024242_base
+  RIP.fromFFIType hs_bindgen_1d4146c27d024242_base
 
 {-# NOINLINE curl_easy_unescape #-}
 {-| __C declaration:__ @curl_easy_unescape@
 
-    __defined at:__ @curl\/curl.h 2720:19@
+    __defined at:__ @curl\/curl.h 2717:19@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_easy_unescape :: Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> (Ptr.Ptr FC.CInt) -> IO (Ptr.Ptr FC.CChar))
+curl_easy_unescape :: RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> RIP.CInt -> RIP.Ptr RIP.CInt -> IO (RIP.Ptr RIP.CChar))
 curl_easy_unescape =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_1d4146c27d024242
+  RIP.unsafePerformIO hs_bindgen_1d4146c27d024242
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_unescape@
 foreign import ccall unsafe "hs_bindgen_23599568a3dcf037" hs_bindgen_23599568a3dcf037_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_unescape@
-hs_bindgen_23599568a3dcf037 :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> IO (Ptr.Ptr FC.CChar)))
+hs_bindgen_23599568a3dcf037 :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> RIP.CInt -> IO (RIP.Ptr RIP.CChar)))
 hs_bindgen_23599568a3dcf037 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_23599568a3dcf037_base
+  RIP.fromFFIType hs_bindgen_23599568a3dcf037_base
 
 {-# NOINLINE curl_unescape #-}
 {-| __C declaration:__ @curl_unescape@
 
-    __defined at:__ @curl\/curl.h 2726:19@
+    __defined at:__ @curl\/curl.h 2723:19@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_unescape :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> FC.CInt -> IO (Ptr.Ptr FC.CChar))
+curl_unescape :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> RIP.CInt -> IO (RIP.Ptr RIP.CChar))
 curl_unescape =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_23599568a3dcf037
+  RIP.unsafePerformIO hs_bindgen_23599568a3dcf037
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_free@
 foreign import ccall unsafe "hs_bindgen_162cf5047803fe03" hs_bindgen_162cf5047803fe03_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_free@
-hs_bindgen_162cf5047803fe03 :: IO (Ptr.FunPtr ((Ptr.Ptr Void) -> IO ()))
+hs_bindgen_162cf5047803fe03 :: IO (RIP.FunPtr (RIP.Ptr RIP.Void -> IO ()))
 hs_bindgen_162cf5047803fe03 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_162cf5047803fe03_base
+  RIP.fromFFIType hs_bindgen_162cf5047803fe03_base
 
 {-# NOINLINE curl_free #-}
 {-| __C declaration:__ @curl_free@
 
-    __defined at:__ @curl\/curl.h 2737:18@
+    __defined at:__ @curl\/curl.h 2734:18@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_free :: Ptr.FunPtr ((Ptr.Ptr Void) -> IO ())
+curl_free :: RIP.FunPtr (RIP.Ptr RIP.Void -> IO ())
 curl_free =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_162cf5047803fe03
+  RIP.unsafePerformIO hs_bindgen_162cf5047803fe03
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_init@
 foreign import ccall unsafe "hs_bindgen_0a0311cd0d6fb69a" hs_bindgen_0a0311cd0d6fb69a_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_init@
-hs_bindgen_0a0311cd0d6fb69a :: IO (Ptr.FunPtr (FC.CLong -> IO CURLcode))
+hs_bindgen_0a0311cd0d6fb69a :: IO (RIP.FunPtr (RIP.CLong -> IO CURLcode))
 hs_bindgen_0a0311cd0d6fb69a =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_0a0311cd0d6fb69a_base
+  RIP.fromFFIType hs_bindgen_0a0311cd0d6fb69a_base
 
 {-# NOINLINE curl_global_init #-}
 {-| __C declaration:__ @curl_global_init@
 
-    __defined at:__ @curl\/curl.h 2751:22@
+    __defined at:__ @curl\/curl.h 2747:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_global_init :: Ptr.FunPtr (FC.CLong -> IO CURLcode)
+curl_global_init :: RIP.FunPtr (RIP.CLong -> IO CURLcode)
 curl_global_init =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_0a0311cd0d6fb69a
+  RIP.unsafePerformIO hs_bindgen_0a0311cd0d6fb69a
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_init_mem@
 foreign import ccall unsafe "hs_bindgen_6268f72f1672f506" hs_bindgen_6268f72f1672f506_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_init_mem@
-hs_bindgen_6268f72f1672f506 :: IO (Ptr.FunPtr (FC.CLong -> Curl_malloc_callback -> Curl_free_callback -> Curl_realloc_callback -> Curl_strdup_callback -> Curl_calloc_callback -> IO CURLcode))
+hs_bindgen_6268f72f1672f506 :: IO (RIP.FunPtr (RIP.CLong -> Curl_malloc_callback -> Curl_free_callback -> Curl_realloc_callback -> Curl_strdup_callback -> Curl_calloc_callback -> IO CURLcode))
 hs_bindgen_6268f72f1672f506 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_6268f72f1672f506_base
+  RIP.fromFFIType hs_bindgen_6268f72f1672f506_base
 
 {-# NOINLINE curl_global_init_mem #-}
 {-| __C declaration:__ @curl_global_init_mem@
 
-    __defined at:__ @curl\/curl.h 2766:22@
+    __defined at:__ @curl\/curl.h 2762:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_global_init_mem :: Ptr.FunPtr (FC.CLong -> Curl_malloc_callback -> Curl_free_callback -> Curl_realloc_callback -> Curl_strdup_callback -> Curl_calloc_callback -> IO CURLcode)
+curl_global_init_mem :: RIP.FunPtr (RIP.CLong -> Curl_malloc_callback -> Curl_free_callback -> Curl_realloc_callback -> Curl_strdup_callback -> Curl_calloc_callback -> IO CURLcode)
 curl_global_init_mem =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_6268f72f1672f506
+  RIP.unsafePerformIO hs_bindgen_6268f72f1672f506
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_cleanup@
 foreign import ccall unsafe "hs_bindgen_9e6845aa33914046" hs_bindgen_9e6845aa33914046_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_cleanup@
-hs_bindgen_9e6845aa33914046 :: IO (Ptr.FunPtr (IO ()))
+hs_bindgen_9e6845aa33914046 :: IO (RIP.FunPtr (IO ()))
 hs_bindgen_9e6845aa33914046 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_9e6845aa33914046_base
+  RIP.fromFFIType hs_bindgen_9e6845aa33914046_base
 
 {-# NOINLINE curl_global_cleanup #-}
 {-| __C declaration:__ @curl_global_cleanup@
 
-    __defined at:__ @curl\/curl.h 2781:18@
+    __defined at:__ @curl\/curl.h 2777:18@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_global_cleanup :: Ptr.FunPtr (IO ())
+curl_global_cleanup :: RIP.FunPtr (IO ())
 curl_global_cleanup =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_9e6845aa33914046
+  RIP.unsafePerformIO hs_bindgen_9e6845aa33914046
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_trace@
 foreign import ccall unsafe "hs_bindgen_c43a02451d9a593a" hs_bindgen_c43a02451d9a593a_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_trace@
-hs_bindgen_c43a02451d9a593a :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode))
+hs_bindgen_c43a02451d9a593a :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> IO CURLcode))
 hs_bindgen_c43a02451d9a593a =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_c43a02451d9a593a_base
+  RIP.fromFFIType hs_bindgen_c43a02451d9a593a_base
 
 {-# NOINLINE curl_global_trace #-}
 {-| __C declaration:__ @curl_global_trace@
 
-    __defined at:__ @curl\/curl.h 2795:22@
+    __defined at:__ @curl\/curl.h 2790:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_global_trace :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO CURLcode)
+curl_global_trace :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> IO CURLcode)
 curl_global_trace =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_c43a02451d9a593a
+  RIP.unsafePerformIO hs_bindgen_c43a02451d9a593a
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_sslset@
 foreign import ccall unsafe "hs_bindgen_1e422403361ba416" hs_bindgen_1e422403361ba416_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_global_sslset@
-hs_bindgen_1e422403361ba416 :: IO (Ptr.FunPtr (Curl_sslbackend -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (Ptr.Ptr (Ptr.Ptr (HsBindgen.Runtime.ConstPtr.ConstPtr Curl_ssl_backend))) -> IO CURLsslset))
+hs_bindgen_1e422403361ba416 :: IO (RIP.FunPtr (Curl_sslbackend -> PtrConst.PtrConst RIP.CChar -> RIP.Ptr (RIP.Ptr (PtrConst.PtrConst Curl_ssl_backend)) -> IO CURLsslset))
 hs_bindgen_1e422403361ba416 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_1e422403361ba416_base
+  RIP.fromFFIType hs_bindgen_1e422403361ba416_base
 
 {-# NOINLINE curl_global_sslset #-}
 {-| __C declaration:__ @curl_global_sslset@
 
-    __defined at:__ @curl\/curl.h 2842:24@
+    __defined at:__ @curl\/curl.h 2837:24@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_global_sslset :: Ptr.FunPtr (Curl_sslbackend -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (Ptr.Ptr (Ptr.Ptr (HsBindgen.Runtime.ConstPtr.ConstPtr Curl_ssl_backend))) -> IO CURLsslset)
+curl_global_sslset :: RIP.FunPtr (Curl_sslbackend -> PtrConst.PtrConst RIP.CChar -> RIP.Ptr (RIP.Ptr (PtrConst.PtrConst Curl_ssl_backend)) -> IO CURLsslset)
 curl_global_sslset =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_1e422403361ba416
+  RIP.unsafePerformIO hs_bindgen_1e422403361ba416
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_slist_append@
 foreign import ccall unsafe "hs_bindgen_11d9f8eb94a2a0c1" hs_bindgen_11d9f8eb94a2a0c1_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_slist_append@
-hs_bindgen_11d9f8eb94a2a0c1 :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_slist) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO (Ptr.Ptr Curl_slist)))
+hs_bindgen_11d9f8eb94a2a0c1 :: IO (RIP.FunPtr (RIP.Ptr Curl_slist -> PtrConst.PtrConst RIP.CChar -> IO (RIP.Ptr Curl_slist)))
 hs_bindgen_11d9f8eb94a2a0c1 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_11d9f8eb94a2a0c1_base
+  RIP.fromFFIType hs_bindgen_11d9f8eb94a2a0c1_base
 
 {-# NOINLINE curl_slist_append #-}
 {-| __C declaration:__ @curl_slist_append@
 
-    __defined at:__ @curl\/curl.h 2853:32@
+    __defined at:__ @curl\/curl.h 2848:32@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_slist_append :: Ptr.FunPtr ((Ptr.Ptr Curl_slist) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> IO (Ptr.Ptr Curl_slist))
+curl_slist_append :: RIP.FunPtr (RIP.Ptr Curl_slist -> PtrConst.PtrConst RIP.CChar -> IO (RIP.Ptr Curl_slist))
 curl_slist_append =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_11d9f8eb94a2a0c1
+  RIP.unsafePerformIO hs_bindgen_11d9f8eb94a2a0c1
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_slist_free_all@
 foreign import ccall unsafe "hs_bindgen_bc01dadb1428928e" hs_bindgen_bc01dadb1428928e_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_slist_free_all@
-hs_bindgen_bc01dadb1428928e :: IO (Ptr.FunPtr ((Ptr.Ptr Curl_slist) -> IO ()))
+hs_bindgen_bc01dadb1428928e :: IO (RIP.FunPtr (RIP.Ptr Curl_slist -> IO ()))
 hs_bindgen_bc01dadb1428928e =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_bc01dadb1428928e_base
+  RIP.fromFFIType hs_bindgen_bc01dadb1428928e_base
 
 {-# NOINLINE curl_slist_free_all #-}
 {-| __C declaration:__ @curl_slist_free_all@
 
-    __defined at:__ @curl\/curl.h 2863:18@
+    __defined at:__ @curl\/curl.h 2858:18@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_slist_free_all :: Ptr.FunPtr ((Ptr.Ptr Curl_slist) -> IO ())
+curl_slist_free_all :: RIP.FunPtr (RIP.Ptr Curl_slist -> IO ())
 curl_slist_free_all =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_bc01dadb1428928e
+  RIP.unsafePerformIO hs_bindgen_bc01dadb1428928e
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_getdate@
 foreign import ccall unsafe "hs_bindgen_6dbe784f73a5e87e" hs_bindgen_6dbe784f73a5e87e_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_getdate@
-hs_bindgen_6dbe784f73a5e87e :: IO (Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr HsBindgen.Runtime.Prelude.CTime) -> IO HsBindgen.Runtime.Prelude.CTime))
+hs_bindgen_6dbe784f73a5e87e :: IO (RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst HsBindgen.Runtime.LibC.CTime -> IO HsBindgen.Runtime.LibC.CTime))
 hs_bindgen_6dbe784f73a5e87e =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_6dbe784f73a5e87e_base
+  RIP.fromFFIType hs_bindgen_6dbe784f73a5e87e_base
 
 {-# NOINLINE curl_getdate #-}
 {-| __C declaration:__ @curl_getdate@
 
-    __defined at:__ @curl\/curl.h 2874:20@
+    __defined at:__ @curl\/curl.h 2869:20@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_getdate :: Ptr.FunPtr ((HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr HsBindgen.Runtime.Prelude.CTime) -> IO HsBindgen.Runtime.Prelude.CTime)
+curl_getdate :: RIP.FunPtr (PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst HsBindgen.Runtime.LibC.CTime -> IO HsBindgen.Runtime.LibC.CTime)
 curl_getdate =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_6dbe784f73a5e87e
+  RIP.unsafePerformIO hs_bindgen_6dbe784f73a5e87e
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_share_init@
 foreign import ccall unsafe "hs_bindgen_3f60b9a4f418d7fa" hs_bindgen_3f60b9a4f418d7fa_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_share_init@
-hs_bindgen_3f60b9a4f418d7fa :: IO (Ptr.FunPtr (IO (Ptr.Ptr CURLSH)))
+hs_bindgen_3f60b9a4f418d7fa :: IO (RIP.FunPtr (IO (RIP.Ptr CURLSH)))
 hs_bindgen_3f60b9a4f418d7fa =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_3f60b9a4f418d7fa_base
+  RIP.fromFFIType hs_bindgen_3f60b9a4f418d7fa_base
 
 {-# NOINLINE curl_share_init #-}
 {-| __C declaration:__ @curl_share_init@
 
-    __defined at:__ @curl\/curl.h 3085:21@
+    __defined at:__ @curl\/curl.h 3077:21@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_share_init :: Ptr.FunPtr (IO (Ptr.Ptr CURLSH))
+curl_share_init :: RIP.FunPtr (IO (RIP.Ptr CURLSH))
 curl_share_init =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_3f60b9a4f418d7fa
+  RIP.unsafePerformIO hs_bindgen_3f60b9a4f418d7fa
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_share_cleanup@
 foreign import ccall unsafe "hs_bindgen_190735877f475147" hs_bindgen_190735877f475147_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_share_cleanup@
-hs_bindgen_190735877f475147 :: IO (Ptr.FunPtr ((Ptr.Ptr CURLSH) -> IO CURLSHcode))
+hs_bindgen_190735877f475147 :: IO (RIP.FunPtr (RIP.Ptr CURLSH -> IO CURLSHcode))
 hs_bindgen_190735877f475147 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_190735877f475147_base
+  RIP.fromFFIType hs_bindgen_190735877f475147_base
 
 {-# NOINLINE curl_share_cleanup #-}
 {-| __C declaration:__ @curl_share_cleanup@
 
-    __defined at:__ @curl\/curl.h 3088:24@
+    __defined at:__ @curl\/curl.h 3080:24@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_share_cleanup :: Ptr.FunPtr ((Ptr.Ptr CURLSH) -> IO CURLSHcode)
+curl_share_cleanup :: RIP.FunPtr (RIP.Ptr CURLSH -> IO CURLSHcode)
 curl_share_cleanup =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_190735877f475147
+  RIP.unsafePerformIO hs_bindgen_190735877f475147
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_version_info@
 foreign import ccall unsafe "hs_bindgen_5890f630d82ce422" hs_bindgen_5890f630d82ce422_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_version_info@
-hs_bindgen_5890f630d82ce422 :: IO (Ptr.FunPtr (CURLversion -> IO (Ptr.Ptr Curl_version_info_data)))
+hs_bindgen_5890f630d82ce422 :: IO (RIP.FunPtr (CURLversion -> IO (RIP.Ptr Curl_version_info_data)))
 hs_bindgen_5890f630d82ce422 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_5890f630d82ce422_base
+  RIP.fromFFIType hs_bindgen_5890f630d82ce422_base
 
 {-# NOINLINE curl_version_info #-}
 {-| __C declaration:__ @curl_version_info@
 
-    __defined at:__ @curl\/curl.h 3226:37@
+    __defined at:__ @curl\/curl.h 3218:37@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_version_info :: Ptr.FunPtr (CURLversion -> IO (Ptr.Ptr Curl_version_info_data))
+curl_version_info :: RIP.FunPtr (CURLversion -> IO (RIP.Ptr Curl_version_info_data))
 curl_version_info =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_5890f630d82ce422
+  RIP.unsafePerformIO hs_bindgen_5890f630d82ce422
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_strerror@
 foreign import ccall unsafe "hs_bindgen_0eb12f87da88838b" hs_bindgen_0eb12f87da88838b_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_strerror@
-hs_bindgen_0eb12f87da88838b :: IO (Ptr.FunPtr (CURLcode -> IO (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar)))
+hs_bindgen_0eb12f87da88838b :: IO (RIP.FunPtr (CURLcode -> IO (PtrConst.PtrConst RIP.CChar)))
 hs_bindgen_0eb12f87da88838b =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_0eb12f87da88838b_base
+  RIP.fromFFIType hs_bindgen_0eb12f87da88838b_base
 
 {-# NOINLINE curl_easy_strerror #-}
 {-| __C declaration:__ @curl_easy_strerror@
 
-    __defined at:__ @curl\/curl.h 3237:25@
+    __defined at:__ @curl\/curl.h 3229:25@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_easy_strerror :: Ptr.FunPtr (CURLcode -> IO (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar))
+curl_easy_strerror :: RIP.FunPtr (CURLcode -> IO (PtrConst.PtrConst RIP.CChar))
 curl_easy_strerror =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_0eb12f87da88838b
+  RIP.unsafePerformIO hs_bindgen_0eb12f87da88838b
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_share_strerror@
 foreign import ccall unsafe "hs_bindgen_4664646c6e454ad4" hs_bindgen_4664646c6e454ad4_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_share_strerror@
-hs_bindgen_4664646c6e454ad4 :: IO (Ptr.FunPtr (CURLSHcode -> IO (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar)))
+hs_bindgen_4664646c6e454ad4 :: IO (RIP.FunPtr (CURLSHcode -> IO (PtrConst.PtrConst RIP.CChar)))
 hs_bindgen_4664646c6e454ad4 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_4664646c6e454ad4_base
+  RIP.fromFFIType hs_bindgen_4664646c6e454ad4_base
 
 {-# NOINLINE curl_share_strerror #-}
 {-| __C declaration:__ @curl_share_strerror@
 
-    __defined at:__ @curl\/curl.h 3248:25@
+    __defined at:__ @curl\/curl.h 3240:25@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_share_strerror :: Ptr.FunPtr (CURLSHcode -> IO (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar))
+curl_share_strerror :: RIP.FunPtr (CURLSHcode -> IO (PtrConst.PtrConst RIP.CChar))
 curl_share_strerror =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_4664646c6e454ad4
+  RIP.unsafePerformIO hs_bindgen_4664646c6e454ad4
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_pause@
 foreign import ccall unsafe "hs_bindgen_914435ae3fec37d5" hs_bindgen_914435ae3fec37d5_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_pause@
-hs_bindgen_914435ae3fec37d5 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> FC.CInt -> IO CURLcode))
+hs_bindgen_914435ae3fec37d5 :: IO (RIP.FunPtr (RIP.Ptr CURL -> RIP.CInt -> IO CURLcode))
 hs_bindgen_914435ae3fec37d5 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_914435ae3fec37d5_base
+  RIP.fromFFIType hs_bindgen_914435ae3fec37d5_base
 
 {-# NOINLINE curl_easy_pause #-}
 {-| __C declaration:__ @curl_easy_pause@
 
-    __defined at:__ @curl\/curl.h 3259:22@
+    __defined at:__ @curl\/curl.h 3251:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_easy_pause :: Ptr.FunPtr ((Ptr.Ptr CURL) -> FC.CInt -> IO CURLcode)
+curl_easy_pause :: RIP.FunPtr (RIP.Ptr CURL -> RIP.CInt -> IO CURLcode)
 curl_easy_pause =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_914435ae3fec37d5
+  RIP.unsafePerformIO hs_bindgen_914435ae3fec37d5
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_ssls_import@
 foreign import ccall unsafe "hs_bindgen_22a8e90991555c82" hs_bindgen_22a8e90991555c82_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_ssls_import@
-hs_bindgen_22a8e90991555c82 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CUChar) -> HsBindgen.Runtime.Prelude.CSize -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CUChar) -> HsBindgen.Runtime.Prelude.CSize -> IO CURLcode))
+hs_bindgen_22a8e90991555c82 :: IO (RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst RIP.CUChar -> HsBindgen.Runtime.LibC.CSize -> PtrConst.PtrConst RIP.CUChar -> HsBindgen.Runtime.LibC.CSize -> IO CURLcode))
 hs_bindgen_22a8e90991555c82 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_22a8e90991555c82_base
+  RIP.fromFFIType hs_bindgen_22a8e90991555c82_base
 
 {-# NOINLINE curl_easy_ssls_import #-}
 {-| __C declaration:__ @curl_easy_ssls_import@
 
-    __defined at:__ @curl\/curl.h 3278:22@
+    __defined at:__ @curl\/curl.h 3270:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_easy_ssls_import :: Ptr.FunPtr ((Ptr.Ptr CURL) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CChar) -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CUChar) -> HsBindgen.Runtime.Prelude.CSize -> (HsBindgen.Runtime.ConstPtr.ConstPtr FC.CUChar) -> HsBindgen.Runtime.Prelude.CSize -> IO CURLcode)
+curl_easy_ssls_import :: RIP.FunPtr (RIP.Ptr CURL -> PtrConst.PtrConst RIP.CChar -> PtrConst.PtrConst RIP.CUChar -> HsBindgen.Runtime.LibC.CSize -> PtrConst.PtrConst RIP.CUChar -> HsBindgen.Runtime.LibC.CSize -> IO CURLcode)
 curl_easy_ssls_import =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_22a8e90991555c82
+  RIP.unsafePerformIO hs_bindgen_22a8e90991555c82
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_ssls_export@
 foreign import ccall unsafe "hs_bindgen_6292dd256f916b06" hs_bindgen_6292dd256f916b06_base ::
-     IO (Ptr.FunPtr Void)
+     IO (RIP.FunPtr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Curl_get_curl_easy_ssls_export@
-hs_bindgen_6292dd256f916b06 :: IO (Ptr.FunPtr ((Ptr.Ptr CURL) -> (Ptr.FunPtr Curl_ssls_export_cb) -> (Ptr.Ptr Void) -> IO CURLcode))
+hs_bindgen_6292dd256f916b06 :: IO (RIP.FunPtr (RIP.Ptr CURL -> RIP.FunPtr Curl_ssls_export_cb -> RIP.Ptr RIP.Void -> IO CURLcode))
 hs_bindgen_6292dd256f916b06 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_6292dd256f916b06_base
+  RIP.fromFFIType hs_bindgen_6292dd256f916b06_base
 
 {-# NOINLINE curl_easy_ssls_export #-}
 {-| __C declaration:__ @curl_easy_ssls_export@
 
-    __defined at:__ @curl\/curl.h 3309:22@
+    __defined at:__ @curl\/curl.h 3301:22@
 
     __exported by:__ @curl\/curl.h@, @curl\/curl.h@
 -}
-curl_easy_ssls_export :: Ptr.FunPtr ((Ptr.Ptr CURL) -> (Ptr.FunPtr Curl_ssls_export_cb) -> (Ptr.Ptr Void) -> IO CURLcode)
+curl_easy_ssls_export :: RIP.FunPtr (RIP.Ptr CURL -> RIP.FunPtr Curl_ssls_export_cb -> RIP.Ptr RIP.Void -> IO CURLcode)
 curl_easy_ssls_export =
-  GHC.IO.Unsafe.unsafePerformIO hs_bindgen_6292dd256f916b06
+  RIP.unsafePerformIO hs_bindgen_6292dd256f916b06

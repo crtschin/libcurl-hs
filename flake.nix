@@ -10,7 +10,7 @@
 
   outputs = { self, nixpkgs, flake-utils, hs-bindgen, }:
     let
-      ghcVer = "ghc910";
+      ghcVer = "ghc912";
       makeOverlay = overlay: super: self: {
         haskell = self.haskell // {
           packages = self.haskell.packages // {
@@ -45,22 +45,24 @@
             llvmPackages.libclang
             llvmPackages.llvm
 
+            doxygen
             hsBindgenHook
             hs-bindgen-cli
           ];
           tools = with pkgs; [ just perl ];
-          haskellTools = with haskellPackages; [
+          haskellTools = with pkgs.haskellPackages; [
             cabal-fmt
             eventlog2html
             fourmolu
             ghc-prof-flamegraph
             ghcid
-            haskell-language-server
             hp2pretty
             nixfmt
             profiteur
             threadscope
-          ];
+          ] ++ (with haskellPackages; [
+            haskell-language-server
+          ]);
 
           pythonTools = with pkgs; [
             ruff
@@ -85,7 +87,7 @@
               self.packages.${system}.libcurl-bindings
               self.packages.${system}.libcurl-linear
             ];
-            withHoogle = false;
+            withHoogle = true;
             nativeBuildInputs = devUtils ++ commonDeps;
             shellHook = ''
               export LIBCURL_PATH="${curl.dev}"

@@ -1,48 +1,54 @@
 {-# LANGUAGE CApiFFI #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_HADDOCK prune #-}
 
-module Generated.Curl.Easy.Safe where
+module Generated.Curl.Easy.Safe
+    ( Generated.Curl.Easy.Safe.curl_easy_init
+    , Generated.Curl.Easy.Safe.curl_easy_perform
+    , Generated.Curl.Easy.Safe.curl_easy_cleanup
+    , Generated.Curl.Easy.Safe.curl_easy_duphandle
+    , Generated.Curl.Easy.Safe.curl_easy_reset
+    , Generated.Curl.Easy.Safe.curl_easy_recv
+    , Generated.Curl.Easy.Safe.curl_easy_send
+    , Generated.Curl.Easy.Safe.curl_easy_upkeep
+    )
+  where
 
-import qualified Foreign.C as FC
-import qualified GHC.Ptr as Ptr
 import qualified Generated.Curl.Curl
-import qualified HsBindgen.Runtime.ConstPtr
-import qualified HsBindgen.Runtime.HasBaseForeignType
-import qualified HsBindgen.Runtime.Prelude
-import Data.Void (Void)
-import Prelude (IO)
+import qualified HsBindgen.Runtime.Internal.CAPI
+import qualified HsBindgen.Runtime.Internal.Prelude as RIP
+import qualified HsBindgen.Runtime.LibC
+import qualified HsBindgen.Runtime.PtrConst as PtrConst
 
-$(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
+$(HsBindgen.Runtime.Internal.CAPI.addCSource (HsBindgen.Runtime.Internal.CAPI.unlines
   [ "#include <curl/curl.h>"
   , "CURL *hs_bindgen_98254952eb41ce2d (void)"
   , "{"
-  , "  return curl_easy_init();"
+  , "  return (curl_easy_init)();"
   , "}"
   , "CURLcode hs_bindgen_b27586df7065e1f4 ("
   , "  CURL *arg1"
   , ")"
   , "{"
-  , "  return curl_easy_perform(arg1);"
+  , "  return (curl_easy_perform)(arg1);"
   , "}"
   , "void hs_bindgen_1eb220bc27d6d084 ("
   , "  CURL *arg1"
   , ")"
   , "{"
-  , "  curl_easy_cleanup(arg1);"
+  , "  (curl_easy_cleanup)(arg1);"
   , "}"
   , "CURL *hs_bindgen_0e76029be473d540 ("
   , "  CURL *arg1"
   , ")"
   , "{"
-  , "  return curl_easy_duphandle(arg1);"
+  , "  return (curl_easy_duphandle)(arg1);"
   , "}"
   , "void hs_bindgen_f287070a03a57188 ("
   , "  CURL *arg1"
   , ")"
   , "{"
-  , "  curl_easy_reset(arg1);"
+  , "  (curl_easy_reset)(arg1);"
   , "}"
   , "CURLcode hs_bindgen_ed0c3de66ccca9c7 ("
   , "  CURL *arg1,"
@@ -51,7 +57,7 @@ $(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
   , "  size_t *arg4"
   , ")"
   , "{"
-  , "  return curl_easy_recv(arg1, arg2, arg3, arg4);"
+  , "  return (curl_easy_recv)(arg1, arg2, arg3, arg4);"
   , "}"
   , "CURLcode hs_bindgen_5ab6290813523802 ("
   , "  CURL *arg1,"
@@ -60,24 +66,24 @@ $(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
   , "  size_t *arg4"
   , ")"
   , "{"
-  , "  return curl_easy_send(arg1, arg2, arg3, arg4);"
+  , "  return (curl_easy_send)(arg1, arg2, arg3, arg4);"
   , "}"
   , "CURLcode hs_bindgen_6458875c0856d95b ("
   , "  CURL *arg1"
   , ")"
   , "{"
-  , "  return curl_easy_upkeep(arg1);"
+  , "  return (curl_easy_upkeep)(arg1);"
   , "}"
   ]))
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_init@
 foreign import ccall safe "hs_bindgen_98254952eb41ce2d" hs_bindgen_98254952eb41ce2d_base ::
-     IO (Ptr.Ptr Void)
+     IO (RIP.Ptr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_init@
-hs_bindgen_98254952eb41ce2d :: IO (Ptr.Ptr Generated.Curl.Curl.CURL)
+hs_bindgen_98254952eb41ce2d :: IO (RIP.Ptr Generated.Curl.Curl.CURL)
 hs_bindgen_98254952eb41ce2d =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_98254952eb41ce2d_base
+  RIP.fromFFIType hs_bindgen_98254952eb41ce2d_base
 
 {-| __C declaration:__ @curl_easy_init@
 
@@ -85,20 +91,20 @@ hs_bindgen_98254952eb41ce2d =
 
     __exported by:__ @curl\/curl.h@
 -}
-curl_easy_init :: IO (Ptr.Ptr Generated.Curl.Curl.CURL)
+curl_easy_init :: IO (RIP.Ptr Generated.Curl.Curl.CURL)
 curl_easy_init = hs_bindgen_98254952eb41ce2d
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_perform@
 foreign import ccall safe "hs_bindgen_b27586df7065e1f4" hs_bindgen_b27586df7065e1f4_base ::
-     Ptr.Ptr Void
-  -> IO FC.CUInt
+     RIP.Ptr RIP.Void
+  -> IO RIP.Word32
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_perform@
 hs_bindgen_b27586df7065e1f4 ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
   -> IO Generated.Curl.Curl.CURLcode
 hs_bindgen_b27586df7065e1f4 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_b27586df7065e1f4_base
+  RIP.fromFFIType hs_bindgen_b27586df7065e1f4_base
 
 {-| __C declaration:__ @curl_easy_perform@
 
@@ -107,22 +113,22 @@ hs_bindgen_b27586df7065e1f4 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_perform ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
   -> IO Generated.Curl.Curl.CURLcode
 curl_easy_perform = hs_bindgen_b27586df7065e1f4
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_cleanup@
 foreign import ccall safe "hs_bindgen_1eb220bc27d6d084" hs_bindgen_1eb220bc27d6d084_base ::
-     Ptr.Ptr Void
+     RIP.Ptr RIP.Void
   -> IO ()
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_cleanup@
 hs_bindgen_1eb220bc27d6d084 ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
   -> IO ()
 hs_bindgen_1eb220bc27d6d084 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_1eb220bc27d6d084_base
+  RIP.fromFFIType hs_bindgen_1eb220bc27d6d084_base
 
 {-| __C declaration:__ @curl_easy_cleanup@
 
@@ -131,151 +137,151 @@ hs_bindgen_1eb220bc27d6d084 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_cleanup ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
   -> IO ()
 curl_easy_cleanup = hs_bindgen_1eb220bc27d6d084
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_duphandle@
 foreign import ccall safe "hs_bindgen_0e76029be473d540" hs_bindgen_0e76029be473d540_base ::
-     Ptr.Ptr Void
-  -> IO (Ptr.Ptr Void)
+     RIP.Ptr RIP.Void
+  -> IO (RIP.Ptr RIP.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_duphandle@
 hs_bindgen_0e76029be473d540 ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
-  -> IO (Ptr.Ptr Generated.Curl.Curl.CURL)
+     RIP.Ptr Generated.Curl.Curl.CURL
+  -> IO (RIP.Ptr Generated.Curl.Curl.CURL)
 hs_bindgen_0e76029be473d540 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_0e76029be473d540_base
+  RIP.fromFFIType hs_bindgen_0e76029be473d540_base
 
 {-| __C declaration:__ @curl_easy_duphandle@
 
-    __defined at:__ @easy.h 74:19@
+    __defined at:__ @easy.h 73:19@
 
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_duphandle ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
-  -> IO (Ptr.Ptr Generated.Curl.Curl.CURL)
+  -> IO (RIP.Ptr Generated.Curl.Curl.CURL)
 curl_easy_duphandle = hs_bindgen_0e76029be473d540
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_reset@
 foreign import ccall safe "hs_bindgen_f287070a03a57188" hs_bindgen_f287070a03a57188_base ::
-     Ptr.Ptr Void
+     RIP.Ptr RIP.Void
   -> IO ()
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_reset@
 hs_bindgen_f287070a03a57188 ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
   -> IO ()
 hs_bindgen_f287070a03a57188 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_f287070a03a57188_base
+  RIP.fromFFIType hs_bindgen_f287070a03a57188_base
 
 {-| __C declaration:__ @curl_easy_reset@
 
-    __defined at:__ @easy.h 87:18@
+    __defined at:__ @easy.h 86:18@
 
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_reset ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
   -> IO ()
 curl_easy_reset = hs_bindgen_f287070a03a57188
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_recv@
 foreign import ccall safe "hs_bindgen_ed0c3de66ccca9c7" hs_bindgen_ed0c3de66ccca9c7_base ::
-     Ptr.Ptr Void
-  -> Ptr.Ptr Void
-  -> FC.CSize
-  -> Ptr.Ptr Void
-  -> IO FC.CUInt
+     RIP.Ptr RIP.Void
+  -> RIP.Ptr RIP.Void
+  -> RIP.Word64
+  -> RIP.Ptr RIP.Void
+  -> IO RIP.Word32
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_recv@
 hs_bindgen_ed0c3de66ccca9c7 ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
-  -> Ptr.Ptr Void
-  -> HsBindgen.Runtime.Prelude.CSize
-  -> Ptr.Ptr HsBindgen.Runtime.Prelude.CSize
+     RIP.Ptr Generated.Curl.Curl.CURL
+  -> RIP.Ptr RIP.Void
+  -> HsBindgen.Runtime.LibC.CSize
+  -> RIP.Ptr HsBindgen.Runtime.LibC.CSize
   -> IO Generated.Curl.Curl.CURLcode
 hs_bindgen_ed0c3de66ccca9c7 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_ed0c3de66ccca9c7_base
+  RIP.fromFFIType hs_bindgen_ed0c3de66ccca9c7_base
 
 {-| __C declaration:__ @curl_easy_recv@
 
-    __defined at:__ @easy.h 97:22@
+    __defined at:__ @easy.h 96:22@
 
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_recv ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
-  -> Ptr.Ptr Void
+  -> RIP.Ptr RIP.Void
      -- ^ __C declaration:__ @buffer@
-  -> HsBindgen.Runtime.Prelude.CSize
+  -> HsBindgen.Runtime.LibC.CSize
      -- ^ __C declaration:__ @buflen@
-  -> Ptr.Ptr HsBindgen.Runtime.Prelude.CSize
+  -> RIP.Ptr HsBindgen.Runtime.LibC.CSize
      -- ^ __C declaration:__ @n@
   -> IO Generated.Curl.Curl.CURLcode
 curl_easy_recv = hs_bindgen_ed0c3de66ccca9c7
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_send@
 foreign import ccall safe "hs_bindgen_5ab6290813523802" hs_bindgen_5ab6290813523802_base ::
-     Ptr.Ptr Void
-  -> HsBindgen.Runtime.ConstPtr.ConstPtr Void
-  -> FC.CSize
-  -> Ptr.Ptr Void
-  -> IO FC.CUInt
+     RIP.Ptr RIP.Void
+  -> RIP.Ptr RIP.Void
+  -> RIP.Word64
+  -> RIP.Ptr RIP.Void
+  -> IO RIP.Word32
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_send@
 hs_bindgen_5ab6290813523802 ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
-  -> HsBindgen.Runtime.ConstPtr.ConstPtr Void
-  -> HsBindgen.Runtime.Prelude.CSize
-  -> Ptr.Ptr HsBindgen.Runtime.Prelude.CSize
+     RIP.Ptr Generated.Curl.Curl.CURL
+  -> PtrConst.PtrConst RIP.Void
+  -> HsBindgen.Runtime.LibC.CSize
+  -> RIP.Ptr HsBindgen.Runtime.LibC.CSize
   -> IO Generated.Curl.Curl.CURLcode
 hs_bindgen_5ab6290813523802 =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_5ab6290813523802_base
+  RIP.fromFFIType hs_bindgen_5ab6290813523802_base
 
 {-| __C declaration:__ @curl_easy_send@
 
-    __defined at:__ @easy.h 108:22@
+    __defined at:__ @easy.h 107:22@
 
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_send ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
-  -> HsBindgen.Runtime.ConstPtr.ConstPtr Void
+  -> PtrConst.PtrConst RIP.Void
      -- ^ __C declaration:__ @buffer@
-  -> HsBindgen.Runtime.Prelude.CSize
+  -> HsBindgen.Runtime.LibC.CSize
      -- ^ __C declaration:__ @buflen@
-  -> Ptr.Ptr HsBindgen.Runtime.Prelude.CSize
+  -> RIP.Ptr HsBindgen.Runtime.LibC.CSize
      -- ^ __C declaration:__ @n@
   -> IO Generated.Curl.Curl.CURLcode
 curl_easy_send = hs_bindgen_5ab6290813523802
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_upkeep@
 foreign import ccall safe "hs_bindgen_6458875c0856d95b" hs_bindgen_6458875c0856d95b_base ::
-     Ptr.Ptr Void
-  -> IO FC.CUInt
+     RIP.Ptr RIP.Void
+  -> IO RIP.Word32
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Easy_Safe_curl_easy_upkeep@
 hs_bindgen_6458875c0856d95b ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
   -> IO Generated.Curl.Curl.CURLcode
 hs_bindgen_6458875c0856d95b =
-  HsBindgen.Runtime.HasBaseForeignType.fromBaseForeignType hs_bindgen_6458875c0856d95b_base
+  RIP.fromFFIType hs_bindgen_6458875c0856d95b_base
 
 {-| __C declaration:__ @curl_easy_upkeep@
 
-    __defined at:__ @easy.h 119:22@
+    __defined at:__ @easy.h 117:22@
 
     __exported by:__ @curl\/curl.h@
 -}
 curl_easy_upkeep ::
-     Ptr.Ptr Generated.Curl.Curl.CURL
+     RIP.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl@
   -> IO Generated.Curl.Curl.CURLcode
 curl_easy_upkeep = hs_bindgen_6458875c0856d95b

@@ -21,7 +21,7 @@ libclang_flags=( )
 parse_flags=(
     # TODO: We panic without `--parse-all`, see
     # https://github.com/well-typed/hs-bindgen/issues/1155.
-    --parse-all
+    # --parse-all
 )
 
 # We only generate bindings for a sub-set of all parsed/reified declarations.

@@ -17,5 +17,11 @@ hstypes:
       - curl_blob_flags
   instances:
   - Eq
+  - Generic
+  - HasCField
+  - HasField
+  - ReadRaw
   - Show
+  - StaticSize
   - Storable
+  - WriteRaw
