@@ -1,0 +1,71 @@
+cabal-version: 3.8
+name: libcurl-low
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+extra-doc-files: CHANGELOG.md
+category: Foreign, Network
+synopsis: Checked, typed calls into libcurl
+description:
+  Checked, typed calls into libcurl, for a library that builds its own
+  interface on top.
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    LambdaCase
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    PatternSynonyms
+    RequiredTypeArguments
+    TypeFamilies
+
+library
+  import: shared
+  hs-source-dirs: src
+  pkgconfig-depends: libcurl >=8.17.0
+  build-depends:
+    base >=4.20 && <5,
+    binding-combinators,
+    bytestring,
+    containers,
+    exceptions,
+    filepath,
+    hs-bindgen-runtime,
+    libcurl-bindings,
+    os-string,
+    safe-exceptions,
+    template-haskell,
+    text,
+    time,
+
+  exposed-modules:
+    Curl.Low.Callback
+    Curl.Low.Codes
+    Curl.Low.Constants
+    Curl.Low.Easy
+    Curl.Low.Error
+    Curl.Low.Exception
+    Curl.Low.Info
+    Curl.Low.Internal.Combinators
+    Curl.Low.Library
+    Curl.Low.Marshal
+    Curl.Low.Raw
+    Curl.Low.Variadic
+    Curl.Low.Variadic.Internal
+
+  other-modules:
+    Curl.Low.Handle
+    Curl.Low.Once
