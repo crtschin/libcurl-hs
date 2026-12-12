@@ -78,14 +78,12 @@
         in {
           packages = {
             libcurl-bindings = pkgs.haskell.packages.${ghcVer}.libcurl-bindings;
-            libcurl-linear = pkgs.haskell.packages.${ghcVer}.libcurl-linear;
           };
 
           devShells.default = haskellPackages.shellFor {
             packages = p: [
               libcurl-bindings
               self.packages.${system}.libcurl-bindings
-              self.packages.${system}.libcurl-linear
             ];
             withHoogle = true;
             nativeBuildInputs = devUtils ++ commonDeps;
@@ -101,8 +99,6 @@
           with self; {
             libcurl-bindings = callCabal2nix "libcurl-bindings"
               ./libcurl-bindings/libcurl-bindings.cabal { };
-            libcurl-linear = callCabal2nix "libcurl-linear"
-              ./libcurl-linear/libcurl-linear.cabal { };
           });
       };
     };
