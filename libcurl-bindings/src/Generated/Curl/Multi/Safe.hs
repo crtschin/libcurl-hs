@@ -1,4 +1,5 @@
-{-# LANGUAGE CApiFFI #-}
+{-# LANGUAGE ForeignFunctionInterface #-}
+{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_HADDOCK prune #-}
 
@@ -29,14 +30,16 @@ module Generated.Curl.Multi.Safe
 
 import qualified Generated.Curl.Curl
 import qualified HsBindgen.Runtime.IncompleteArray as IA
-import qualified HsBindgen.Runtime.Internal.CAPI
-import qualified HsBindgen.Runtime.Internal.Prelude as RIP
 import qualified HsBindgen.Runtime.IsArray as IsA
 import qualified HsBindgen.Runtime.LibC
 import qualified HsBindgen.Runtime.PtrConst as PtrConst
+import qualified HsBindgen.Runtime.Support
+import qualified HsBindgen.Runtime.Support as BG
+import qualified HsBindgen.Runtime.Support.CAPI
 import Generated.Curl.Multi
+import Prelude (IO, fmap)
 
-$(HsBindgen.Runtime.Internal.CAPI.addCSource (HsBindgen.Runtime.Internal.CAPI.unlines
+$(HsBindgen.Runtime.Support.CAPI.addCSource (HsBindgen.Runtime.Support.CAPI.unlines
   [ "#include <curl/curl.h>"
   , "CURLM *hs_bindgen_7329291435952d70 (void)"
   , "{"
@@ -197,12 +200,12 @@ $(HsBindgen.Runtime.Internal.CAPI.addCSource (HsBindgen.Runtime.Internal.CAPI.un
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_init@
 foreign import ccall safe "hs_bindgen_7329291435952d70" hs_bindgen_7329291435952d70_base ::
-     IO (RIP.Ptr RIP.Void)
+     IO (BG.Ptr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_init@
-hs_bindgen_7329291435952d70 :: IO (RIP.Ptr CURLM)
+hs_bindgen_7329291435952d70 :: IO (BG.Ptr CURLM)
 hs_bindgen_7329291435952d70 =
-  RIP.fromFFIType hs_bindgen_7329291435952d70_base
+  fmap BG.fromFFIType hs_bindgen_7329291435952d70_base
 
 {-| __C declaration:__ @curl_multi_init@
 
@@ -210,22 +213,24 @@ hs_bindgen_7329291435952d70 =
 
     __exported by:__ @curl\/curl.h@
 -}
-curl_multi_init :: IO (RIP.Ptr CURLM)
+curl_multi_init :: IO (BG.Ptr CURLM)
 curl_multi_init = hs_bindgen_7329291435952d70
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_add_handle@
 foreign import ccall safe "hs_bindgen_47a6c022aa083c39" hs_bindgen_47a6c022aa083c39_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_add_handle@
 hs_bindgen_47a6c022aa083c39 ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr Generated.Curl.Curl.CURL
+     BG.Ptr CURLM
+  -> BG.Ptr Generated.Curl.Curl.CURL
   -> IO CURLMcode
 hs_bindgen_47a6c022aa083c39 =
-  RIP.fromFFIType hs_bindgen_47a6c022aa083c39_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_47a6c022aa083c39_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_add_handle@
 
@@ -234,26 +239,28 @@ hs_bindgen_47a6c022aa083c39 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_add_handle ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr Generated.Curl.Curl.CURL
+  -> BG.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl_handle@
   -> IO CURLMcode
 curl_multi_add_handle = hs_bindgen_47a6c022aa083c39
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_remove_handle@
 foreign import ccall safe "hs_bindgen_59bba00fa84bfa5b" hs_bindgen_59bba00fa84bfa5b_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_remove_handle@
 hs_bindgen_59bba00fa84bfa5b ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr Generated.Curl.Curl.CURL
+     BG.Ptr CURLM
+  -> BG.Ptr Generated.Curl.Curl.CURL
   -> IO CURLMcode
 hs_bindgen_59bba00fa84bfa5b =
-  RIP.fromFFIType hs_bindgen_59bba00fa84bfa5b_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_59bba00fa84bfa5b_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_remove_handle@
 
@@ -262,9 +269,9 @@ hs_bindgen_59bba00fa84bfa5b =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_remove_handle ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr Generated.Curl.Curl.CURL
+  -> BG.Ptr Generated.Curl.Curl.CURL
      -- ^ __C declaration:__ @curl_handle@
   -> IO CURLMcode
 curl_multi_remove_handle =
@@ -272,23 +279,28 @@ curl_multi_remove_handle =
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_fdset@
 foreign import ccall safe "hs_bindgen_98ffdf2c89a81228" hs_bindgen_98ffdf2c89a81228_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_fdset@
 hs_bindgen_98ffdf2c89a81228 ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr Fd_set
-  -> RIP.Ptr Fd_set
-  -> RIP.Ptr Fd_set
-  -> RIP.Ptr RIP.CInt
+     BG.Ptr CURLM
+  -> BG.Ptr Fd_set
+  -> BG.Ptr Fd_set
+  -> BG.Ptr Fd_set
+  -> BG.Ptr BG.CInt
   -> IO CURLMcode
 hs_bindgen_98ffdf2c89a81228 =
-  RIP.fromFFIType hs_bindgen_98ffdf2c89a81228_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        \x3 ->
+          \x4 ->
+            fmap BG.fromFFIType (hs_bindgen_98ffdf2c89a81228_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3) (BG.toFFIType x4))
 
 {-| __C declaration:__ @curl_multi_fdset@
 
@@ -297,38 +309,43 @@ hs_bindgen_98ffdf2c89a81228 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_fdset ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr Fd_set
+  -> BG.Ptr Fd_set
      -- ^ __C declaration:__ @read_fd_set@
-  -> RIP.Ptr Fd_set
+  -> BG.Ptr Fd_set
      -- ^ __C declaration:__ @write_fd_set@
-  -> RIP.Ptr Fd_set
+  -> BG.Ptr Fd_set
      -- ^ __C declaration:__ @exc_fd_set@
-  -> RIP.Ptr RIP.CInt
+  -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @max_fd@
   -> IO CURLMcode
 curl_multi_fdset = hs_bindgen_98ffdf2c89a81228
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_wait@
 foreign import ccall safe "hs_bindgen_683480cdf314dc5b" hs_bindgen_683480cdf314dc5b_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> RIP.Word32
-  -> RIP.Int32
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> BG.CUInt
+  -> BG.CInt
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_wait@
 hs_bindgen_683480cdf314dc5b ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
-  -> RIP.CUInt
-  -> RIP.CInt
-  -> RIP.Ptr RIP.CInt
+     BG.Ptr CURLM
+  -> BG.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
+  -> BG.CUInt
+  -> BG.CInt
+  -> BG.Ptr BG.CInt
   -> IO CURLMcode
 hs_bindgen_683480cdf314dc5b =
-  RIP.fromFFIType hs_bindgen_683480cdf314dc5b_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        \x3 ->
+          \x4 ->
+            fmap BG.fromFFIType (hs_bindgen_683480cdf314dc5b_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3) (BG.toFFIType x4))
 
 {-| __C declaration:__ @curl_multi_wait@
 
@@ -337,38 +354,43 @@ hs_bindgen_683480cdf314dc5b =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_wait ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
+  -> BG.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
      -- ^ __C declaration:__ @extra_fds@
-  -> RIP.CUInt
+  -> BG.CUInt
      -- ^ __C declaration:__ @extra_nfds@
-  -> RIP.CInt
+  -> BG.CInt
      -- ^ __C declaration:__ @timeout_ms@
-  -> RIP.Ptr RIP.CInt
+  -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @ret@
   -> IO CURLMcode
 curl_multi_wait = hs_bindgen_683480cdf314dc5b
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_poll@
 foreign import ccall safe "hs_bindgen_eb934a59cb92494d" hs_bindgen_eb934a59cb92494d_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> RIP.Word32
-  -> RIP.Int32
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> BG.CUInt
+  -> BG.CInt
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_poll@
 hs_bindgen_eb934a59cb92494d ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
-  -> RIP.CUInt
-  -> RIP.CInt
-  -> RIP.Ptr RIP.CInt
+     BG.Ptr CURLM
+  -> BG.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
+  -> BG.CUInt
+  -> BG.CInt
+  -> BG.Ptr BG.CInt
   -> IO CURLMcode
 hs_bindgen_eb934a59cb92494d =
-  RIP.fromFFIType hs_bindgen_eb934a59cb92494d_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        \x3 ->
+          \x4 ->
+            fmap BG.fromFFIType (hs_bindgen_eb934a59cb92494d_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3) (BG.toFFIType x4))
 
 {-| __C declaration:__ @curl_multi_poll@
 
@@ -377,30 +399,31 @@ hs_bindgen_eb934a59cb92494d =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_poll ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
+  -> BG.Ptr (IsA.Elem (IA.IncompleteArray Curl_waitfd))
      -- ^ __C declaration:__ @extra_fds@
-  -> RIP.CUInt
+  -> BG.CUInt
      -- ^ __C declaration:__ @extra_nfds@
-  -> RIP.CInt
+  -> BG.CInt
      -- ^ __C declaration:__ @timeout_ms@
-  -> RIP.Ptr RIP.CInt
+  -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @ret@
   -> IO CURLMcode
 curl_multi_poll = hs_bindgen_eb934a59cb92494d
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_wakeup@
 foreign import ccall safe "hs_bindgen_5d5fb615d922aad1" hs_bindgen_5d5fb615d922aad1_base ::
-     RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_wakeup@
 hs_bindgen_5d5fb615d922aad1 ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
   -> IO CURLMcode
 hs_bindgen_5d5fb615d922aad1 =
-  RIP.fromFFIType hs_bindgen_5d5fb615d922aad1_base
+  \x0 ->
+    fmap BG.fromFFIType (hs_bindgen_5d5fb615d922aad1_base (BG.toFFIType x0))
 
 {-| __C declaration:__ @curl_multi_wakeup@
 
@@ -409,24 +432,26 @@ hs_bindgen_5d5fb615d922aad1 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_wakeup ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
   -> IO CURLMcode
 curl_multi_wakeup = hs_bindgen_5d5fb615d922aad1
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_perform@
 foreign import ccall safe "hs_bindgen_181c90b03b9c2ea5" hs_bindgen_181c90b03b9c2ea5_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_perform@
 hs_bindgen_181c90b03b9c2ea5 ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr RIP.CInt
+     BG.Ptr CURLM
+  -> BG.Ptr BG.CInt
   -> IO CURLMcode
 hs_bindgen_181c90b03b9c2ea5 =
-  RIP.fromFFIType hs_bindgen_181c90b03b9c2ea5_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_181c90b03b9c2ea5_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_perform@
 
@@ -435,24 +460,25 @@ hs_bindgen_181c90b03b9c2ea5 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_perform ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr RIP.CInt
+  -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @running_handles@
   -> IO CURLMcode
 curl_multi_perform = hs_bindgen_181c90b03b9c2ea5
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_cleanup@
 foreign import ccall safe "hs_bindgen_07593b9d43c8b0bf" hs_bindgen_07593b9d43c8b0bf_base ::
-     RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_cleanup@
 hs_bindgen_07593b9d43c8b0bf ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
   -> IO CURLMcode
 hs_bindgen_07593b9d43c8b0bf =
-  RIP.fromFFIType hs_bindgen_07593b9d43c8b0bf_base
+  \x0 ->
+    fmap BG.fromFFIType (hs_bindgen_07593b9d43c8b0bf_base (BG.toFFIType x0))
 
 {-| __C declaration:__ @curl_multi_cleanup@
 
@@ -461,24 +487,26 @@ hs_bindgen_07593b9d43c8b0bf =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_cleanup ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
   -> IO CURLMcode
 curl_multi_cleanup = hs_bindgen_07593b9d43c8b0bf
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_info_read@
 foreign import ccall safe "hs_bindgen_63616c4718f2c667" hs_bindgen_63616c4718f2c667_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO (RIP.Ptr RIP.Void)
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO (BG.Ptr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_info_read@
 hs_bindgen_63616c4718f2c667 ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr RIP.CInt
-  -> IO (RIP.Ptr CURLMsg)
+     BG.Ptr CURLM
+  -> BG.Ptr BG.CInt
+  -> IO (BG.Ptr CURLMsg)
 hs_bindgen_63616c4718f2c667 =
-  RIP.fromFFIType hs_bindgen_63616c4718f2c667_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_63616c4718f2c667_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_info_read@
 
@@ -487,24 +515,25 @@ hs_bindgen_63616c4718f2c667 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_info_read ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr RIP.CInt
+  -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @msgs_in_queue@
-  -> IO (RIP.Ptr CURLMsg)
+  -> IO (BG.Ptr CURLMsg)
 curl_multi_info_read = hs_bindgen_63616c4718f2c667
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_strerror@
 foreign import ccall safe "hs_bindgen_2e83dade820846fd" hs_bindgen_2e83dade820846fd_base ::
-     RIP.Int32
-  -> IO (RIP.Ptr RIP.Void)
+     BG.CInt
+  -> IO (BG.Ptr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_strerror@
 hs_bindgen_2e83dade820846fd ::
      CURLMcode
-  -> IO (PtrConst.PtrConst RIP.CChar)
+  -> IO (PtrConst.PtrConst BG.CChar)
 hs_bindgen_2e83dade820846fd =
-  RIP.fromFFIType hs_bindgen_2e83dade820846fd_base
+  \x0 ->
+    fmap BG.fromFFIType (hs_bindgen_2e83dade820846fd_base (BG.toFFIType x0))
 
 {-| __C declaration:__ @curl_multi_strerror@
 
@@ -515,26 +544,30 @@ hs_bindgen_2e83dade820846fd =
 curl_multi_strerror ::
      CURLMcode
      -- ^ __C declaration:__ @error@
-  -> IO (PtrConst.PtrConst RIP.CChar)
+  -> IO (PtrConst.PtrConst BG.CChar)
 curl_multi_strerror = hs_bindgen_2e83dade820846fd
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_socket_action@
 foreign import ccall safe "hs_bindgen_3a00082516faec10" hs_bindgen_3a00082516faec10_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Int32
-  -> RIP.Int32
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> HsBindgen.Runtime.Support.CInt
+  -> BG.CInt
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_socket_action@
 hs_bindgen_3a00082516faec10 ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
   -> Generated.Curl.Curl.Curl_socket_t
-  -> RIP.CInt
-  -> RIP.Ptr RIP.CInt
+  -> BG.CInt
+  -> BG.Ptr BG.CInt
   -> IO CURLMcode
 hs_bindgen_3a00082516faec10 =
-  RIP.fromFFIType hs_bindgen_3a00082516faec10_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        \x3 ->
+          fmap BG.fromFFIType (hs_bindgen_3a00082516faec10_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3))
 
 {-| __C declaration:__ @curl_multi_socket_action@
 
@@ -543,13 +576,13 @@ hs_bindgen_3a00082516faec10 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_socket_action ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
   -> Generated.Curl.Curl.Curl_socket_t
      -- ^ __C declaration:__ @s@
-  -> RIP.CInt
+  -> BG.CInt
      -- ^ __C declaration:__ @ev_bitmask@
-  -> RIP.Ptr RIP.CInt
+  -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @running_handles@
   -> IO CURLMcode
 curl_multi_socket_action =
@@ -557,17 +590,19 @@ curl_multi_socket_action =
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_timeout@
 foreign import ccall safe "hs_bindgen_9e478fabfb7277b7" hs_bindgen_9e478fabfb7277b7_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_timeout@
 hs_bindgen_9e478fabfb7277b7 ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr RIP.CLong
+     BG.Ptr CURLM
+  -> BG.Ptr BG.CLong
   -> IO CURLMcode
 hs_bindgen_9e478fabfb7277b7 =
-  RIP.fromFFIType hs_bindgen_9e478fabfb7277b7_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_9e478fabfb7277b7_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_timeout@
 
@@ -576,28 +611,31 @@ hs_bindgen_9e478fabfb7277b7 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_timeout ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> RIP.Ptr RIP.CLong
+  -> BG.Ptr BG.CLong
      -- ^ __C declaration:__ @milliseconds@
   -> IO CURLMcode
 curl_multi_timeout = hs_bindgen_9e478fabfb7277b7
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_assign@
 foreign import ccall safe "hs_bindgen_1c0faedba39bc575" hs_bindgen_1c0faedba39bc575_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Int32
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> HsBindgen.Runtime.Support.CInt
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_assign@
 hs_bindgen_1c0faedba39bc575 ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
   -> Generated.Curl.Curl.Curl_socket_t
-  -> RIP.Ptr RIP.Void
+  -> BG.Ptr BG.Void
   -> IO CURLMcode
 hs_bindgen_1c0faedba39bc575 =
-  RIP.fromFFIType hs_bindgen_1c0faedba39bc575_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        fmap BG.fromFFIType (hs_bindgen_1c0faedba39bc575_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2))
 
 {-| __C declaration:__ @curl_multi_assign@
 
@@ -606,26 +644,27 @@ hs_bindgen_1c0faedba39bc575 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_assign ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
   -> Generated.Curl.Curl.Curl_socket_t
      -- ^ __C declaration:__ @sockfd@
-  -> RIP.Ptr RIP.Void
+  -> BG.Ptr BG.Void
      -- ^ __C declaration:__ @sockp@
   -> IO CURLMcode
 curl_multi_assign = hs_bindgen_1c0faedba39bc575
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_get_handles@
 foreign import ccall safe "hs_bindgen_43ed1670697661bf" hs_bindgen_43ed1670697661bf_base ::
-     RIP.Ptr RIP.Void
-  -> IO (RIP.Ptr RIP.Void)
+     BG.Ptr BG.Void
+  -> IO (BG.Ptr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_get_handles@
 hs_bindgen_43ed1670697661bf ::
-     RIP.Ptr CURLM
-  -> IO (RIP.Ptr (RIP.Ptr Generated.Curl.Curl.CURL))
+     BG.Ptr CURLM
+  -> IO (BG.Ptr (BG.Ptr Generated.Curl.Curl.CURL))
 hs_bindgen_43ed1670697661bf =
-  RIP.fromFFIType hs_bindgen_43ed1670697661bf_base
+  \x0 ->
+    fmap BG.fromFFIType (hs_bindgen_43ed1670697661bf_base (BG.toFFIType x0))
 
 {-| __C declaration:__ @curl_multi_get_handles@
 
@@ -634,26 +673,29 @@ hs_bindgen_43ed1670697661bf =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_get_handles ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> IO (RIP.Ptr (RIP.Ptr Generated.Curl.Curl.CURL))
+  -> IO (BG.Ptr (BG.Ptr Generated.Curl.Curl.CURL))
 curl_multi_get_handles = hs_bindgen_43ed1670697661bf
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_get_offt@
 foreign import ccall safe "hs_bindgen_dc066ef5bf093840" hs_bindgen_dc066ef5bf093840_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Word32
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.CUInt
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_get_offt@
 hs_bindgen_dc066ef5bf093840 ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
   -> CURLMinfo_offt
-  -> RIP.Ptr Generated.Curl.Curl.Curl_off_t
+  -> BG.Ptr Generated.Curl.Curl.Curl_off_t
   -> IO CURLMcode
 hs_bindgen_dc066ef5bf093840 =
-  RIP.fromFFIType hs_bindgen_dc066ef5bf093840_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        fmap BG.fromFFIType (hs_bindgen_dc066ef5bf093840_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2))
 
 {-| __C declaration:__ @curl_multi_get_offt@
 
@@ -662,28 +704,30 @@ hs_bindgen_dc066ef5bf093840 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_get_offt ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
   -> CURLMinfo_offt
      -- ^ __C declaration:__ @info@
-  -> RIP.Ptr Generated.Curl.Curl.Curl_off_t
+  -> BG.Ptr Generated.Curl.Curl.Curl_off_t
      -- ^ __C declaration:__ @pvalue@
   -> IO CURLMcode
 curl_multi_get_offt = hs_bindgen_dc066ef5bf093840
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_pushheader_bynum@
 foreign import ccall safe "hs_bindgen_310d32f807c8fbb9" hs_bindgen_310d32f807c8fbb9_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Word64
-  -> IO (RIP.Ptr RIP.Void)
+     BG.Ptr BG.Void
+  -> HsBindgen.Runtime.LibC.CSize
+  -> IO (BG.Ptr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_pushheader_bynum@
 hs_bindgen_310d32f807c8fbb9 ::
-     RIP.Ptr Curl_pushheaders
+     BG.Ptr Curl_pushheaders
   -> HsBindgen.Runtime.LibC.CSize
-  -> IO (RIP.Ptr RIP.CChar)
+  -> IO (BG.Ptr BG.CChar)
 hs_bindgen_310d32f807c8fbb9 =
-  RIP.fromFFIType hs_bindgen_310d32f807c8fbb9_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_310d32f807c8fbb9_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_pushheader_bynum@
 
@@ -692,26 +736,28 @@ hs_bindgen_310d32f807c8fbb9 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_pushheader_bynum ::
-     RIP.Ptr Curl_pushheaders
+     BG.Ptr Curl_pushheaders
      -- ^ __C declaration:__ @h@
   -> HsBindgen.Runtime.LibC.CSize
      -- ^ __C declaration:__ @num@
-  -> IO (RIP.Ptr RIP.CChar)
+  -> IO (BG.Ptr BG.CChar)
 curl_pushheader_bynum = hs_bindgen_310d32f807c8fbb9
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_pushheader_byname@
 foreign import ccall safe "hs_bindgen_6ef59be08c20b23e" hs_bindgen_6ef59be08c20b23e_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> IO (RIP.Ptr RIP.Void)
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> IO (BG.Ptr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_pushheader_byname@
 hs_bindgen_6ef59be08c20b23e ::
-     RIP.Ptr Curl_pushheaders
-  -> PtrConst.PtrConst RIP.CChar
-  -> IO (RIP.Ptr RIP.CChar)
+     BG.Ptr Curl_pushheaders
+  -> PtrConst.PtrConst BG.CChar
+  -> IO (BG.Ptr BG.CChar)
 hs_bindgen_6ef59be08c20b23e =
-  RIP.fromFFIType hs_bindgen_6ef59be08c20b23e_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_6ef59be08c20b23e_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_pushheader_byname@
 
@@ -720,30 +766,34 @@ hs_bindgen_6ef59be08c20b23e =
     __exported by:__ @curl\/curl.h@
 -}
 curl_pushheader_byname ::
-     RIP.Ptr Curl_pushheaders
+     BG.Ptr Curl_pushheaders
      -- ^ __C declaration:__ @h@
-  -> PtrConst.PtrConst RIP.CChar
+  -> PtrConst.PtrConst BG.CChar
      -- ^ __C declaration:__ @name@
-  -> IO (RIP.Ptr RIP.CChar)
+  -> IO (BG.Ptr BG.CChar)
 curl_pushheader_byname = hs_bindgen_6ef59be08c20b23e
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_waitfds@
 foreign import ccall safe "hs_bindgen_a8408c8881d63416" hs_bindgen_a8408c8881d63416_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Ptr RIP.Void
-  -> RIP.Word32
-  -> RIP.Ptr RIP.Void
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.Ptr BG.Void
+  -> BG.CUInt
+  -> BG.Ptr BG.Void
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_waitfds@
 hs_bindgen_a8408c8881d63416 ::
-     RIP.Ptr CURLM
-  -> RIP.Ptr Curl_waitfd
-  -> RIP.CUInt
-  -> RIP.Ptr RIP.CUInt
+     BG.Ptr CURLM
+  -> BG.Ptr Curl_waitfd
+  -> BG.CUInt
+  -> BG.Ptr BG.CUInt
   -> IO CURLMcode
 hs_bindgen_a8408c8881d63416 =
-  RIP.fromFFIType hs_bindgen_a8408c8881d63416_base
+  \x0 ->
+    \x1 ->
+      \x2 ->
+        \x3 ->
+          fmap BG.fromFFIType (hs_bindgen_a8408c8881d63416_base (BG.toFFIType x0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3))
 
 {-| __C declaration:__ @curl_multi_waitfds@
 
@@ -752,30 +802,32 @@ hs_bindgen_a8408c8881d63416 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_waitfds ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi@
-  -> RIP.Ptr Curl_waitfd
+  -> BG.Ptr Curl_waitfd
      -- ^ __C declaration:__ @ufds@
-  -> RIP.CUInt
+  -> BG.CUInt
      -- ^ __C declaration:__ @size@
-  -> RIP.Ptr RIP.CUInt
+  -> BG.Ptr BG.CUInt
      -- ^ __C declaration:__ @fd_count@
   -> IO CURLMcode
 curl_multi_waitfds = hs_bindgen_a8408c8881d63416
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_notify_disable@
 foreign import ccall safe "hs_bindgen_598aa3d2b2dd8f87" hs_bindgen_598aa3d2b2dd8f87_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Word32
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.CUInt
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_notify_disable@
 hs_bindgen_598aa3d2b2dd8f87 ::
-     RIP.Ptr CURLM
-  -> RIP.CUInt
+     BG.Ptr CURLM
+  -> BG.CUInt
   -> IO CURLMcode
 hs_bindgen_598aa3d2b2dd8f87 =
-  RIP.fromFFIType hs_bindgen_598aa3d2b2dd8f87_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_598aa3d2b2dd8f87_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_notify_disable@
 
@@ -784,9 +836,9 @@ hs_bindgen_598aa3d2b2dd8f87 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_notify_disable ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi@
-  -> RIP.CUInt
+  -> BG.CUInt
      -- ^ __C declaration:__ @notification@
   -> IO CURLMcode
 curl_multi_notify_disable =
@@ -794,17 +846,19 @@ curl_multi_notify_disable =
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_notify_enable@
 foreign import ccall safe "hs_bindgen_af95132bac9fcc24" hs_bindgen_af95132bac9fcc24_base ::
-     RIP.Ptr RIP.Void
-  -> RIP.Word32
-  -> IO RIP.Int32
+     BG.Ptr BG.Void
+  -> BG.CUInt
+  -> IO BG.CInt
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_notify_enable@
 hs_bindgen_af95132bac9fcc24 ::
-     RIP.Ptr CURLM
-  -> RIP.CUInt
+     BG.Ptr CURLM
+  -> BG.CUInt
   -> IO CURLMcode
 hs_bindgen_af95132bac9fcc24 =
-  RIP.fromFFIType hs_bindgen_af95132bac9fcc24_base
+  \x0 ->
+    \x1 ->
+      fmap BG.fromFFIType (hs_bindgen_af95132bac9fcc24_base (BG.toFFIType x0) (BG.toFFIType x1))
 
 {-| __C declaration:__ @curl_multi_notify_enable@
 
@@ -813,9 +867,9 @@ hs_bindgen_af95132bac9fcc24 =
     __exported by:__ @curl\/curl.h@
 -}
 curl_multi_notify_enable ::
-     RIP.Ptr CURLM
+     BG.Ptr CURLM
      -- ^ __C declaration:__ @multi@
-  -> RIP.CUInt
+  -> BG.CUInt
      -- ^ __C declaration:__ @notification@
   -> IO CURLMcode
 curl_multi_notify_enable =

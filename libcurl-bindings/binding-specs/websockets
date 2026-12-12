@@ -1,0 +1,32 @@
+version:
+  hs_bindgen: 1.0.0.0
+  binding_specification: '1.0'
+hsmodule: Generated.Curl.WebSockets
+ctypes:
+- headers: curl/curl.h
+  cname: struct curl_ws_frame
+  hsname: Curl_ws_frame
+hstypes:
+- hsname: Curl_ws_frame
+  representation:
+    record:
+      constructor: Curl_ws_frame
+      fields:
+      - curl_ws_frame_age
+      - curl_ws_frame_flags
+      - curl_ws_frame_offset
+      - curl_ws_frame_bytesleft
+      - curl_ws_frame_len
+  instances:
+  - Eq
+  - Generic
+  - HasCField
+  - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - IsStruct
+  - ReadRaw
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw

@@ -1,5 +1,5 @@
 version:
-  hs_bindgen: 0.1.0
+  hs_bindgen: 1.0.0.0
   binding_specification: '1.0'
 hsmodule: Generated.Curl.Multi
 ctypes:
@@ -18,12 +18,14 @@ ctypes:
 - headers: curl/curl.h
   cname: enum CURLMcode
   hsname: CURLMcode
+  enum: open
 - headers: curl/curl.h
   cname: CURLMcode
   hsname: CURLMcode
 - headers: curl/curl.h
   cname: enum CURLMSG
   hsname: CURLMSG
+  enum: open
 - headers: curl/curl.h
   cname: CURLMSG
   hsname: CURLMSG
@@ -48,12 +50,14 @@ ctypes:
 - headers: curl/curl.h
   cname: enum CURLMoption
   hsname: CURLMoption
+  enum: open
 - headers: curl/curl.h
   cname: CURLMoption
   hsname: CURLMoption
 - headers: curl/curl.h
   cname: enum CURLMinfo_offt
   hsname: CURLMinfo_offt
+  enum: open
 - headers: curl/curl.h
   cname: CURLMinfo_offt
   hsname: CURLMinfo_offt
@@ -75,6 +79,9 @@ hstypes:
       constructor: CURLMSG
       fields:
       - unwrapCURLMSG
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CUInt
   instances:
   - CEnum
   - Eq
@@ -82,6 +89,8 @@ hstypes:
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - Prim
   - Read
@@ -97,6 +106,9 @@ hstypes:
       constructor: CURLMcode
       fields:
       - unwrapCURLMcode
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CInt
   instances:
   - CEnum
   - Eq
@@ -104,6 +116,8 @@ hstypes:
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - Prim
   - Read
@@ -119,6 +133,9 @@ hstypes:
       constructor: CURLMinfo_offt
       fields:
       - unwrapCURLMinfo_offt
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CUInt
   instances:
   - CEnum
   - Eq
@@ -126,6 +143,8 @@ hstypes:
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - Prim
   - Read
@@ -141,6 +160,9 @@ hstypes:
       constructor: CURLMoption
       fields:
       - unwrapCURLMoption
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CUInt
   instances:
   - CEnum
   - Eq
@@ -148,6 +170,8 @@ hstypes:
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - Prim
   - Read
@@ -168,6 +192,9 @@ hstypes:
   - Generic
   - HasCField
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - IsStruct
   - ReadRaw
   - StaticSize
   - Storable
@@ -182,6 +209,9 @@ hstypes:
   - Generic
   - HasCField
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - IsUnion
   - ReadRaw
   - StaticSize
   - Storable
@@ -192,6 +222,9 @@ hstypes:
       constructor: C__Fd_mask
       fields:
       - unwrapC__Fd_mask
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CLong
   instances:
   - Bitfield
   - Bits
@@ -203,6 +236,8 @@ hstypes:
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Integral
   - Ix
   - Num
@@ -221,12 +256,17 @@ hstypes:
       constructor: Curl_multi_timer_callback
       fields:
       - unwrapCurl_multi_timer_callback
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: FunPtrVoid
   instances:
   - Eq
   - Generic
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - ReadRaw
   - Show
@@ -239,12 +279,17 @@ hstypes:
       constructor: Curl_notify_callback
       fields:
       - unwrapCurl_notify_callback
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: FunPtrVoid
   instances:
   - Eq
   - Generic
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - ReadRaw
   - Show
@@ -257,12 +302,17 @@ hstypes:
       constructor: Curl_push_callback
       fields:
       - unwrapCurl_push_callback
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: FunPtrVoid
   instances:
   - Eq
   - Generic
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - ReadRaw
   - Show
@@ -277,12 +327,17 @@ hstypes:
       constructor: Curl_socket_callback
       fields:
       - unwrapCurl_socket_callback
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: FunPtrVoid
   instances:
   - Eq
   - Generic
   - HasCField
   - HasFFIType
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
   - Ord
   - ReadRaw
   - Show
@@ -302,6 +357,9 @@ hstypes:
   - Generic
   - HasCField
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - IsStruct
   - ReadRaw
   - Show
   - StaticSize
@@ -318,6 +376,9 @@ hstypes:
   - Generic
   - HasCField
   - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - IsStruct
   - ReadRaw
   - Show
   - StaticSize

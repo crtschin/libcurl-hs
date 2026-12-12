@@ -1,4 +1,3 @@
-{-# LANGUAGE CApiFFI #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
@@ -7,9 +6,11 @@
 {-# LANGUAGE ExplicitForAll #-}
 {-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE FlexibleInstances #-}
+{-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE MultiParamTypeClasses #-}
+{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
@@ -21,14 +22,6 @@
 module Generated.Curl.Multi
     ( Generated.Curl.Multi.C__Fd_mask(..)
     , Generated.Curl.Multi.Fd_set(..)
-    , Generated.Curl.Multi.Curl_multi_timer_callback_Aux(..)
-    , Generated.Curl.Multi.Curl_multi_timer_callback(..)
-    , Generated.Curl.Multi.Curl_socket_callback_Aux(..)
-    , Generated.Curl.Multi.Curl_socket_callback(..)
-    , Generated.Curl.Multi.Curl_push_callback_Aux(..)
-    , Generated.Curl.Multi.Curl_push_callback(..)
-    , Generated.Curl.Multi.Curl_notify_callback_Aux(..)
-    , Generated.Curl.Multi.Curl_notify_callback(..)
     , Generated.Curl.Multi.cURL_SOCKET_BAD
     , Generated.Curl.Multi.CURLM
     , Generated.Curl.Multi.CURLMcode(..)
@@ -55,10 +48,6 @@ module Generated.Curl.Multi
     , pattern Generated.Curl.Multi.CURLMSG_DONE
     , pattern Generated.Curl.Multi.CURLMSG_LAST
     , Generated.Curl.Multi.CURLMsg_data(..)
-    , Generated.Curl.Multi.get_cURLMsg_data_whatever
-    , Generated.Curl.Multi.set_cURLMsg_data_whatever
-    , Generated.Curl.Multi.get_cURLMsg_data_result
-    , Generated.Curl.Multi.set_cURLMsg_data_result
     , Generated.Curl.Multi.CURLMsg(..)
     , Generated.Curl.Multi.cURL_WAIT_POLLIN
     , Generated.Curl.Multi.cURL_WAIT_POLLPRI
@@ -73,6 +62,10 @@ module Generated.Curl.Multi
     , Generated.Curl.Multi.cURL_CSELECT_IN
     , Generated.Curl.Multi.cURL_CSELECT_OUT
     , Generated.Curl.Multi.cURL_CSELECT_ERR
+    , Generated.Curl.Multi.Curl_socket_callback_Aux(..)
+    , Generated.Curl.Multi.Curl_socket_callback(..)
+    , Generated.Curl.Multi.Curl_multi_timer_callback_Aux(..)
+    , Generated.Curl.Multi.Curl_multi_timer_callback(..)
     , Generated.Curl.Multi.CURLMoption(..)
     , pattern Generated.Curl.Multi.CURLMOPT_SOCKETFUNCTION
     , pattern Generated.Curl.Multi.CURLMOPT_SOCKETDATA
@@ -108,8 +101,12 @@ module Generated.Curl.Multi
     , Generated.Curl.Multi.cURL_PUSH_DENY
     , Generated.Curl.Multi.cURL_PUSH_ERROROUT
     , Generated.Curl.Multi.Curl_pushheaders
+    , Generated.Curl.Multi.Curl_push_callback_Aux(..)
+    , Generated.Curl.Multi.Curl_push_callback(..)
     , Generated.Curl.Multi.cURLMNOTIFY_INFO_READ
     , Generated.Curl.Multi.cURLMNOTIFY_EASY_DONE
+    , Generated.Curl.Multi.Curl_notify_callback_Aux(..)
+    , Generated.Curl.Multi.Curl_notify_callback(..)
     )
   where
 
@@ -118,9 +115,14 @@ import qualified Generated.Curl.Curl
 import qualified HsBindgen.Runtime.CEnum as CEnum
 import qualified HsBindgen.Runtime.ConstantArray as CA
 import qualified HsBindgen.Runtime.HasCField as HasCField
-import qualified HsBindgen.Runtime.Internal.Prelude as RIP
 import qualified HsBindgen.Runtime.LibC
 import qualified HsBindgen.Runtime.Marshal as Marshal
+import qualified HsBindgen.Runtime.Struct as Struct
+import qualified HsBindgen.Runtime.Support
+import qualified HsBindgen.Runtime.Support as BG
+import qualified HsBindgen.Runtime.Support.CompatHasField as BG.CompatHasField
+import qualified HsBindgen.Runtime.Union as Union
+import Prelude ((<*>), (>>), Bounded, Enum, Eq, IO, Int, Integral, Num, Ord, Read, Real, Show, fmap, pure, type (~))
 
 {-| __C declaration:__ @__fd_mask@
 
@@ -129,37 +131,46 @@ import qualified HsBindgen.Runtime.Marshal as Marshal
     __exported by:__ @curl\/curl.h@
 -}
 newtype C__Fd_mask = C__Fd_mask
-  { unwrapC__Fd_mask :: RIP.CLong
+  { unwrapC__Fd_mask :: BG.CLong
   }
-  deriving stock (Eq, RIP.Generic, Ord, Read, Show)
+  deriving stock (Eq, BG.Generic, Ord, Read, Show)
   deriving newtype
-    ( RIP.Bitfield
-    , RIP.Bits
+    ( BG.Bitfield
+    , BG.Bits
     , Bounded
     , Enum
-    , RIP.FiniteBits
-    , RIP.HasFFIType
+    , BG.FiniteBits
+    , BG.HasFFIType
     , Integral
-    , RIP.Ix
+    , BG.Ix
     , Num
-    , RIP.Prim
+    , BG.Prim
     , Marshal.ReadRaw
     , Real
     , Marshal.StaticSize
-    , RIP.Storable
+    , BG.Storable
     , Marshal.WriteRaw
     )
 
-instance ( ty ~ RIP.CLong
-         ) => RIP.HasField "unwrapC__Fd_mask" (RIP.Ptr C__Fd_mask) (RIP.Ptr ty) where
+instance ( ty ~ BG.CLong
+         ) => BG.CompatHasField.HasField "unwrapC__Fd_mask" C__Fd_mask ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 -> C__Fd_mask {unwrapC__Fd_mask = y1}
+      , BG.getField @"unwrapC__Fd_mask" x0
+      )
+
+instance ( ty ~ BG.CLong
+         ) => BG.HasField "unwrapC__Fd_mask" (BG.Ptr C__Fd_mask) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapC__Fd_mask")
+    HasCField.fromPtr (BG.Proxy @"unwrapC__Fd_mask")
 
 instance HasCField.HasCField C__Fd_mask "unwrapC__Fd_mask" where
 
   type CFieldType C__Fd_mask "unwrapC__Fd_mask" =
-    RIP.CLong
+    BG.CLong
 
   offset# = \_ -> \_ -> 0
 
@@ -178,7 +189,7 @@ data Fd_set = Fd_set
          __exported by:__ @curl\/curl.h@
     -}
   }
-  deriving stock (Eq, RIP.Generic, Show)
+  deriving stock (Eq, BG.Generic, Show)
 
 instance Marshal.StaticSize Fd_set where
 
@@ -191,7 +202,7 @@ instance Marshal.ReadRaw Fd_set where
   readRaw =
     \ptr0 ->
           pure Fd_set
-      <*> HasCField.readRaw (RIP.Proxy @"fd_set___fds_bits") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"fd_set___fds_bits") ptr0
 
 instance Marshal.WriteRaw Fd_set where
 
@@ -200,9 +211,31 @@ instance Marshal.WriteRaw Fd_set where
       \s1 ->
         case s1 of
           Fd_set fd_set___fds_bits2 ->
-            HasCField.writeRaw (RIP.Proxy @"fd_set___fds_bits") ptr0 fd_set___fds_bits2
+            HasCField.writeRaw (BG.Proxy @"fd_set___fds_bits") ptr0 fd_set___fds_bits2
 
-deriving via Marshal.EquivStorable Fd_set instance RIP.Storable Fd_set
+deriving via Marshal.EquivStorable Fd_set instance BG.Storable Fd_set
+
+deriving via Struct.IsStructViaReadRaw Fd_set instance Struct.IsStruct Fd_set
+
+{-| __C declaration:__ @__fds_bits@
+
+    __defined at:__ @sys\/select.h 67:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ CA.ConstantArray 16 C__Fd_mask
+         ) => BG.CompatHasField.HasField "fd_set___fds_bits" Fd_set ty where
+
+  hasField =
+    \x0 ->
+      (\y1 ->
+         Fd_set {fd_set___fds_bits = y1}, BG.getField @"fd_set___fds_bits" x0)
+
+instance ( ty ~ CA.ConstantArray 16 C__Fd_mask
+         ) => BG.HasField "fd_set___fds_bits" (BG.Ptr Fd_set) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"fd_set___fds_bits")
 
 instance HasCField.HasCField Fd_set "fd_set___fds_bits" where
 
@@ -211,389 +244,15 @@ instance HasCField.HasCField Fd_set "fd_set___fds_bits" where
 
   offset# = \_ -> \_ -> 0
 
-instance ( ty ~ CA.ConstantArray 16 C__Fd_mask
-         ) => RIP.HasField "fd_set___fds_bits" (RIP.Ptr Fd_set) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"fd_set___fds_bits")
-
-{-| Auxiliary type used by 'Curl_multi_timer_callback'
-
-    __C declaration:__ @curl_multi_timer_callback@
-
-    __defined at:__ @multi.h 311:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_multi_timer_callback_Aux = Curl_multi_timer_callback_Aux
-  { unwrapCurl_multi_timer_callback_Aux :: RIP.Ptr CURLM -> RIP.CLong -> RIP.Ptr RIP.Void -> IO RIP.CInt
-  }
-  deriving stock (RIP.Generic)
-  deriving newtype (RIP.HasFFIType)
-
--- __unique:__ @toCurl_multi_timer_callback_Aux@
-foreign import ccall safe "wrapper" hs_bindgen_c6c5e4ef34ce9551_base ::
-     (RIP.Ptr RIP.Void -> RIP.Int64 -> RIP.Ptr RIP.Void -> IO RIP.Int32)
-  -> IO (RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Int64 -> RIP.Ptr RIP.Void -> IO RIP.Int32))
-
--- __unique:__ @toCurl_multi_timer_callback_Aux@
-hs_bindgen_c6c5e4ef34ce9551 ::
-     Curl_multi_timer_callback_Aux
-  -> IO (RIP.FunPtr Curl_multi_timer_callback_Aux)
-hs_bindgen_c6c5e4ef34ce9551 =
-  \fun0 ->
-    fmap RIP.castFunPtrFromFFIType (hs_bindgen_c6c5e4ef34ce9551_base (RIP.toFFIType fun0))
-
--- __unique:__ @fromCurl_multi_timer_callback_Aux@
-foreign import ccall safe "dynamic" hs_bindgen_fe42ec3eec82dd7a_base ::
-     RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Int64 -> RIP.Ptr RIP.Void -> IO RIP.Int32)
-  -> RIP.Ptr RIP.Void -> RIP.Int64 -> RIP.Ptr RIP.Void -> IO RIP.Int32
-
--- __unique:__ @fromCurl_multi_timer_callback_Aux@
-hs_bindgen_fe42ec3eec82dd7a ::
-     RIP.FunPtr Curl_multi_timer_callback_Aux
-  -> Curl_multi_timer_callback_Aux
-hs_bindgen_fe42ec3eec82dd7a =
-  \funPtr0 ->
-    RIP.fromFFIType (hs_bindgen_fe42ec3eec82dd7a_base (RIP.castFunPtrToFFIType funPtr0))
-
-instance RIP.ToFunPtr Curl_multi_timer_callback_Aux where
-
-  toFunPtr = hs_bindgen_c6c5e4ef34ce9551
-
-instance RIP.FromFunPtr Curl_multi_timer_callback_Aux where
-
-  fromFunPtr = hs_bindgen_fe42ec3eec82dd7a
-
-instance ( ty ~ (RIP.Ptr CURLM -> RIP.CLong -> RIP.Ptr RIP.Void -> IO RIP.CInt)
-         ) => RIP.HasField "unwrapCurl_multi_timer_callback_Aux" (RIP.Ptr Curl_multi_timer_callback_Aux) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_multi_timer_callback_Aux")
-
-instance HasCField.HasCField Curl_multi_timer_callback_Aux "unwrapCurl_multi_timer_callback_Aux" where
-
-  type CFieldType Curl_multi_timer_callback_Aux "unwrapCurl_multi_timer_callback_Aux" =
-    RIP.Ptr CURLM -> RIP.CLong -> RIP.Ptr RIP.Void -> IO RIP.CInt
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @curl_multi_timer_callback@
-
-    __defined at:__ @multi.h 311:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_multi_timer_callback = Curl_multi_timer_callback
-  { unwrapCurl_multi_timer_callback :: RIP.FunPtr Curl_multi_timer_callback_Aux
-  }
-  deriving stock (Eq, RIP.Generic, Ord, Show)
-  deriving newtype
-    ( RIP.HasFFIType
-    , Marshal.ReadRaw
-    , Marshal.StaticSize
-    , RIP.Storable
-    , Marshal.WriteRaw
-    )
-
-instance ( ty ~ RIP.FunPtr Curl_multi_timer_callback_Aux
-         ) => RIP.HasField "unwrapCurl_multi_timer_callback" (RIP.Ptr Curl_multi_timer_callback) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_multi_timer_callback")
-
-instance HasCField.HasCField Curl_multi_timer_callback "unwrapCurl_multi_timer_callback" where
-
-  type CFieldType Curl_multi_timer_callback "unwrapCurl_multi_timer_callback" =
-    RIP.FunPtr Curl_multi_timer_callback_Aux
-
-  offset# = \_ -> \_ -> 0
-
-{-| Auxiliary type used by 'Curl_socket_callback'
-
-    __C declaration:__ @curl_socket_callback@
-
-    __defined at:__ @multi.h 294:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_socket_callback_Aux = Curl_socket_callback_Aux
-  { unwrapCurl_socket_callback_Aux :: RIP.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> RIP.CInt -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.CInt
-  }
-  deriving stock (RIP.Generic)
-  deriving newtype (RIP.HasFFIType)
-
--- __unique:__ @toCurl_socket_callback_Aux@
-foreign import ccall safe "wrapper" hs_bindgen_e3ffbcf379c43a42_base ::
-     (RIP.Ptr RIP.Void -> RIP.Int32 -> RIP.Int32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32)
-  -> IO (RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Int32 -> RIP.Int32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32))
-
--- __unique:__ @toCurl_socket_callback_Aux@
-hs_bindgen_e3ffbcf379c43a42 ::
-     Curl_socket_callback_Aux
-  -> IO (RIP.FunPtr Curl_socket_callback_Aux)
-hs_bindgen_e3ffbcf379c43a42 =
-  \fun0 ->
-    fmap RIP.castFunPtrFromFFIType (hs_bindgen_e3ffbcf379c43a42_base (RIP.toFFIType fun0))
-
--- __unique:__ @fromCurl_socket_callback_Aux@
-foreign import ccall safe "dynamic" hs_bindgen_26e9fc8a44e4fbd2_base ::
-     RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Int32 -> RIP.Int32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32)
-  -> RIP.Ptr RIP.Void -> RIP.Int32 -> RIP.Int32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32
-
--- __unique:__ @fromCurl_socket_callback_Aux@
-hs_bindgen_26e9fc8a44e4fbd2 ::
-     RIP.FunPtr Curl_socket_callback_Aux
-  -> Curl_socket_callback_Aux
-hs_bindgen_26e9fc8a44e4fbd2 =
-  \funPtr0 ->
-    RIP.fromFFIType (hs_bindgen_26e9fc8a44e4fbd2_base (RIP.castFunPtrToFFIType funPtr0))
-
-instance RIP.ToFunPtr Curl_socket_callback_Aux where
-
-  toFunPtr = hs_bindgen_e3ffbcf379c43a42
-
-instance RIP.FromFunPtr Curl_socket_callback_Aux where
-
-  fromFunPtr = hs_bindgen_26e9fc8a44e4fbd2
-
-instance ( ty ~ (RIP.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> RIP.CInt -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.CInt)
-         ) => RIP.HasField "unwrapCurl_socket_callback_Aux" (RIP.Ptr Curl_socket_callback_Aux) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_socket_callback_Aux")
-
-instance HasCField.HasCField Curl_socket_callback_Aux "unwrapCurl_socket_callback_Aux" where
-
-  type CFieldType Curl_socket_callback_Aux "unwrapCurl_socket_callback_Aux" =
-    RIP.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> RIP.CInt -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.CInt
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @curl_socket_callback@
-
-    __defined at:__ @multi.h 294:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_socket_callback = Curl_socket_callback
-  { unwrapCurl_socket_callback :: RIP.FunPtr Curl_socket_callback_Aux
-  }
-  deriving stock (Eq, RIP.Generic, Ord, Show)
-  deriving newtype
-    ( RIP.HasFFIType
-    , Marshal.ReadRaw
-    , Marshal.StaticSize
-    , RIP.Storable
-    , Marshal.WriteRaw
-    )
-
-instance ( ty ~ RIP.FunPtr Curl_socket_callback_Aux
-         ) => RIP.HasField "unwrapCurl_socket_callback" (RIP.Ptr Curl_socket_callback) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_socket_callback")
-
-instance HasCField.HasCField Curl_socket_callback "unwrapCurl_socket_callback" where
-
-  type CFieldType Curl_socket_callback "unwrapCurl_socket_callback" =
-    RIP.FunPtr Curl_socket_callback_Aux
-
-  offset# = \_ -> \_ -> 0
-
-{-| Auxiliary type used by 'Curl_push_callback'
-
-    __C declaration:__ @curl_push_callback@
-
-    __defined at:__ @multi.h 506:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_push_callback_Aux = Curl_push_callback_Aux
-  { unwrapCurl_push_callback_Aux :: RIP.Ptr Generated.Curl.Curl.CURL -> RIP.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> RIP.Ptr Curl_pushheaders -> RIP.Ptr RIP.Void -> IO RIP.CInt
-  }
-  deriving stock (RIP.Generic)
-  deriving newtype (RIP.HasFFIType)
-
--- __unique:__ @toCurl_push_callback_Aux@
-foreign import ccall safe "wrapper" hs_bindgen_0f755ad055df963e_base ::
-     (RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> RIP.Word64 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32)
-  -> IO (RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> RIP.Word64 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32))
-
--- __unique:__ @toCurl_push_callback_Aux@
-hs_bindgen_0f755ad055df963e ::
-     Curl_push_callback_Aux
-  -> IO (RIP.FunPtr Curl_push_callback_Aux)
-hs_bindgen_0f755ad055df963e =
-  \fun0 ->
-    fmap RIP.castFunPtrFromFFIType (hs_bindgen_0f755ad055df963e_base (RIP.toFFIType fun0))
-
--- __unique:__ @fromCurl_push_callback_Aux@
-foreign import ccall safe "dynamic" hs_bindgen_19729b84a8c7d80f_base ::
-     RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> RIP.Word64 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32)
-  -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> RIP.Word64 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO RIP.Int32
-
--- __unique:__ @fromCurl_push_callback_Aux@
-hs_bindgen_19729b84a8c7d80f ::
-     RIP.FunPtr Curl_push_callback_Aux
-  -> Curl_push_callback_Aux
-hs_bindgen_19729b84a8c7d80f =
-  \funPtr0 ->
-    RIP.fromFFIType (hs_bindgen_19729b84a8c7d80f_base (RIP.castFunPtrToFFIType funPtr0))
-
-instance RIP.ToFunPtr Curl_push_callback_Aux where
-
-  toFunPtr = hs_bindgen_0f755ad055df963e
-
-instance RIP.FromFunPtr Curl_push_callback_Aux where
-
-  fromFunPtr = hs_bindgen_19729b84a8c7d80f
-
-instance ( ty ~ (RIP.Ptr Generated.Curl.Curl.CURL -> RIP.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> RIP.Ptr Curl_pushheaders -> RIP.Ptr RIP.Void -> IO RIP.CInt)
-         ) => RIP.HasField "unwrapCurl_push_callback_Aux" (RIP.Ptr Curl_push_callback_Aux) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_push_callback_Aux")
-
-instance HasCField.HasCField Curl_push_callback_Aux "unwrapCurl_push_callback_Aux" where
-
-  type CFieldType Curl_push_callback_Aux "unwrapCurl_push_callback_Aux" =
-    RIP.Ptr Generated.Curl.Curl.CURL -> RIP.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> RIP.Ptr Curl_pushheaders -> RIP.Ptr RIP.Void -> IO RIP.CInt
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @curl_push_callback@
-
-    __defined at:__ @multi.h 506:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_push_callback = Curl_push_callback
-  { unwrapCurl_push_callback :: RIP.FunPtr Curl_push_callback_Aux
-  }
-  deriving stock (Eq, RIP.Generic, Ord, Show)
-  deriving newtype
-    ( RIP.HasFFIType
-    , Marshal.ReadRaw
-    , Marshal.StaticSize
-    , RIP.Storable
-    , Marshal.WriteRaw
-    )
-
-instance ( ty ~ RIP.FunPtr Curl_push_callback_Aux
-         ) => RIP.HasField "unwrapCurl_push_callback" (RIP.Ptr Curl_push_callback) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_push_callback")
-
-instance HasCField.HasCField Curl_push_callback "unwrapCurl_push_callback" where
-
-  type CFieldType Curl_push_callback "unwrapCurl_push_callback" =
-    RIP.FunPtr Curl_push_callback_Aux
-
-  offset# = \_ -> \_ -> 0
-
-{-| Auxiliary type used by 'Curl_notify_callback'
-
-    __C declaration:__ @curl_notify_callback@
-
-    __defined at:__ @multi.h 535:16@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_notify_callback_Aux = Curl_notify_callback_Aux
-  { unwrapCurl_notify_callback_Aux :: RIP.Ptr CURLM -> RIP.CUInt -> RIP.Ptr Generated.Curl.Curl.CURL -> RIP.Ptr RIP.Void -> IO ()
-  }
-  deriving stock (RIP.Generic)
-  deriving newtype (RIP.HasFFIType)
-
--- __unique:__ @toCurl_notify_callback_Aux@
-foreign import ccall safe "wrapper" hs_bindgen_10a9f25de289da08_base ::
-     (RIP.Ptr RIP.Void -> RIP.Word32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO ())
-  -> IO (RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Word32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO ()))
-
--- __unique:__ @toCurl_notify_callback_Aux@
-hs_bindgen_10a9f25de289da08 ::
-     Curl_notify_callback_Aux
-  -> IO (RIP.FunPtr Curl_notify_callback_Aux)
-hs_bindgen_10a9f25de289da08 =
-  \fun0 ->
-    fmap RIP.castFunPtrFromFFIType (hs_bindgen_10a9f25de289da08_base (RIP.toFFIType fun0))
-
--- __unique:__ @fromCurl_notify_callback_Aux@
-foreign import ccall safe "dynamic" hs_bindgen_c78eaf9cfee876a6_base ::
-     RIP.FunPtr (RIP.Ptr RIP.Void -> RIP.Word32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO ())
-  -> RIP.Ptr RIP.Void -> RIP.Word32 -> RIP.Ptr RIP.Void -> RIP.Ptr RIP.Void -> IO ()
-
--- __unique:__ @fromCurl_notify_callback_Aux@
-hs_bindgen_c78eaf9cfee876a6 ::
-     RIP.FunPtr Curl_notify_callback_Aux
-  -> Curl_notify_callback_Aux
-hs_bindgen_c78eaf9cfee876a6 =
-  \funPtr0 ->
-    RIP.fromFFIType (hs_bindgen_c78eaf9cfee876a6_base (RIP.castFunPtrToFFIType funPtr0))
-
-instance RIP.ToFunPtr Curl_notify_callback_Aux where
-
-  toFunPtr = hs_bindgen_10a9f25de289da08
-
-instance RIP.FromFunPtr Curl_notify_callback_Aux where
-
-  fromFunPtr = hs_bindgen_c78eaf9cfee876a6
-
-instance ( ty ~ (RIP.Ptr CURLM -> RIP.CUInt -> RIP.Ptr Generated.Curl.Curl.CURL -> RIP.Ptr RIP.Void -> IO ())
-         ) => RIP.HasField "unwrapCurl_notify_callback_Aux" (RIP.Ptr Curl_notify_callback_Aux) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_notify_callback_Aux")
-
-instance HasCField.HasCField Curl_notify_callback_Aux "unwrapCurl_notify_callback_Aux" where
-
-  type CFieldType Curl_notify_callback_Aux "unwrapCurl_notify_callback_Aux" =
-    RIP.Ptr CURLM -> RIP.CUInt -> RIP.Ptr Generated.Curl.Curl.CURL -> RIP.Ptr RIP.Void -> IO ()
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @curl_notify_callback@
-
-    __defined at:__ @multi.h 535:16@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Curl_notify_callback = Curl_notify_callback
-  { unwrapCurl_notify_callback :: RIP.FunPtr Curl_notify_callback_Aux
-  }
-  deriving stock (Eq, RIP.Generic, Ord, Show)
-  deriving newtype
-    ( RIP.HasFFIType
-    , Marshal.ReadRaw
-    , Marshal.StaticSize
-    , RIP.Storable
-    , Marshal.WriteRaw
-    )
-
-instance ( ty ~ RIP.FunPtr Curl_notify_callback_Aux
-         ) => RIP.HasField "unwrapCurl_notify_callback" (RIP.Ptr Curl_notify_callback) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCurl_notify_callback")
-
-instance HasCField.HasCField Curl_notify_callback "unwrapCurl_notify_callback" where
-
-  type CFieldType Curl_notify_callback "unwrapCurl_notify_callback" =
-    RIP.FunPtr Curl_notify_callback_Aux
-
-  offset# = \_ -> \_ -> 0
-
 {-| __C declaration:__ @macro CURL_SOCKET_BAD@
 
     __defined at:__ @curl\/curl.h 145:9@
 
-    __exported by:__ @curl\/curl.h@, @curl\/curl.h@
+    __exported by:__ @curl\/curl.h@
 -}
-cURL_SOCKET_BAD :: RIP.CInt
+cURL_SOCKET_BAD :: BG.CInt
 cURL_SOCKET_BAD =
-  C.Expr.HostPlatform.negate (1 :: RIP.CInt)
+  C.Expr.HostPlatform.negate (1 :: BG.CInt)
 
 {-| __C declaration:__ @CURLM@
 
@@ -610,10 +269,10 @@ data CURLM
     __exported by:__ @curl\/curl.h@
 -}
 newtype CURLMcode = CURLMcode
-  { unwrapCURLMcode :: RIP.CInt
+  { unwrapCURLMcode :: BG.CInt
   }
-  deriving stock (Eq, RIP.Generic, Ord)
-  deriving newtype (RIP.HasFFIType)
+  deriving stock (Eq, BG.Generic, Ord)
+  deriving newtype (BG.HasFFIType)
 
 instance Marshal.StaticSize CURLMcode where
 
@@ -637,35 +296,35 @@ instance Marshal.WriteRaw CURLMcode where
           CURLMcode unwrapCURLMcode2 ->
             Marshal.writeRawByteOff ptr0 (0 :: Int) unwrapCURLMcode2
 
-deriving via Marshal.EquivStorable CURLMcode instance RIP.Storable CURLMcode
+deriving via Marshal.EquivStorable CURLMcode instance BG.Storable CURLMcode
 
-deriving via RIP.CInt instance RIP.Prim CURLMcode
+deriving via BG.CInt instance BG.Prim CURLMcode
 
 instance CEnum.CEnum CURLMcode where
 
-  type CEnumZ CURLMcode = RIP.CInt
+  type CEnumZ CURLMcode = BG.CInt
 
   toCEnum = CURLMcode
 
-  fromCEnum = RIP.getField @"unwrapCURLMcode"
+  fromCEnum = BG.getField @"unwrapCURLMcode"
 
   declaredValues =
     \_ ->
-      CEnum.declaredValuesFromList [ (-1, RIP.singleton "CURLM_CALL_MULTI_PERFORM")
-                                   , (0, RIP.singleton "CURLM_OK")
-                                   , (1, RIP.singleton "CURLM_BAD_HANDLE")
-                                   , (2, RIP.singleton "CURLM_BAD_EASY_HANDLE")
-                                   , (3, RIP.singleton "CURLM_OUT_OF_MEMORY")
-                                   , (4, RIP.singleton "CURLM_INTERNAL_ERROR")
-                                   , (5, RIP.singleton "CURLM_BAD_SOCKET")
-                                   , (6, RIP.singleton "CURLM_UNKNOWN_OPTION")
-                                   , (7, RIP.singleton "CURLM_ADDED_ALREADY")
-                                   , (8, RIP.singleton "CURLM_RECURSIVE_API_CALL")
-                                   , (9, RIP.singleton "CURLM_WAKEUP_FAILURE")
-                                   , (10, RIP.singleton "CURLM_BAD_FUNCTION_ARGUMENT")
-                                   , (11, RIP.singleton "CURLM_ABORTED_BY_CALLBACK")
-                                   , (12, RIP.singleton "CURLM_UNRECOVERABLE_POLL")
-                                   , (13, RIP.singleton "CURLM_LAST")
+      CEnum.declaredValuesFromList [ (-1, BG.singleton "CURLM_CALL_MULTI_PERFORM")
+                                   , (0, BG.singleton "CURLM_OK")
+                                   , (1, BG.singleton "CURLM_BAD_HANDLE")
+                                   , (2, BG.singleton "CURLM_BAD_EASY_HANDLE")
+                                   , (3, BG.singleton "CURLM_OUT_OF_MEMORY")
+                                   , (4, BG.singleton "CURLM_INTERNAL_ERROR")
+                                   , (5, BG.singleton "CURLM_BAD_SOCKET")
+                                   , (6, BG.singleton "CURLM_UNKNOWN_OPTION")
+                                   , (7, BG.singleton "CURLM_ADDED_ALREADY")
+                                   , (8, BG.singleton "CURLM_RECURSIVE_API_CALL")
+                                   , (9, BG.singleton "CURLM_WAKEUP_FAILURE")
+                                   , (10, BG.singleton "CURLM_BAD_FUNCTION_ARGUMENT")
+                                   , (11, BG.singleton "CURLM_ABORTED_BY_CALLBACK")
+                                   , (12, BG.singleton "CURLM_UNRECOVERABLE_POLL")
+                                   , (13, BG.singleton "CURLM_LAST")
                                    ]
 
   showsUndeclared =
@@ -692,20 +351,27 @@ instance Read CURLMcode where
 
   readPrec = CEnum.readPrec
 
-  readList = RIP.readListDefault
+  readList = BG.readListDefault
 
-  readListPrec = RIP.readListPrecDefault
+  readListPrec = BG.readListPrecDefault
 
-instance ( ty ~ RIP.CInt
-         ) => RIP.HasField "unwrapCURLMcode" (RIP.Ptr CURLMcode) (RIP.Ptr ty) where
+instance ( ty ~ BG.CInt
+         ) => BG.CompatHasField.HasField "unwrapCURLMcode" CURLMcode ty where
+
+  hasField =
+    \x0 ->
+      (\y1 ->
+         CURLMcode {unwrapCURLMcode = y1}, BG.getField @"unwrapCURLMcode" x0)
+
+instance ( ty ~ BG.CInt
+         ) => BG.HasField "unwrapCURLMcode" (BG.Ptr CURLMcode) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCURLMcode")
+    HasCField.fromPtr (BG.Proxy @"unwrapCURLMcode")
 
 instance HasCField.HasCField CURLMcode "unwrapCURLMcode" where
 
-  type CFieldType CURLMcode "unwrapCURLMcode" =
-    RIP.CInt
+  type CFieldType CURLMcode "unwrapCURLMcode" = BG.CInt
 
   offset# = \_ -> \_ -> 0
 
@@ -850,8 +516,8 @@ pattern CURLM_LAST = CURLMcode 13
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLPIPE_NOTHING :: RIP.CLong
-cURLPIPE_NOTHING = (0 :: RIP.CLong)
+cURLPIPE_NOTHING :: BG.CLong
+cURLPIPE_NOTHING = (0 :: BG.CLong)
 
 {-| __C declaration:__ @macro CURLPIPE_HTTP1@
 
@@ -859,8 +525,8 @@ cURLPIPE_NOTHING = (0 :: RIP.CLong)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLPIPE_HTTP1 :: RIP.CLong
-cURLPIPE_HTTP1 = (1 :: RIP.CLong)
+cURLPIPE_HTTP1 :: BG.CLong
+cURLPIPE_HTTP1 = (1 :: BG.CLong)
 
 {-| __C declaration:__ @macro CURLPIPE_MULTIPLEX@
 
@@ -868,8 +534,8 @@ cURLPIPE_HTTP1 = (1 :: RIP.CLong)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLPIPE_MULTIPLEX :: RIP.CLong
-cURLPIPE_MULTIPLEX = (2 :: RIP.CLong)
+cURLPIPE_MULTIPLEX :: BG.CLong
+cURLPIPE_MULTIPLEX = (2 :: BG.CLong)
 
 {-| __C declaration:__ @enum CURLMSG@
 
@@ -878,10 +544,10 @@ cURLPIPE_MULTIPLEX = (2 :: RIP.CLong)
     __exported by:__ @curl\/curl.h@
 -}
 newtype CURLMSG = CURLMSG
-  { unwrapCURLMSG :: RIP.CUInt
+  { unwrapCURLMSG :: BG.CUInt
   }
-  deriving stock (Eq, RIP.Generic, Ord)
-  deriving newtype (RIP.HasFFIType)
+  deriving stock (Eq, BG.Generic, Ord)
+  deriving newtype (BG.HasFFIType)
 
 instance Marshal.StaticSize CURLMSG where
 
@@ -905,23 +571,23 @@ instance Marshal.WriteRaw CURLMSG where
           CURLMSG unwrapCURLMSG2 ->
             Marshal.writeRawByteOff ptr0 (0 :: Int) unwrapCURLMSG2
 
-deriving via Marshal.EquivStorable CURLMSG instance RIP.Storable CURLMSG
+deriving via Marshal.EquivStorable CURLMSG instance BG.Storable CURLMSG
 
-deriving via RIP.CUInt instance RIP.Prim CURLMSG
+deriving via BG.CUInt instance BG.Prim CURLMSG
 
 instance CEnum.CEnum CURLMSG where
 
-  type CEnumZ CURLMSG = RIP.CUInt
+  type CEnumZ CURLMSG = BG.CUInt
 
   toCEnum = CURLMSG
 
-  fromCEnum = RIP.getField @"unwrapCURLMSG"
+  fromCEnum = BG.getField @"unwrapCURLMSG"
 
   declaredValues =
     \_ ->
-      CEnum.declaredValuesFromList [ (0, RIP.singleton "CURLMSG_NONE")
-                                   , (1, RIP.singleton "CURLMSG_DONE")
-                                   , (2, RIP.singleton "CURLMSG_LAST")
+      CEnum.declaredValuesFromList [ (0, BG.singleton "CURLMSG_NONE")
+                                   , (1, BG.singleton "CURLMSG_DONE")
+                                   , (2, BG.singleton "CURLMSG_LAST")
                                    ]
 
   showsUndeclared =
@@ -948,19 +614,27 @@ instance Read CURLMSG where
 
   readPrec = CEnum.readPrec
 
-  readList = RIP.readListDefault
+  readList = BG.readListDefault
 
-  readListPrec = RIP.readListPrecDefault
+  readListPrec = BG.readListPrecDefault
 
-instance ( ty ~ RIP.CUInt
-         ) => RIP.HasField "unwrapCURLMSG" (RIP.Ptr CURLMSG) (RIP.Ptr ty) where
+instance ( ty ~ BG.CUInt
+         ) => BG.CompatHasField.HasField "unwrapCURLMSG" CURLMSG ty where
+
+  hasField =
+    \x0 ->
+      (\y1 ->
+         CURLMSG {unwrapCURLMSG = y1}, BG.getField @"unwrapCURLMSG" x0)
+
+instance ( ty ~ BG.CUInt
+         ) => BG.HasField "unwrapCURLMSG" (BG.Ptr CURLMSG) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCURLMSG")
+    HasCField.fromPtr (BG.Proxy @"unwrapCURLMSG")
 
 instance HasCField.HasCField CURLMSG "unwrapCURLMSG" where
 
-  type CFieldType CURLMSG "unwrapCURLMSG" = RIP.CUInt
+  type CFieldType CURLMSG "unwrapCURLMSG" = BG.CUInt
 
   offset# = \_ -> \_ -> 0
 
@@ -998,80 +672,88 @@ pattern CURLMSG_LAST = CURLMSG 2
     __exported by:__ @curl\/curl.h@
 -}
 newtype CURLMsg_data = CURLMsg_data
-  { unwrapCURLMsg_data :: RIP.ByteArray
+  { unwrapCURLMsg_data :: BG.ByteArray
   }
-  deriving stock (RIP.Generic)
+  deriving stock (BG.Generic)
 
-deriving via RIP.SizedByteArray 8 8 instance Marshal.StaticSize CURLMsg_data
+deriving via BG.SizedByteArray 8 8 instance Marshal.StaticSize CURLMsg_data
 
-deriving via RIP.SizedByteArray 8 8 instance Marshal.ReadRaw CURLMsg_data
+deriving via BG.SizedByteArray 8 8 instance Marshal.ReadRaw CURLMsg_data
 
-deriving via RIP.SizedByteArray 8 8 instance Marshal.WriteRaw CURLMsg_data
+deriving via BG.SizedByteArray 8 8 instance Marshal.WriteRaw CURLMsg_data
 
-deriving via Marshal.EquivStorable CURLMsg_data instance RIP.Storable CURLMsg_data
+deriving via Marshal.EquivStorable CURLMsg_data instance BG.Storable CURLMsg_data
 
-{-|
+deriving via BG.SizedByteArray 8 8 instance Union.IsUnion CURLMsg_data
 
-    __See:__ 'set_cURLMsg_data_whatever'
-
-    __C declaration:__ @whatever@
+{-| __C declaration:__ @whatever@
 
     __defined at:__ @multi.h 100:11@
 
     __exported by:__ @curl\/curl.h@
 -}
-get_cURLMsg_data_whatever ::
-     CURLMsg_data
-  -> RIP.Ptr RIP.Void
-get_cURLMsg_data_whatever = RIP.getUnionPayload
+instance ( ty ~ BG.Ptr BG.Void
+         ) => BG.HasField "cURLMsg_data_whatever" CURLMsg_data ty where
 
-{-|
+  getField = BG.getUnionPayload
 
-    __See:__ 'get_cURLMsg_data_whatever'
+{-| __C declaration:__ @whatever@
 
+    __defined at:__ @multi.h 100:11@
+
+    __exported by:__ @curl\/curl.h@
 -}
-set_cURLMsg_data_whatever ::
-     RIP.Ptr RIP.Void
-  -> CURLMsg_data
-set_cURLMsg_data_whatever = RIP.setUnionPayload
+instance ( ty ~ BG.Ptr BG.Void
+         ) => BG.CompatHasField.HasField "cURLMsg_data_whatever" CURLMsg_data ty where
 
-{-|
+  hasField =
+    \x0 ->
+      (\y1 ->
+         BG.setUnionPayload y1 x0, BG.getField @"cURLMsg_data_whatever" x0)
 
-    __See:__ 'set_cURLMsg_data_result'
+instance ( ty ~ BG.Ptr BG.Void
+         ) => BG.HasField "cURLMsg_data_whatever" (BG.Ptr CURLMsg_data) (BG.Ptr ty) where
 
-    __C declaration:__ @result@
+  getField =
+    HasCField.fromPtr (BG.Proxy @"cURLMsg_data_whatever")
+
+instance HasCField.HasCField CURLMsg_data "cURLMsg_data_whatever" where
+
+  type CFieldType CURLMsg_data "cURLMsg_data_whatever" =
+    BG.Ptr BG.Void
+
+  offset# = \_ -> \_ -> 0
+
+{-| __C declaration:__ @result@
 
     __defined at:__ @multi.h 101:14@
 
     __exported by:__ @curl\/curl.h@
 -}
-get_cURLMsg_data_result ::
-     CURLMsg_data
-  -> Generated.Curl.Curl.CURLcode
-get_cURLMsg_data_result = RIP.getUnionPayload
+instance ( ty ~ Generated.Curl.Curl.CURLcode
+         ) => BG.HasField "cURLMsg_data_result" CURLMsg_data ty where
 
-{-|
+  getField = BG.getUnionPayload
 
-    __See:__ 'get_cURLMsg_data_result'
+{-| __C declaration:__ @result@
 
+    __defined at:__ @multi.h 101:14@
+
+    __exported by:__ @curl\/curl.h@
 -}
-set_cURLMsg_data_result ::
-     Generated.Curl.Curl.CURLcode
-  -> CURLMsg_data
-set_cURLMsg_data_result = RIP.setUnionPayload
+instance ( ty ~ Generated.Curl.Curl.CURLcode
+         ) => BG.CompatHasField.HasField "cURLMsg_data_result" CURLMsg_data ty where
 
-instance HasCField.HasCField CURLMsg_data "cURLMsg_data_whatever" where
+  hasField =
+    \x0 ->
+      (\y1 ->
+         BG.setUnionPayload y1 x0, BG.getField @"cURLMsg_data_result" x0)
 
-  type CFieldType CURLMsg_data "cURLMsg_data_whatever" =
-    RIP.Ptr RIP.Void
-
-  offset# = \_ -> \_ -> 0
-
-instance ( ty ~ RIP.Ptr RIP.Void
-         ) => RIP.HasField "cURLMsg_data_whatever" (RIP.Ptr CURLMsg_data) (RIP.Ptr ty) where
+instance ( ty ~ Generated.Curl.Curl.CURLcode
+         ) => BG.HasField "cURLMsg_data_result" (BG.Ptr CURLMsg_data) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"cURLMsg_data_whatever")
+    HasCField.fromPtr (BG.Proxy @"cURLMsg_data_result")
 
 instance HasCField.HasCField CURLMsg_data "cURLMsg_data_result" where
 
@@ -1079,12 +761,6 @@ instance HasCField.HasCField CURLMsg_data "cURLMsg_data_result" where
     Generated.Curl.Curl.CURLcode
 
   offset# = \_ -> \_ -> 0
-
-instance ( ty ~ Generated.Curl.Curl.CURLcode
-         ) => RIP.HasField "cURLMsg_data_result" (RIP.Ptr CURLMsg_data) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"cURLMsg_data_result")
 
 {-| __C declaration:__ @struct CURLMsg@
 
@@ -1100,7 +776,7 @@ data CURLMsg = CURLMsg
 
          __exported by:__ @curl\/curl.h@
     -}
-  , cURLMsg_easy_handle :: RIP.Ptr Generated.Curl.Curl.CURL
+  , cURLMsg_easy_handle :: BG.Ptr Generated.Curl.Curl.CURL
     {- ^ __C declaration:__ @easy_handle@
 
          __defined at:__ @multi.h 98:9@
@@ -1115,7 +791,7 @@ data CURLMsg = CURLMsg
          __exported by:__ @curl\/curl.h@
     -}
   }
-  deriving stock (RIP.Generic)
+  deriving stock (BG.Generic)
 
 instance Marshal.StaticSize CURLMsg where
 
@@ -1128,9 +804,9 @@ instance Marshal.ReadRaw CURLMsg where
   readRaw =
     \ptr0 ->
           pure CURLMsg
-      <*> HasCField.readRaw (RIP.Proxy @"cURLMsg_msg") ptr0
-      <*> HasCField.readRaw (RIP.Proxy @"cURLMsg_easy_handle") ptr0
-      <*> HasCField.readRaw (RIP.Proxy @"cURLMsg_data") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"cURLMsg_msg") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"cURLMsg_easy_handle") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"cURLMsg_data") ptr0
 
 instance Marshal.WriteRaw CURLMsg where
 
@@ -1139,11 +815,38 @@ instance Marshal.WriteRaw CURLMsg where
       \s1 ->
         case s1 of
           CURLMsg cURLMsg_msg2 cURLMsg_easy_handle3 cURLMsg_data4 ->
-               HasCField.writeRaw (RIP.Proxy @"cURLMsg_msg") ptr0 cURLMsg_msg2
-            >> HasCField.writeRaw (RIP.Proxy @"cURLMsg_easy_handle") ptr0 cURLMsg_easy_handle3
-            >> HasCField.writeRaw (RIP.Proxy @"cURLMsg_data") ptr0 cURLMsg_data4
+               HasCField.writeRaw (BG.Proxy @"cURLMsg_msg") ptr0 cURLMsg_msg2
+            >> HasCField.writeRaw (BG.Proxy @"cURLMsg_easy_handle") ptr0 cURLMsg_easy_handle3
+            >> HasCField.writeRaw (BG.Proxy @"cURLMsg_data") ptr0 cURLMsg_data4
 
-deriving via Marshal.EquivStorable CURLMsg instance RIP.Storable CURLMsg
+deriving via Marshal.EquivStorable CURLMsg instance BG.Storable CURLMsg
+
+deriving via Struct.IsStructViaReadRaw CURLMsg instance Struct.IsStruct CURLMsg
+
+{-| __C declaration:__ @msg@
+
+    __defined at:__ @multi.h 97:11@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ CURLMSG
+         ) => BG.CompatHasField.HasField "cURLMsg_msg" CURLMsg ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          CURLMsg { cURLMsg_msg = y1
+                  , cURLMsg_easy_handle = BG.getField @"cURLMsg_easy_handle" x0
+                  , cURLMsg_data = BG.getField @"cURLMsg_data" x0
+                  }
+      , BG.getField @"cURLMsg_msg" x0
+      )
+
+instance ( ty ~ CURLMSG
+         ) => BG.HasField "cURLMsg_msg" (BG.Ptr CURLMsg) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"cURLMsg_msg")
 
 instance HasCField.HasCField CURLMsg "cURLMsg_msg" where
 
@@ -1151,24 +854,62 @@ instance HasCField.HasCField CURLMsg "cURLMsg_msg" where
 
   offset# = \_ -> \_ -> 0
 
-instance ( ty ~ CURLMSG
-         ) => RIP.HasField "cURLMsg_msg" (RIP.Ptr CURLMsg) (RIP.Ptr ty) where
+{-| __C declaration:__ @easy_handle@
+
+    __defined at:__ @multi.h 98:9@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ BG.Ptr Generated.Curl.Curl.CURL
+         ) => BG.CompatHasField.HasField "cURLMsg_easy_handle" CURLMsg ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          CURLMsg { cURLMsg_easy_handle = y1
+                  , cURLMsg_msg = BG.getField @"cURLMsg_msg" x0
+                  , cURLMsg_data = BG.getField @"cURLMsg_data" x0
+                  }
+      , BG.getField @"cURLMsg_easy_handle" x0
+      )
+
+instance ( ty ~ BG.Ptr Generated.Curl.Curl.CURL
+         ) => BG.HasField "cURLMsg_easy_handle" (BG.Ptr CURLMsg) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"cURLMsg_msg")
+    HasCField.fromPtr (BG.Proxy @"cURLMsg_easy_handle")
 
 instance HasCField.HasCField CURLMsg "cURLMsg_easy_handle" where
 
   type CFieldType CURLMsg "cURLMsg_easy_handle" =
-    RIP.Ptr Generated.Curl.Curl.CURL
+    BG.Ptr Generated.Curl.Curl.CURL
 
   offset# = \_ -> \_ -> 8
 
-instance ( ty ~ RIP.Ptr Generated.Curl.Curl.CURL
-         ) => RIP.HasField "cURLMsg_easy_handle" (RIP.Ptr CURLMsg) (RIP.Ptr ty) where
+{-| __C declaration:__ @data@
+
+    __defined at:__ @multi.h 102:5@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ CURLMsg_data
+         ) => BG.CompatHasField.HasField "cURLMsg_data" CURLMsg ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          CURLMsg { cURLMsg_data = y1
+                  , cURLMsg_msg = BG.getField @"cURLMsg_msg" x0
+                  , cURLMsg_easy_handle = BG.getField @"cURLMsg_easy_handle" x0
+                  }
+      , BG.getField @"cURLMsg_data" x0
+      )
+
+instance ( ty ~ CURLMsg_data
+         ) => BG.HasField "cURLMsg_data" (BG.Ptr CURLMsg) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"cURLMsg_easy_handle")
+    HasCField.fromPtr (BG.Proxy @"cURLMsg_data")
 
 instance HasCField.HasCField CURLMsg "cURLMsg_data" where
 
@@ -1176,20 +917,14 @@ instance HasCField.HasCField CURLMsg "cURLMsg_data" where
 
   offset# = \_ -> \_ -> 16
 
-instance ( ty ~ CURLMsg_data
-         ) => RIP.HasField "cURLMsg_data" (RIP.Ptr CURLMsg) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"cURLMsg_data")
-
 {-| __C declaration:__ @macro CURL_WAIT_POLLIN@
 
     __defined at:__ @multi.h 109:9@
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_WAIT_POLLIN :: RIP.CInt
-cURL_WAIT_POLLIN = (1 :: RIP.CInt)
+cURL_WAIT_POLLIN :: BG.CInt
+cURL_WAIT_POLLIN = (1 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_WAIT_POLLPRI@
 
@@ -1197,8 +932,8 @@ cURL_WAIT_POLLIN = (1 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_WAIT_POLLPRI :: RIP.CInt
-cURL_WAIT_POLLPRI = (2 :: RIP.CInt)
+cURL_WAIT_POLLPRI :: BG.CInt
+cURL_WAIT_POLLPRI = (2 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_WAIT_POLLOUT@
 
@@ -1206,8 +941,8 @@ cURL_WAIT_POLLPRI = (2 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_WAIT_POLLOUT :: RIP.CInt
-cURL_WAIT_POLLOUT = (4 :: RIP.CInt)
+cURL_WAIT_POLLOUT :: BG.CInt
+cURL_WAIT_POLLOUT = (4 :: BG.CInt)
 
 {-| __C declaration:__ @struct curl_waitfd@
 
@@ -1223,14 +958,14 @@ data Curl_waitfd = Curl_waitfd
 
          __exported by:__ @curl\/curl.h@
     -}
-  , curl_waitfd_events :: RIP.CShort
+  , curl_waitfd_events :: BG.CShort
     {- ^ __C declaration:__ @events@
 
          __defined at:__ @multi.h 115:9@
 
          __exported by:__ @curl\/curl.h@
     -}
-  , curl_waitfd_revents :: RIP.CShort
+  , curl_waitfd_revents :: BG.CShort
     {- ^ __C declaration:__ @revents@
 
          __defined at:__ @multi.h 116:9@
@@ -1238,7 +973,7 @@ data Curl_waitfd = Curl_waitfd
          __exported by:__ @curl\/curl.h@
     -}
   }
-  deriving stock (Eq, RIP.Generic, Show)
+  deriving stock (Eq, BG.Generic, Show)
 
 instance Marshal.StaticSize Curl_waitfd where
 
@@ -1251,9 +986,9 @@ instance Marshal.ReadRaw Curl_waitfd where
   readRaw =
     \ptr0 ->
           pure Curl_waitfd
-      <*> HasCField.readRaw (RIP.Proxy @"curl_waitfd_fd") ptr0
-      <*> HasCField.readRaw (RIP.Proxy @"curl_waitfd_events") ptr0
-      <*> HasCField.readRaw (RIP.Proxy @"curl_waitfd_revents") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"curl_waitfd_fd") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"curl_waitfd_events") ptr0
+      <*> HasCField.readRaw (BG.Proxy @"curl_waitfd_revents") ptr0
 
 instance Marshal.WriteRaw Curl_waitfd where
 
@@ -1262,11 +997,38 @@ instance Marshal.WriteRaw Curl_waitfd where
       \s1 ->
         case s1 of
           Curl_waitfd curl_waitfd_fd2 curl_waitfd_events3 curl_waitfd_revents4 ->
-               HasCField.writeRaw (RIP.Proxy @"curl_waitfd_fd") ptr0 curl_waitfd_fd2
-            >> HasCField.writeRaw (RIP.Proxy @"curl_waitfd_events") ptr0 curl_waitfd_events3
-            >> HasCField.writeRaw (RIP.Proxy @"curl_waitfd_revents") ptr0 curl_waitfd_revents4
+               HasCField.writeRaw (BG.Proxy @"curl_waitfd_fd") ptr0 curl_waitfd_fd2
+            >> HasCField.writeRaw (BG.Proxy @"curl_waitfd_events") ptr0 curl_waitfd_events3
+            >> HasCField.writeRaw (BG.Proxy @"curl_waitfd_revents") ptr0 curl_waitfd_revents4
 
-deriving via Marshal.EquivStorable Curl_waitfd instance RIP.Storable Curl_waitfd
+deriving via Marshal.EquivStorable Curl_waitfd instance BG.Storable Curl_waitfd
+
+deriving via Struct.IsStructViaReadRaw Curl_waitfd instance Struct.IsStruct Curl_waitfd
+
+{-| __C declaration:__ @fd@
+
+    __defined at:__ @multi.h 114:17@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ Generated.Curl.Curl.Curl_socket_t
+         ) => BG.CompatHasField.HasField "curl_waitfd_fd" Curl_waitfd ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_waitfd { curl_waitfd_fd = y1
+                      , curl_waitfd_events = BG.getField @"curl_waitfd_events" x0
+                      , curl_waitfd_revents = BG.getField @"curl_waitfd_revents" x0
+                      }
+      , BG.getField @"curl_waitfd_fd" x0
+      )
+
+instance ( ty ~ Generated.Curl.Curl.Curl_socket_t
+         ) => BG.HasField "curl_waitfd_fd" (BG.Ptr Curl_waitfd) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"curl_waitfd_fd")
 
 instance HasCField.HasCField Curl_waitfd "curl_waitfd_fd" where
 
@@ -1275,37 +1037,69 @@ instance HasCField.HasCField Curl_waitfd "curl_waitfd_fd" where
 
   offset# = \_ -> \_ -> 0
 
-instance ( ty ~ Generated.Curl.Curl.Curl_socket_t
-         ) => RIP.HasField "curl_waitfd_fd" (RIP.Ptr Curl_waitfd) (RIP.Ptr ty) where
+{-| __C declaration:__ @events@
+
+    __defined at:__ @multi.h 115:9@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ BG.CShort
+         ) => BG.CompatHasField.HasField "curl_waitfd_events" Curl_waitfd ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_waitfd { curl_waitfd_events = y1
+                      , curl_waitfd_fd = BG.getField @"curl_waitfd_fd" x0
+                      , curl_waitfd_revents = BG.getField @"curl_waitfd_revents" x0
+                      }
+      , BG.getField @"curl_waitfd_events" x0
+      )
+
+instance ( ty ~ BG.CShort
+         ) => BG.HasField "curl_waitfd_events" (BG.Ptr Curl_waitfd) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"curl_waitfd_fd")
+    HasCField.fromPtr (BG.Proxy @"curl_waitfd_events")
 
 instance HasCField.HasCField Curl_waitfd "curl_waitfd_events" where
 
   type CFieldType Curl_waitfd "curl_waitfd_events" =
-    RIP.CShort
+    BG.CShort
 
   offset# = \_ -> \_ -> 4
 
-instance ( ty ~ RIP.CShort
-         ) => RIP.HasField "curl_waitfd_events" (RIP.Ptr Curl_waitfd) (RIP.Ptr ty) where
+{-| __C declaration:__ @revents@
+
+    __defined at:__ @multi.h 116:9@
+
+    __exported by:__ @curl\/curl.h@
+-}
+instance ( ty ~ BG.CShort
+         ) => BG.CompatHasField.HasField "curl_waitfd_revents" Curl_waitfd ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_waitfd { curl_waitfd_revents = y1
+                      , curl_waitfd_fd = BG.getField @"curl_waitfd_fd" x0
+                      , curl_waitfd_events = BG.getField @"curl_waitfd_events" x0
+                      }
+      , BG.getField @"curl_waitfd_revents" x0
+      )
+
+instance ( ty ~ BG.CShort
+         ) => BG.HasField "curl_waitfd_revents" (BG.Ptr Curl_waitfd) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"curl_waitfd_events")
+    HasCField.fromPtr (BG.Proxy @"curl_waitfd_revents")
 
 instance HasCField.HasCField Curl_waitfd "curl_waitfd_revents" where
 
   type CFieldType Curl_waitfd "curl_waitfd_revents" =
-    RIP.CShort
+    BG.CShort
 
   offset# = \_ -> \_ -> 6
-
-instance ( ty ~ RIP.CShort
-         ) => RIP.HasField "curl_waitfd_revents" (RIP.Ptr Curl_waitfd) (RIP.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (RIP.Proxy @"curl_waitfd_revents")
 
 {-| __C declaration:__ @macro CURL_POLL_NONE@
 
@@ -1313,8 +1107,8 @@ instance ( ty ~ RIP.CShort
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_POLL_NONE :: RIP.CInt
-cURL_POLL_NONE = (0 :: RIP.CInt)
+cURL_POLL_NONE :: BG.CInt
+cURL_POLL_NONE = (0 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_POLL_IN@
 
@@ -1322,8 +1116,8 @@ cURL_POLL_NONE = (0 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_POLL_IN :: RIP.CInt
-cURL_POLL_IN = (1 :: RIP.CInt)
+cURL_POLL_IN :: BG.CInt
+cURL_POLL_IN = (1 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_POLL_OUT@
 
@@ -1331,8 +1125,8 @@ cURL_POLL_IN = (1 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_POLL_OUT :: RIP.CInt
-cURL_POLL_OUT = (2 :: RIP.CInt)
+cURL_POLL_OUT :: BG.CInt
+cURL_POLL_OUT = (2 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_POLL_INOUT@
 
@@ -1340,8 +1134,8 @@ cURL_POLL_OUT = (2 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_POLL_INOUT :: RIP.CInt
-cURL_POLL_INOUT = (3 :: RIP.CInt)
+cURL_POLL_INOUT :: BG.CInt
+cURL_POLL_INOUT = (3 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_POLL_REMOVE@
 
@@ -1349,8 +1143,8 @@ cURL_POLL_INOUT = (3 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_POLL_REMOVE :: RIP.CInt
-cURL_POLL_REMOVE = (4 :: RIP.CInt)
+cURL_POLL_REMOVE :: BG.CInt
+cURL_POLL_REMOVE = (4 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_SOCKET_TIMEOUT@
 
@@ -1358,7 +1152,7 @@ cURL_POLL_REMOVE = (4 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_SOCKET_TIMEOUT :: RIP.CInt
+cURL_SOCKET_TIMEOUT :: BG.CInt
 cURL_SOCKET_TIMEOUT = cURL_SOCKET_BAD
 
 {-| __C declaration:__ @macro CURL_CSELECT_IN@
@@ -1367,8 +1161,8 @@ cURL_SOCKET_TIMEOUT = cURL_SOCKET_BAD
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_CSELECT_IN :: RIP.CInt
-cURL_CSELECT_IN = (1 :: RIP.CInt)
+cURL_CSELECT_IN :: BG.CInt
+cURL_CSELECT_IN = (1 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_CSELECT_OUT@
 
@@ -1376,8 +1170,8 @@ cURL_CSELECT_IN = (1 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_CSELECT_OUT :: RIP.CInt
-cURL_CSELECT_OUT = (2 :: RIP.CInt)
+cURL_CSELECT_OUT :: BG.CInt
+cURL_CSELECT_OUT = (2 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_CSELECT_ERR@
 
@@ -1385,8 +1179,246 @@ cURL_CSELECT_OUT = (2 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_CSELECT_ERR :: RIP.CInt
-cURL_CSELECT_ERR = (4 :: RIP.CInt)
+cURL_CSELECT_ERR :: BG.CInt
+cURL_CSELECT_ERR = (4 :: BG.CInt)
+
+{-| Auxiliary type used by 'Curl_socket_callback'
+
+    __C declaration:__ @curl_socket_callback@
+
+    __defined at:__ @multi.h 294:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_socket_callback_Aux = Curl_socket_callback_Aux
+  { unwrapCurl_socket_callback_Aux :: BG.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt
+  }
+  deriving stock (BG.Generic)
+
+-- __unique:__ @toCurl_socket_callback_Aux@
+foreign import ccall safe "wrapper" hs_bindgen_e3ffbcf379c43a42_base ::
+     (BG.Ptr BG.Void -> HsBindgen.Runtime.Support.CInt -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt)
+  -> IO (BG.FunPtr (BG.Ptr BG.Void -> HsBindgen.Runtime.Support.CInt -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt))
+
+-- __unique:__ @toCurl_socket_callback_Aux@
+hs_bindgen_e3ffbcf379c43a42 ::
+     Curl_socket_callback_Aux
+  -> IO (BG.FunPtr Curl_socket_callback_Aux)
+hs_bindgen_e3ffbcf379c43a42 =
+  \fun0 ->
+    fmap BG.castFunPtr (hs_bindgen_e3ffbcf379c43a42_base (\x1 ->
+                                                            \x2 ->
+                                                              \x3 ->
+                                                                \x4 ->
+                                                                  \x5 ->
+                                                                    fmap BG.toFFIType (BG.getField @"unwrapCurl_socket_callback_Aux" fun0 (BG.fromFFIType x1) (BG.fromFFIType x2) (BG.fromFFIType x3) (BG.fromFFIType x4) (BG.fromFFIType x5))))
+
+-- __unique:__ @fromCurl_socket_callback_Aux@
+foreign import ccall safe "dynamic" hs_bindgen_26e9fc8a44e4fbd2_base ::
+     BG.FunPtr (BG.Ptr BG.Void -> HsBindgen.Runtime.Support.CInt -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt)
+  -> BG.Ptr BG.Void -> HsBindgen.Runtime.Support.CInt -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt
+
+-- __unique:__ @fromCurl_socket_callback_Aux@
+hs_bindgen_26e9fc8a44e4fbd2 ::
+     BG.FunPtr Curl_socket_callback_Aux
+  -> Curl_socket_callback_Aux
+hs_bindgen_26e9fc8a44e4fbd2 =
+  \funPtr0 ->
+    Curl_socket_callback_Aux (\x1 ->
+                                \x2 ->
+                                  \x3 ->
+                                    \x4 ->
+                                      \x5 ->
+                                        fmap BG.fromFFIType (hs_bindgen_26e9fc8a44e4fbd2_base (BG.castFunPtr funPtr0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3) (BG.toFFIType x4) (BG.toFFIType x5)))
+
+instance BG.ToFunPtr Curl_socket_callback_Aux where
+
+  toFunPtr = hs_bindgen_e3ffbcf379c43a42
+
+instance BG.FromFunPtr Curl_socket_callback_Aux where
+
+  fromFunPtr = hs_bindgen_26e9fc8a44e4fbd2
+
+instance ( ty ~ (BG.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt)
+         ) => BG.CompatHasField.HasField "unwrapCurl_socket_callback_Aux" Curl_socket_callback_Aux ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_socket_callback_Aux {unwrapCurl_socket_callback_Aux = y1}
+      , BG.getField @"unwrapCurl_socket_callback_Aux" x0
+      )
+
+instance ( ty ~ (BG.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt)
+         ) => BG.HasField "unwrapCurl_socket_callback_Aux" (BG.Ptr Curl_socket_callback_Aux) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_socket_callback_Aux")
+
+instance HasCField.HasCField Curl_socket_callback_Aux "unwrapCurl_socket_callback_Aux" where
+
+  type CFieldType Curl_socket_callback_Aux "unwrapCurl_socket_callback_Aux" =
+    BG.Ptr Generated.Curl.Curl.CURL -> Generated.Curl.Curl.Curl_socket_t -> BG.CInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt
+
+  offset# = \_ -> \_ -> 0
+
+{-| __C declaration:__ @curl_socket_callback@
+
+    __defined at:__ @multi.h 294:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_socket_callback = Curl_socket_callback
+  { unwrapCurl_socket_callback :: BG.FunPtr Curl_socket_callback_Aux
+  }
+  deriving stock (Eq, BG.Generic, Ord, Show)
+  deriving newtype
+    ( BG.HasFFIType
+    , Marshal.ReadRaw
+    , Marshal.StaticSize
+    , BG.Storable
+    , Marshal.WriteRaw
+    )
+
+instance ( ty ~ BG.FunPtr Curl_socket_callback_Aux
+         ) => BG.CompatHasField.HasField "unwrapCurl_socket_callback" Curl_socket_callback ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_socket_callback {unwrapCurl_socket_callback = y1}
+      , BG.getField @"unwrapCurl_socket_callback" x0
+      )
+
+instance ( ty ~ BG.FunPtr Curl_socket_callback_Aux
+         ) => BG.HasField "unwrapCurl_socket_callback" (BG.Ptr Curl_socket_callback) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_socket_callback")
+
+instance HasCField.HasCField Curl_socket_callback "unwrapCurl_socket_callback" where
+
+  type CFieldType Curl_socket_callback "unwrapCurl_socket_callback" =
+    BG.FunPtr Curl_socket_callback_Aux
+
+  offset# = \_ -> \_ -> 0
+
+{-| Auxiliary type used by 'Curl_multi_timer_callback'
+
+    __C declaration:__ @curl_multi_timer_callback@
+
+    __defined at:__ @multi.h 311:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_multi_timer_callback_Aux = Curl_multi_timer_callback_Aux
+  { unwrapCurl_multi_timer_callback_Aux :: BG.Ptr CURLM -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt
+  }
+  deriving stock (BG.Generic)
+
+-- __unique:__ @toCurl_multi_timer_callback_Aux@
+foreign import ccall safe "wrapper" hs_bindgen_c6c5e4ef34ce9551_base ::
+     (BG.Ptr BG.Void -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt)
+  -> IO (BG.FunPtr (BG.Ptr BG.Void -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt))
+
+-- __unique:__ @toCurl_multi_timer_callback_Aux@
+hs_bindgen_c6c5e4ef34ce9551 ::
+     Curl_multi_timer_callback_Aux
+  -> IO (BG.FunPtr Curl_multi_timer_callback_Aux)
+hs_bindgen_c6c5e4ef34ce9551 =
+  \fun0 ->
+    fmap BG.castFunPtr (hs_bindgen_c6c5e4ef34ce9551_base (\x1 ->
+                                                            \x2 ->
+                                                              \x3 ->
+                                                                fmap BG.toFFIType (BG.getField @"unwrapCurl_multi_timer_callback_Aux" fun0 (BG.fromFFIType x1) (BG.fromFFIType x2) (BG.fromFFIType x3))))
+
+-- __unique:__ @fromCurl_multi_timer_callback_Aux@
+foreign import ccall safe "dynamic" hs_bindgen_fe42ec3eec82dd7a_base ::
+     BG.FunPtr (BG.Ptr BG.Void -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt)
+  -> BG.Ptr BG.Void -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt
+
+-- __unique:__ @fromCurl_multi_timer_callback_Aux@
+hs_bindgen_fe42ec3eec82dd7a ::
+     BG.FunPtr Curl_multi_timer_callback_Aux
+  -> Curl_multi_timer_callback_Aux
+hs_bindgen_fe42ec3eec82dd7a =
+  \funPtr0 ->
+    Curl_multi_timer_callback_Aux (\x1 ->
+                                     \x2 ->
+                                       \x3 ->
+                                         fmap BG.fromFFIType (hs_bindgen_fe42ec3eec82dd7a_base (BG.castFunPtr funPtr0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3)))
+
+instance BG.ToFunPtr Curl_multi_timer_callback_Aux where
+
+  toFunPtr = hs_bindgen_c6c5e4ef34ce9551
+
+instance BG.FromFunPtr Curl_multi_timer_callback_Aux where
+
+  fromFunPtr = hs_bindgen_fe42ec3eec82dd7a
+
+instance ( ty ~ (BG.Ptr CURLM -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt)
+         ) => BG.CompatHasField.HasField "unwrapCurl_multi_timer_callback_Aux" Curl_multi_timer_callback_Aux ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_multi_timer_callback_Aux {unwrapCurl_multi_timer_callback_Aux = y1}
+      , BG.getField @"unwrapCurl_multi_timer_callback_Aux" x0
+      )
+
+instance ( ty ~ (BG.Ptr CURLM -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt)
+         ) => BG.HasField "unwrapCurl_multi_timer_callback_Aux" (BG.Ptr Curl_multi_timer_callback_Aux) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_multi_timer_callback_Aux")
+
+instance HasCField.HasCField Curl_multi_timer_callback_Aux "unwrapCurl_multi_timer_callback_Aux" where
+
+  type CFieldType Curl_multi_timer_callback_Aux "unwrapCurl_multi_timer_callback_Aux" =
+    BG.Ptr CURLM -> BG.CLong -> BG.Ptr BG.Void -> IO BG.CInt
+
+  offset# = \_ -> \_ -> 0
+
+{-| __C declaration:__ @curl_multi_timer_callback@
+
+    __defined at:__ @multi.h 311:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_multi_timer_callback = Curl_multi_timer_callback
+  { unwrapCurl_multi_timer_callback :: BG.FunPtr Curl_multi_timer_callback_Aux
+  }
+  deriving stock (Eq, BG.Generic, Ord, Show)
+  deriving newtype
+    ( BG.HasFFIType
+    , Marshal.ReadRaw
+    , Marshal.StaticSize
+    , BG.Storable
+    , Marshal.WriteRaw
+    )
+
+instance ( ty ~ BG.FunPtr Curl_multi_timer_callback_Aux
+         ) => BG.CompatHasField.HasField "unwrapCurl_multi_timer_callback" Curl_multi_timer_callback ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_multi_timer_callback {unwrapCurl_multi_timer_callback = y1}
+      , BG.getField @"unwrapCurl_multi_timer_callback" x0
+      )
+
+instance ( ty ~ BG.FunPtr Curl_multi_timer_callback_Aux
+         ) => BG.HasField "unwrapCurl_multi_timer_callback" (BG.Ptr Curl_multi_timer_callback) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_multi_timer_callback")
+
+instance HasCField.HasCField Curl_multi_timer_callback "unwrapCurl_multi_timer_callback" where
+
+  type CFieldType Curl_multi_timer_callback "unwrapCurl_multi_timer_callback" =
+    BG.FunPtr Curl_multi_timer_callback_Aux
+
+  offset# = \_ -> \_ -> 0
 
 {-| __C declaration:__ @enum CURLMoption@
 
@@ -1395,10 +1427,10 @@ cURL_CSELECT_ERR = (4 :: RIP.CInt)
     __exported by:__ @curl\/curl.h@
 -}
 newtype CURLMoption = CURLMoption
-  { unwrapCURLMoption :: RIP.CUInt
+  { unwrapCURLMoption :: BG.CUInt
   }
-  deriving stock (Eq, RIP.Generic, Ord)
-  deriving newtype (RIP.HasFFIType)
+  deriving stock (Eq, BG.Generic, Ord)
+  deriving newtype (BG.HasFFIType)
 
 instance Marshal.StaticSize CURLMoption where
 
@@ -1422,40 +1454,40 @@ instance Marshal.WriteRaw CURLMoption where
           CURLMoption unwrapCURLMoption2 ->
             Marshal.writeRawByteOff ptr0 (0 :: Int) unwrapCURLMoption2
 
-deriving via Marshal.EquivStorable CURLMoption instance RIP.Storable CURLMoption
+deriving via Marshal.EquivStorable CURLMoption instance BG.Storable CURLMoption
 
-deriving via RIP.CUInt instance RIP.Prim CURLMoption
+deriving via BG.CUInt instance BG.Prim CURLMoption
 
 instance CEnum.CEnum CURLMoption where
 
-  type CEnumZ CURLMoption = RIP.CUInt
+  type CEnumZ CURLMoption = BG.CUInt
 
   toCEnum = CURLMoption
 
-  fromCEnum = RIP.getField @"unwrapCURLMoption"
+  fromCEnum = BG.getField @"unwrapCURLMoption"
 
   declaredValues =
     \_ ->
-      CEnum.declaredValuesFromList [ (3, RIP.singleton "CURLMOPT_PIPELINING")
-                                   , (6, RIP.singleton "CURLMOPT_MAXCONNECTS")
-                                   , (7, RIP.singleton "CURLMOPT_MAX_HOST_CONNECTIONS")
-                                   , (8, RIP.singleton "CURLMOPT_MAX_PIPELINE_LENGTH")
-                                   , (13, RIP.singleton "CURLMOPT_MAX_TOTAL_CONNECTIONS")
-                                   , (16, RIP.singleton "CURLMOPT_MAX_CONCURRENT_STREAMS")
-                                   , (17, RIP.singleton "CURLMOPT_NETWORK_CHANGED")
-                                   , (10002, RIP.singleton "CURLMOPT_SOCKETDATA")
-                                   , (10005, RIP.singleton "CURLMOPT_TIMERDATA")
-                                   , (10011, RIP.singleton "CURLMOPT_PIPELINING_SITE_BL")
-                                   , (10012, RIP.singleton "CURLMOPT_PIPELINING_SERVER_BL")
-                                   , (10015, RIP.singleton "CURLMOPT_PUSHDATA")
-                                   , (10019, RIP.singleton "CURLMOPT_NOTIFYDATA")
-                                   , (10020, RIP.singleton "CURLMOPT_LASTENTRY")
-                                   , (20001, RIP.singleton "CURLMOPT_SOCKETFUNCTION")
-                                   , (20004, RIP.singleton "CURLMOPT_TIMERFUNCTION")
-                                   , (20014, RIP.singleton "CURLMOPT_PUSHFUNCTION")
-                                   , (20018, RIP.singleton "CURLMOPT_NOTIFYFUNCTION")
-                                   , (30009, RIP.singleton "CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE")
-                                   , (30010, RIP.singleton "CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE")
+      CEnum.declaredValuesFromList [ (3, BG.singleton "CURLMOPT_PIPELINING")
+                                   , (6, BG.singleton "CURLMOPT_MAXCONNECTS")
+                                   , (7, BG.singleton "CURLMOPT_MAX_HOST_CONNECTIONS")
+                                   , (8, BG.singleton "CURLMOPT_MAX_PIPELINE_LENGTH")
+                                   , (13, BG.singleton "CURLMOPT_MAX_TOTAL_CONNECTIONS")
+                                   , (16, BG.singleton "CURLMOPT_MAX_CONCURRENT_STREAMS")
+                                   , (17, BG.singleton "CURLMOPT_NETWORK_CHANGED")
+                                   , (10002, BG.singleton "CURLMOPT_SOCKETDATA")
+                                   , (10005, BG.singleton "CURLMOPT_TIMERDATA")
+                                   , (10011, BG.singleton "CURLMOPT_PIPELINING_SITE_BL")
+                                   , (10012, BG.singleton "CURLMOPT_PIPELINING_SERVER_BL")
+                                   , (10015, BG.singleton "CURLMOPT_PUSHDATA")
+                                   , (10019, BG.singleton "CURLMOPT_NOTIFYDATA")
+                                   , (10020, BG.singleton "CURLMOPT_LASTENTRY")
+                                   , (20001, BG.singleton "CURLMOPT_SOCKETFUNCTION")
+                                   , (20004, BG.singleton "CURLMOPT_TIMERFUNCTION")
+                                   , (20014, BG.singleton "CURLMOPT_PUSHFUNCTION")
+                                   , (20018, BG.singleton "CURLMOPT_NOTIFYFUNCTION")
+                                   , (30009, BG.singleton "CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE")
+                                   , (30010, BG.singleton "CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE")
                                    ]
 
   showsUndeclared =
@@ -1472,20 +1504,29 @@ instance Read CURLMoption where
 
   readPrec = CEnum.readPrec
 
-  readList = RIP.readListDefault
+  readList = BG.readListDefault
 
-  readListPrec = RIP.readListPrecDefault
+  readListPrec = BG.readListPrecDefault
 
-instance ( ty ~ RIP.CUInt
-         ) => RIP.HasField "unwrapCURLMoption" (RIP.Ptr CURLMoption) (RIP.Ptr ty) where
+instance ( ty ~ BG.CUInt
+         ) => BG.CompatHasField.HasField "unwrapCURLMoption" CURLMoption ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 -> CURLMoption {unwrapCURLMoption = y1}
+      , BG.getField @"unwrapCURLMoption" x0
+      )
+
+instance ( ty ~ BG.CUInt
+         ) => BG.HasField "unwrapCURLMoption" (BG.Ptr CURLMoption) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCURLMoption")
+    HasCField.fromPtr (BG.Proxy @"unwrapCURLMoption")
 
 instance HasCField.HasCField CURLMoption "unwrapCURLMoption" where
 
   type CFieldType CURLMoption "unwrapCURLMoption" =
-    RIP.CUInt
+    BG.CUInt
 
   offset# = \_ -> \_ -> 0
 
@@ -1675,9 +1716,9 @@ pattern CURLMOPT_LASTENTRY = CURLMoption 10020
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLMNWC_CLEAR_CONNS :: RIP.CLong
+cURLMNWC_CLEAR_CONNS :: BG.CLong
 cURLMNWC_CLEAR_CONNS =
-  (C.Expr.HostPlatform.<<) (1 :: RIP.CLong) (0 :: RIP.CInt)
+  (C.Expr.HostPlatform.<<) (1 :: BG.CLong) (0 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURLMNWC_CLEAR_DNS@
 
@@ -1685,9 +1726,9 @@ cURLMNWC_CLEAR_CONNS =
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLMNWC_CLEAR_DNS :: RIP.CLong
+cURLMNWC_CLEAR_DNS :: BG.CLong
 cURLMNWC_CLEAR_DNS =
-  (C.Expr.HostPlatform.<<) (1 :: RIP.CLong) (0 :: RIP.CInt)
+  (C.Expr.HostPlatform.<<) (1 :: BG.CLong) (0 :: BG.CInt)
 
 {-| __C declaration:__ @enum CURLMinfo_offt@
 
@@ -1696,10 +1737,10 @@ cURLMNWC_CLEAR_DNS =
     __exported by:__ @curl\/curl.h@
 -}
 newtype CURLMinfo_offt = CURLMinfo_offt
-  { unwrapCURLMinfo_offt :: RIP.CUInt
+  { unwrapCURLMinfo_offt :: BG.CUInt
   }
-  deriving stock (Eq, RIP.Generic, Ord)
-  deriving newtype (RIP.HasFFIType)
+  deriving stock (Eq, BG.Generic, Ord)
+  deriving newtype (BG.HasFFIType)
 
 instance Marshal.StaticSize CURLMinfo_offt where
 
@@ -1723,27 +1764,27 @@ instance Marshal.WriteRaw CURLMinfo_offt where
           CURLMinfo_offt unwrapCURLMinfo_offt2 ->
             Marshal.writeRawByteOff ptr0 (0 :: Int) unwrapCURLMinfo_offt2
 
-deriving via Marshal.EquivStorable CURLMinfo_offt instance RIP.Storable CURLMinfo_offt
+deriving via Marshal.EquivStorable CURLMinfo_offt instance BG.Storable CURLMinfo_offt
 
-deriving via RIP.CUInt instance RIP.Prim CURLMinfo_offt
+deriving via BG.CUInt instance BG.Prim CURLMinfo_offt
 
 instance CEnum.CEnum CURLMinfo_offt where
 
-  type CEnumZ CURLMinfo_offt = RIP.CUInt
+  type CEnumZ CURLMinfo_offt = BG.CUInt
 
   toCEnum = CURLMinfo_offt
 
-  fromCEnum = RIP.getField @"unwrapCURLMinfo_offt"
+  fromCEnum = BG.getField @"unwrapCURLMinfo_offt"
 
   declaredValues =
     \_ ->
-      CEnum.declaredValuesFromList [ (0, RIP.singleton "CURLMINFO_NONE")
-                                   , (1, RIP.singleton "CURLMINFO_XFERS_CURRENT")
-                                   , (2, RIP.singleton "CURLMINFO_XFERS_RUNNING")
-                                   , (3, RIP.singleton "CURLMINFO_XFERS_PENDING")
-                                   , (4, RIP.singleton "CURLMINFO_XFERS_DONE")
-                                   , (5, RIP.singleton "CURLMINFO_XFERS_ADDED")
-                                   , (6, RIP.singleton "CURLMINFO_LASTENTRY")
+      CEnum.declaredValuesFromList [ (0, BG.singleton "CURLMINFO_NONE")
+                                   , (1, BG.singleton "CURLMINFO_XFERS_CURRENT")
+                                   , (2, BG.singleton "CURLMINFO_XFERS_RUNNING")
+                                   , (3, BG.singleton "CURLMINFO_XFERS_PENDING")
+                                   , (4, BG.singleton "CURLMINFO_XFERS_DONE")
+                                   , (5, BG.singleton "CURLMINFO_XFERS_ADDED")
+                                   , (6, BG.singleton "CURLMINFO_LASTENTRY")
                                    ]
 
   showsUndeclared =
@@ -1770,20 +1811,29 @@ instance Read CURLMinfo_offt where
 
   readPrec = CEnum.readPrec
 
-  readList = RIP.readListDefault
+  readList = BG.readListDefault
 
-  readListPrec = RIP.readListPrecDefault
+  readListPrec = BG.readListPrecDefault
 
-instance ( ty ~ RIP.CUInt
-         ) => RIP.HasField "unwrapCURLMinfo_offt" (RIP.Ptr CURLMinfo_offt) (RIP.Ptr ty) where
+instance ( ty ~ BG.CUInt
+         ) => BG.CompatHasField.HasField "unwrapCURLMinfo_offt" CURLMinfo_offt ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 -> CURLMinfo_offt {unwrapCURLMinfo_offt = y1}
+      , BG.getField @"unwrapCURLMinfo_offt" x0
+      )
+
+instance ( ty ~ BG.CUInt
+         ) => BG.HasField "unwrapCURLMinfo_offt" (BG.Ptr CURLMinfo_offt) (BG.Ptr ty) where
 
   getField =
-    HasCField.fromPtr (RIP.Proxy @"unwrapCURLMinfo_offt")
+    HasCField.fromPtr (BG.Proxy @"unwrapCURLMinfo_offt")
 
 instance HasCField.HasCField CURLMinfo_offt "unwrapCURLMinfo_offt" where
 
   type CFieldType CURLMinfo_offt "unwrapCURLMinfo_offt" =
-    RIP.CUInt
+    BG.CUInt
 
   offset# = \_ -> \_ -> 0
 
@@ -1856,8 +1906,8 @@ pattern CURLMINFO_LASTENTRY = CURLMinfo_offt 6
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_PUSH_OK :: RIP.CInt
-cURL_PUSH_OK = (0 :: RIP.CInt)
+cURL_PUSH_OK :: BG.CInt
+cURL_PUSH_OK = (0 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_PUSH_DENY@
 
@@ -1865,8 +1915,8 @@ cURL_PUSH_OK = (0 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_PUSH_DENY :: RIP.CInt
-cURL_PUSH_DENY = (1 :: RIP.CInt)
+cURL_PUSH_DENY :: BG.CInt
+cURL_PUSH_DENY = (1 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURL_PUSH_ERROROUT@
 
@@ -1874,8 +1924,8 @@ cURL_PUSH_DENY = (1 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURL_PUSH_ERROROUT :: RIP.CInt
-cURL_PUSH_ERROROUT = (2 :: RIP.CInt)
+cURL_PUSH_ERROROUT :: BG.CInt
+cURL_PUSH_ERROROUT = (2 :: BG.CInt)
 
 {-| __C declaration:__ @struct curl_pushheaders@
 
@@ -1885,14 +1935,135 @@ cURL_PUSH_ERROROUT = (2 :: RIP.CInt)
 -}
 data Curl_pushheaders
 
+{-| Auxiliary type used by 'Curl_push_callback'
+
+    __C declaration:__ @curl_push_callback@
+
+    __defined at:__ @multi.h 506:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_push_callback_Aux = Curl_push_callback_Aux
+  { unwrapCurl_push_callback_Aux :: BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr Curl_pushheaders -> BG.Ptr BG.Void -> IO BG.CInt
+  }
+  deriving stock (BG.Generic)
+
+-- __unique:__ @toCurl_push_callback_Aux@
+foreign import ccall safe "wrapper" hs_bindgen_0f755ad055df963e_base ::
+     (BG.Ptr BG.Void -> BG.Ptr BG.Void -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt)
+  -> IO (BG.FunPtr (BG.Ptr BG.Void -> BG.Ptr BG.Void -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt))
+
+-- __unique:__ @toCurl_push_callback_Aux@
+hs_bindgen_0f755ad055df963e ::
+     Curl_push_callback_Aux
+  -> IO (BG.FunPtr Curl_push_callback_Aux)
+hs_bindgen_0f755ad055df963e =
+  \fun0 ->
+    fmap BG.castFunPtr (hs_bindgen_0f755ad055df963e_base (\x1 ->
+                                                            \x2 ->
+                                                              \x3 ->
+                                                                \x4 ->
+                                                                  \x5 ->
+                                                                    fmap BG.toFFIType (BG.getField @"unwrapCurl_push_callback_Aux" fun0 (BG.fromFFIType x1) (BG.fromFFIType x2) (BG.fromFFIType x3) (BG.fromFFIType x4) (BG.fromFFIType x5))))
+
+-- __unique:__ @fromCurl_push_callback_Aux@
+foreign import ccall safe "dynamic" hs_bindgen_19729b84a8c7d80f_base ::
+     BG.FunPtr (BG.Ptr BG.Void -> BG.Ptr BG.Void -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt)
+  -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO BG.CInt
+
+-- __unique:__ @fromCurl_push_callback_Aux@
+hs_bindgen_19729b84a8c7d80f ::
+     BG.FunPtr Curl_push_callback_Aux
+  -> Curl_push_callback_Aux
+hs_bindgen_19729b84a8c7d80f =
+  \funPtr0 ->
+    Curl_push_callback_Aux (\x1 ->
+                              \x2 ->
+                                \x3 ->
+                                  \x4 ->
+                                    \x5 ->
+                                      fmap BG.fromFFIType (hs_bindgen_19729b84a8c7d80f_base (BG.castFunPtr funPtr0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3) (BG.toFFIType x4) (BG.toFFIType x5)))
+
+instance BG.ToFunPtr Curl_push_callback_Aux where
+
+  toFunPtr = hs_bindgen_0f755ad055df963e
+
+instance BG.FromFunPtr Curl_push_callback_Aux where
+
+  fromFunPtr = hs_bindgen_19729b84a8c7d80f
+
+instance ( ty ~ (BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr Curl_pushheaders -> BG.Ptr BG.Void -> IO BG.CInt)
+         ) => BG.CompatHasField.HasField "unwrapCurl_push_callback_Aux" Curl_push_callback_Aux ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_push_callback_Aux {unwrapCurl_push_callback_Aux = y1}
+      , BG.getField @"unwrapCurl_push_callback_Aux" x0
+      )
+
+instance ( ty ~ (BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr Curl_pushheaders -> BG.Ptr BG.Void -> IO BG.CInt)
+         ) => BG.HasField "unwrapCurl_push_callback_Aux" (BG.Ptr Curl_push_callback_Aux) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_push_callback_Aux")
+
+instance HasCField.HasCField Curl_push_callback_Aux "unwrapCurl_push_callback_Aux" where
+
+  type CFieldType Curl_push_callback_Aux "unwrapCurl_push_callback_Aux" =
+    BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr Generated.Curl.Curl.CURL -> HsBindgen.Runtime.LibC.CSize -> BG.Ptr Curl_pushheaders -> BG.Ptr BG.Void -> IO BG.CInt
+
+  offset# = \_ -> \_ -> 0
+
+{-| __C declaration:__ @curl_push_callback@
+
+    __defined at:__ @multi.h 506:15@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_push_callback = Curl_push_callback
+  { unwrapCurl_push_callback :: BG.FunPtr Curl_push_callback_Aux
+  }
+  deriving stock (Eq, BG.Generic, Ord, Show)
+  deriving newtype
+    ( BG.HasFFIType
+    , Marshal.ReadRaw
+    , Marshal.StaticSize
+    , BG.Storable
+    , Marshal.WriteRaw
+    )
+
+instance ( ty ~ BG.FunPtr Curl_push_callback_Aux
+         ) => BG.CompatHasField.HasField "unwrapCurl_push_callback" Curl_push_callback ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_push_callback {unwrapCurl_push_callback = y1}
+      , BG.getField @"unwrapCurl_push_callback" x0
+      )
+
+instance ( ty ~ BG.FunPtr Curl_push_callback_Aux
+         ) => BG.HasField "unwrapCurl_push_callback" (BG.Ptr Curl_push_callback) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_push_callback")
+
+instance HasCField.HasCField Curl_push_callback "unwrapCurl_push_callback" where
+
+  type CFieldType Curl_push_callback "unwrapCurl_push_callback" =
+    BG.FunPtr Curl_push_callback_Aux
+
+  offset# = \_ -> \_ -> 0
+
 {-| __C declaration:__ @macro CURLMNOTIFY_INFO_READ@
 
     __defined at:__ @multi.h 529:9@
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLMNOTIFY_INFO_READ :: RIP.CInt
-cURLMNOTIFY_INFO_READ = (0 :: RIP.CInt)
+cURLMNOTIFY_INFO_READ :: BG.CInt
+cURLMNOTIFY_INFO_READ = (0 :: BG.CInt)
 
 {-| __C declaration:__ @macro CURLMNOTIFY_EASY_DONE@
 
@@ -1900,5 +2071,124 @@ cURLMNOTIFY_INFO_READ = (0 :: RIP.CInt)
 
     __exported by:__ @curl\/curl.h@
 -}
-cURLMNOTIFY_EASY_DONE :: RIP.CInt
-cURLMNOTIFY_EASY_DONE = (1 :: RIP.CInt)
+cURLMNOTIFY_EASY_DONE :: BG.CInt
+cURLMNOTIFY_EASY_DONE = (1 :: BG.CInt)
+
+{-| Auxiliary type used by 'Curl_notify_callback'
+
+    __C declaration:__ @curl_notify_callback@
+
+    __defined at:__ @multi.h 535:16@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_notify_callback_Aux = Curl_notify_callback_Aux
+  { unwrapCurl_notify_callback_Aux :: BG.Ptr CURLM -> BG.CUInt -> BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr BG.Void -> IO ()
+  }
+  deriving stock (BG.Generic)
+
+-- __unique:__ @toCurl_notify_callback_Aux@
+foreign import ccall safe "wrapper" hs_bindgen_10a9f25de289da08_base ::
+     (BG.Ptr BG.Void -> BG.CUInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO ())
+  -> IO (BG.FunPtr (BG.Ptr BG.Void -> BG.CUInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO ()))
+
+-- __unique:__ @toCurl_notify_callback_Aux@
+hs_bindgen_10a9f25de289da08 ::
+     Curl_notify_callback_Aux
+  -> IO (BG.FunPtr Curl_notify_callback_Aux)
+hs_bindgen_10a9f25de289da08 =
+  \fun0 ->
+    fmap BG.castFunPtr (hs_bindgen_10a9f25de289da08_base (\x1 ->
+                                                            \x2 ->
+                                                              \x3 ->
+                                                                \x4 ->
+                                                                  BG.getField @"unwrapCurl_notify_callback_Aux" fun0 (BG.fromFFIType x1) (BG.fromFFIType x2) (BG.fromFFIType x3) (BG.fromFFIType x4)))
+
+-- __unique:__ @fromCurl_notify_callback_Aux@
+foreign import ccall safe "dynamic" hs_bindgen_c78eaf9cfee876a6_base ::
+     BG.FunPtr (BG.Ptr BG.Void -> BG.CUInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO ())
+  -> BG.Ptr BG.Void -> BG.CUInt -> BG.Ptr BG.Void -> BG.Ptr BG.Void -> IO ()
+
+-- __unique:__ @fromCurl_notify_callback_Aux@
+hs_bindgen_c78eaf9cfee876a6 ::
+     BG.FunPtr Curl_notify_callback_Aux
+  -> Curl_notify_callback_Aux
+hs_bindgen_c78eaf9cfee876a6 =
+  \funPtr0 ->
+    Curl_notify_callback_Aux (\x1 ->
+                                \x2 ->
+                                  \x3 ->
+                                    \x4 ->
+                                      hs_bindgen_c78eaf9cfee876a6_base (BG.castFunPtr funPtr0) (BG.toFFIType x1) (BG.toFFIType x2) (BG.toFFIType x3) (BG.toFFIType x4))
+
+instance BG.ToFunPtr Curl_notify_callback_Aux where
+
+  toFunPtr = hs_bindgen_10a9f25de289da08
+
+instance BG.FromFunPtr Curl_notify_callback_Aux where
+
+  fromFunPtr = hs_bindgen_c78eaf9cfee876a6
+
+instance ( ty ~ (BG.Ptr CURLM -> BG.CUInt -> BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr BG.Void -> IO ())
+         ) => BG.CompatHasField.HasField "unwrapCurl_notify_callback_Aux" Curl_notify_callback_Aux ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_notify_callback_Aux {unwrapCurl_notify_callback_Aux = y1}
+      , BG.getField @"unwrapCurl_notify_callback_Aux" x0
+      )
+
+instance ( ty ~ (BG.Ptr CURLM -> BG.CUInt -> BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr BG.Void -> IO ())
+         ) => BG.HasField "unwrapCurl_notify_callback_Aux" (BG.Ptr Curl_notify_callback_Aux) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_notify_callback_Aux")
+
+instance HasCField.HasCField Curl_notify_callback_Aux "unwrapCurl_notify_callback_Aux" where
+
+  type CFieldType Curl_notify_callback_Aux "unwrapCurl_notify_callback_Aux" =
+    BG.Ptr CURLM -> BG.CUInt -> BG.Ptr Generated.Curl.Curl.CURL -> BG.Ptr BG.Void -> IO ()
+
+  offset# = \_ -> \_ -> 0
+
+{-| __C declaration:__ @curl_notify_callback@
+
+    __defined at:__ @multi.h 535:16@
+
+    __exported by:__ @curl\/curl.h@
+-}
+newtype Curl_notify_callback = Curl_notify_callback
+  { unwrapCurl_notify_callback :: BG.FunPtr Curl_notify_callback_Aux
+  }
+  deriving stock (Eq, BG.Generic, Ord, Show)
+  deriving newtype
+    ( BG.HasFFIType
+    , Marshal.ReadRaw
+    , Marshal.StaticSize
+    , BG.Storable
+    , Marshal.WriteRaw
+    )
+
+instance ( ty ~ BG.FunPtr Curl_notify_callback_Aux
+         ) => BG.CompatHasField.HasField "unwrapCurl_notify_callback" Curl_notify_callback ty where
+
+  hasField =
+    \x0 ->
+      ( \y1 ->
+          Curl_notify_callback {unwrapCurl_notify_callback = y1}
+      , BG.getField @"unwrapCurl_notify_callback" x0
+      )
+
+instance ( ty ~ BG.FunPtr Curl_notify_callback_Aux
+         ) => BG.HasField "unwrapCurl_notify_callback" (BG.Ptr Curl_notify_callback) (BG.Ptr ty) where
+
+  getField =
+    HasCField.fromPtr (BG.Proxy @"unwrapCurl_notify_callback")
+
+instance HasCField.HasCField Curl_notify_callback "unwrapCurl_notify_callback" where
+
+  type CFieldType Curl_notify_callback "unwrapCurl_notify_callback" =
+    BG.FunPtr Curl_notify_callback_Aux
+
+  offset# = \_ -> \_ -> 0

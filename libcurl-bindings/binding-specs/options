@@ -1,0 +1,65 @@
+version:
+  hs_bindgen: 1.0.0.0
+  binding_specification: '1.0'
+hsmodule: Generated.Curl.Options
+ctypes:
+- headers: curl/curl.h
+  cname: enum curl_easytype
+  hsname: Curl_easytype
+  enum: open
+- headers: curl/curl.h
+  cname: curl_easytype
+  hsname: Curl_easytype
+- headers: curl/curl.h
+  cname: struct curl_easyoption
+  hsname: Curl_easyoption
+hstypes:
+- hsname: Curl_easyoption
+  representation:
+    record:
+      constructor: Curl_easyoption
+      fields:
+      - curl_easyoption_name
+      - curl_easyoption_id
+      - curl_easyoption_type
+      - curl_easyoption_flags
+  instances:
+  - Eq
+  - Generic
+  - HasCField
+  - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - IsStruct
+  - ReadRaw
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw
+- hsname: Curl_easytype
+  representation:
+    newtype:
+      constructor: Curl_easytype
+      fields:
+      - unwrapCurl_easytype
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CUInt
+  instances:
+  - CEnum
+  - Eq
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - Ord
+  - Prim
+  - Read
+  - ReadRaw
+  - SequentialCEnum
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw

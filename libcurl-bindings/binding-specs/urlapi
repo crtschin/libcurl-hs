@@ -1,0 +1,82 @@
+version:
+  hs_bindgen: 1.0.0.0
+  binding_specification: '1.0'
+hsmodule: Generated.Curl.UrlApi
+ctypes:
+- headers: curl/curl.h
+  cname: enum CURLUcode
+  hsname: CURLUcode
+  enum: open
+- headers: curl/curl.h
+  cname: CURLUcode
+  hsname: CURLUcode
+- headers: curl/curl.h
+  cname: enum CURLUPart
+  hsname: CURLUPart
+  enum: open
+- headers: curl/curl.h
+  cname: CURLUPart
+  hsname: CURLUPart
+- headers: curl/curl.h
+  cname: struct Curl_URL
+  hsname: CURLU
+- headers: curl/curl.h
+  cname: CURLU
+  hsname: CURLU
+hstypes:
+- hsname: CURLU
+  representation: emptydata
+- hsname: CURLUPart
+  representation:
+    newtype:
+      constructor: CURLUPart
+      fields:
+      - unwrapCURLUPart
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CUInt
+  instances:
+  - CEnum
+  - Eq
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - Ord
+  - Prim
+  - Read
+  - ReadRaw
+  - SequentialCEnum
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw
+- hsname: CURLUcode
+  representation:
+    newtype:
+      constructor: CURLUcode
+      fields:
+      - unwrapCURLUcode
+      ffitype:
+        hsmodule: HsBindgen.Runtime.Support
+        hsname: CUInt
+  instances:
+  - CEnum
+  - Eq
+  - Generic
+  - HasCField
+  - HasFFIType
+  - HasField
+  - HasFieldCompat
+  - HasFieldPtr
+  - Ord
+  - Prim
+  - Read
+  - ReadRaw
+  - SequentialCEnum
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw
