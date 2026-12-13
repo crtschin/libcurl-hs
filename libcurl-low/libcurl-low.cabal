@@ -78,3 +78,36 @@ library
   other-modules:
     Curl.Low.Handle
     Curl.Low.Once
+
+test-suite libcurl-low-tests
+  import: shared
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  other-modules:
+    Errors
+    Handles
+    Headers
+    Library
+    Marshal
+    Server
+    Sockets
+    Transfer
+    URL
+    Variadic
+
+  ghc-options: -threaded
+  build-depends:
+    async,
+    base,
+    binding-combinators,
+    bytestring,
+    containers,
+    directory,
+    hs-bindgen-runtime,
+    libcurl-bindings,
+    libcurl-low,
+    network,
+    sandwich,
+    text,
+    time,
