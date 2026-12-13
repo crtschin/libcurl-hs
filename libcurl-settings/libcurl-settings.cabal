@@ -1,0 +1,98 @@
+cabal-version: 3.8
+name: libcurl-settings
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+extra-doc-files: CHANGELOG.md
+category: Network
+synopsis: Typed libcurl settings for libcurl-hs
+description:
+  Typed settings for each protocol, and the transfer info that curl
+  reports.
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    GADTs
+    LambdaCase
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    PatternSynonyms
+    RequiredTypeArguments
+    TypeAbstractions
+    TypeFamilies
+
+library
+  import: shared
+  hs-source-dirs: src
+  build-depends:
+    async,
+    base >=4.20 && <5,
+    binary,
+    bytestring,
+    case-insensitive,
+    containers,
+    deepseq,
+    directory,
+    exceptions,
+    file-io,
+    filepath,
+    libcurl-low,
+    os-string,
+    retry,
+    safe-exceptions,
+    stm,
+    stm-chans,
+    template-haskell,
+    text,
+    text-display,
+    time,
+    unix,
+
+  exposed-modules:
+    Curl.Auth
+    Curl.Internal.Callbacks
+    Curl.Internal.Elaborate
+    Curl.Internal.Fold
+    Curl.Internal.Info
+    Curl.Internal.Key
+    Curl.Internal.Meta.FTP
+    Curl.Internal.Meta.HTTP
+    Curl.Internal.Meta.RTSP
+    Curl.Internal.Options
+    Curl.Internal.Options.Auth
+    Curl.Internal.Options.HTTP
+    Curl.Internal.Options.Mail
+    Curl.Internal.Options.Network
+    Curl.Internal.Options.Retry
+    Curl.Internal.Options.Trace
+    Curl.Internal.Options.WebSocket
+    Curl.Internal.Pipe
+    Curl.Internal.Protocol
+    Curl.Internal.Response
+    Curl.Internal.Secret
+    Curl.Internal.Settings
+    Curl.Internal.Source
+    Curl.Internal.Types
+    Curl.Internal.Types.Auth
+    Curl.Internal.Types.Cookie
+    Curl.Internal.Types.HTTP
+    Curl.Internal.URL
+    Curl.Internal.Utils
+    Curl.Mail
+    Curl.Network
+    Curl.Retry
+    Curl.Trace
+    Curl.URL
