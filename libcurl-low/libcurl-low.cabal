@@ -52,20 +52,28 @@ library
     time,
 
   exposed-modules:
+    Curl.Low
     Curl.Low.Callback
     Curl.Low.Codes
     Curl.Low.Constants
+    Curl.Low.Date
     Curl.Low.Easy
     Curl.Low.Error
     Curl.Low.Exception
+    Curl.Low.HSTS
     Curl.Low.Info
     Curl.Low.Internal.Combinators
     Curl.Low.Library
+    Curl.Low.MIME
     Curl.Low.Marshal
     Curl.Low.Multi
+    Curl.Low.OptionInfo
     Curl.Low.Raw
+    Curl.Low.Share
+    Curl.Low.URL
     Curl.Low.Variadic
     Curl.Low.Variadic.Internal
+    Curl.Low.WebSocket
 
   other-modules:
     Curl.Low.Handle
