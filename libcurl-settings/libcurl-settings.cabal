@@ -84,6 +84,7 @@ library
     Curl.Internal.Options.Network
     Curl.Internal.Options.Redirect
     Curl.Internal.Options.Retry
+    Curl.Internal.Options.TLS
     Curl.Internal.Options.Trace
     Curl.Internal.Options.WebSocket
     Curl.Internal.Pipe
@@ -92,14 +93,18 @@ library
     Curl.Internal.Secret
     Curl.Internal.Settings
     Curl.Internal.Source
+    Curl.Internal.Sync
+    Curl.Internal.TLSSession
     Curl.Internal.Types
     Curl.Internal.Types.Auth
     Curl.Internal.Types.Cookie
     Curl.Internal.Types.HTTP
+    Curl.Internal.Types.TLS
     Curl.Internal.URL
     Curl.Internal.Utils
     Curl.Mail
     Curl.Network
     Curl.Retry
+    Curl.TLS
     Curl.Trace
     Curl.URL
