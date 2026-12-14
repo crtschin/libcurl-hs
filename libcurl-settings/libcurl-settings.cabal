@@ -63,6 +63,8 @@ library
 
   exposed-modules:
     Curl.Auth
+    Curl.Cookie
+    Curl.HSTS
     Curl.Internal.Callbacks
     Curl.Internal.Elaborate
     Curl.Internal.Fold
@@ -73,6 +75,8 @@ library
     Curl.Internal.Meta.RTSP
     Curl.Internal.Options
     Curl.Internal.Options.Auth
+    Curl.Internal.Options.Cookie
+    Curl.Internal.Options.HSTS
     Curl.Internal.Options.HTTP
     Curl.Internal.Options.Mail
     Curl.Internal.Options.Network
