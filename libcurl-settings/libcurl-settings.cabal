@@ -65,6 +65,8 @@ library
     Curl.Auth
     Curl.Cookie
     Curl.HSTS
+    Curl.HTTP
+    Curl.Internal.Baseline
     Curl.Internal.Callbacks
     Curl.Internal.Elaborate
     Curl.Internal.Fold
@@ -80,6 +82,7 @@ library
     Curl.Internal.Options.HTTP
     Curl.Internal.Options.Mail
     Curl.Internal.Options.Network
+    Curl.Internal.Options.Redirect
     Curl.Internal.Options.Retry
     Curl.Internal.Options.Trace
     Curl.Internal.Options.WebSocket
