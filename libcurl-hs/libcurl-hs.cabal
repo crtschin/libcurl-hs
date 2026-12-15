@@ -61,11 +61,13 @@ library
   exposed-modules:
     Curl
     Curl.Code
+    Curl.Connection
     Curl.Internal
     Curl.Internal.Driver
     Curl.Internal.Run
     Curl.Internal.WebSocket
     Curl.Library
+    Curl.Session
     Curl.WebSocket
 
   reexported-modules:
