@@ -1,0 +1,125 @@
+cabal-version: 3.8
+name: libcurl-hs
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+extra-doc-files: CHANGELOG.md
+category: Network
+synopsis: A high-level Haskell library over libcurl
+description:
+  Plain request values, a settings monoid, green-thread concurrency over
+  curl's multi interface, and bounded memory for slow readers.
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    GADTs
+    LambdaCase
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    PatternSynonyms
+    RequiredTypeArguments
+    TypeAbstractions
+    TypeFamilies
+
+library
+  import: shared
+  hs-source-dirs: src
+  build-depends:
+    async,
+    base >=4.20 && <5,
+    binary,
+    brotli,
+    bytestring,
+    containers,
+    directory,
+    file-io,
+    filepath,
+    libcurl-low,
+    libcurl-settings,
+    retry,
+    safe-exceptions,
+    stm,
+    text,
+    text-display,
+    time,
+    zlib,
+    zstd,
+
+  exposed-modules:
+    Curl
+    Curl.Code
+    Curl.Internal
+    Curl.Internal.Driver
+    Curl.Internal.Run
+    Curl.Internal.WebSocket
+    Curl.Library
+    Curl.WebSocket
+
+  reexported-modules:
+    Curl.Auth,
+    Curl.Cookie,
+    Curl.FTP,
+    Curl.HSTS,
+    Curl.HTTP,
+    Curl.Internal.Callbacks,
+    Curl.Internal.Elaborate,
+    Curl.Internal.Fold,
+    Curl.Internal.Info,
+    Curl.Internal.Key,
+    Curl.Internal.Meta.FTP,
+    Curl.Internal.Meta.HTTP,
+    Curl.Internal.Meta.RTSP,
+    Curl.Internal.Options,
+    Curl.Internal.Options.Auth,
+    Curl.Internal.Options.Cookie,
+    Curl.Internal.Options.FTP,
+    Curl.Internal.Options.HSTS,
+    Curl.Internal.Options.HTTP,
+    Curl.Internal.Options.MIME,
+    Curl.Internal.Options.Mail,
+    Curl.Internal.Options.Network,
+    Curl.Internal.Options.RTSP,
+    Curl.Internal.Options.Redirect,
+    Curl.Internal.Options.Retry,
+    Curl.Internal.Options.SSH,
+    Curl.Internal.Options.TLS,
+    Curl.Internal.Options.Trace,
+    Curl.Internal.Options.WebSocket,
+    Curl.Internal.Pipe,
+    Curl.Internal.Protocol,
+    Curl.Internal.Response,
+    Curl.Internal.Secret,
+    Curl.Internal.Settings,
+    Curl.Internal.Source,
+    Curl.Internal.Sync,
+    Curl.Internal.TLSSession,
+    Curl.Internal.Types,
+    Curl.Internal.Types.Auth,
+    Curl.Internal.Types.Cookie,
+    Curl.Internal.Types.HTTP,
+    Curl.Internal.Types.TLS,
+    Curl.Internal.URL,
+    Curl.Internal.Utils,
+    Curl.Key,
+    Curl.MIME,
+    Curl.Mail,
+    Curl.Network,
+    Curl.RTSP,
+    Curl.Retry,
+    Curl.SSH,
+    Curl.TLS,
+    Curl.Trace,
+    Curl.URL,
