@@ -1,0 +1,58 @@
+cabal-version: 3.8
+name: libcurl-utils
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+synopsis: Test and benchmark helpers for the libcurl clients in this repository
+description:
+  A local HTTP server, a sandwich context that shares it across a suite, and
+  measurements of the client process.
+
+extra-source-files: cbits/malloced.h
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    LambdaCase
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    PatternSynonyms
+
+library
+  import: shared
+  hs-source-dirs: src
+  include-dirs: cbits
+  build-depends:
+    async,
+    base,
+    brotli,
+    bytestring,
+    directory,
+    filepath,
+    http-types,
+    network,
+    process,
+    sandwich,
+    text,
+    unliftio-core,
+    wai,
+    warp,
+    zlib,
+    zstd,
+
+  exposed-modules:
+    Curl.Utils.Server
+    Curl.Utils.Test
+    Curl.Utils.Usage

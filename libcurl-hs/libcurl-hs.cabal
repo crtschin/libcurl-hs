@@ -128,3 +128,48 @@ library
     Curl.TLS,
     Curl.Trace,
     Curl.URL,
+
+test-suite libcurl-hs-tests
+  import: shared
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  ghc-options:
+    -Werror=missing-fields
+    -threaded
+    -rtsopts
+
+  other-modules:
+    Test.Callbacks
+    Test.Features
+    Test.Interrupts
+    Test.KeyDocs
+    Test.Pure
+    Test.Server
+    Test.Transfer
+    Test.Unset
+    Test.Util
+
+  build-depends:
+    async,
+    base,
+    bytestring,
+    directory,
+    file-io,
+    filepath,
+    libcurl-hs,
+    libcurl-low,
+    libcurl-utils,
+    network,
+    process,
+    retry,
+    sandwich,
+    stm,
+    template-haskell,
+    temporary,
+    text,
+    text-display,
+    time,
+    unix,
+    warp-tls,
+    websockets,
