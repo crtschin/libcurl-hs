@@ -70,6 +70,7 @@ library
     Curl.Internal.WebSocket
     Curl.Library
     Curl.Session
+    Curl.Test
     Curl.WebSocket
 
   reexported-modules:
