@@ -50,6 +50,7 @@ module Curl
   , fresh
   , withResponse
   , fetch
+  , download
 
     -- * Folds over a body
   , fetchWith
@@ -139,6 +140,7 @@ module Curl
   , Certificate (..)
   ) where
 
+import Curl.Internal.Download
 import Curl.Internal.Fold
 import Curl.Internal.Options
 import Curl.Internal.Protocol

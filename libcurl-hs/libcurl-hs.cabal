@@ -63,6 +63,8 @@ library
     Curl.Code
     Curl.Connection
     Curl.Internal
+    Curl.Internal.Decode
+    Curl.Internal.Download
     Curl.Internal.Driver
     Curl.Internal.Run
     Curl.Internal.WebSocket
