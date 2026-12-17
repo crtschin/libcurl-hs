@@ -3,6 +3,7 @@ packages:
   libcurl-low
   libcurl-hs
   libcurl-settings
+  libcurl-examples
   libcurl-utils
   libcurl-tests
   libcurl-bench
@@ -12,3 +13,7 @@ source-repository-package
   type: git
   location: https://github.com/well-typed/binding-combinators
   tag: befec8a75d2d71144c45a6dd7ce8fe9b364168c7
+
+-- The doctests of libcurl-examples load the library through the environment
+-- file.
+write-ghc-environment-files: always

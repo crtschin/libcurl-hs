@@ -1,0 +1,52 @@
+cabal-version: 3.8
+name: libcurl-examples
+version: 0.1.0.0
+license: BSD-3-Clause
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+category: Network
+synopsis: Checked examples for the libcurl libraries
+description:
+  The cookbooks, and the doctests of the libcurl-hs Haddock examples.
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+
+test-suite cookbook-library
+  import: shared
+  type: exitcode-stdio-1.0
+  hs-source-dirs: cookbook
+  main-is: library.lhs
+  build-depends:
+    aeson,
+    async,
+    base,
+    bytestring,
+    filepath,
+    libcurl-hs,
+    retry,
+    text,
+
+test-suite doctests
+  import: shared
+  type: exitcode-stdio-1.0
+  hs-source-dirs: doctests
+  main-is: Doctests.hs
+  -- It loads libcurl-hs and libcurl-settings at run time, so the
+  -- dependencies look unused.
+  ghc-options:
+    -threaded
+    -Wno-unused-packages
+
+  build-depends:
+    base,
+    directory,
+    doctest-parallel,
+    filepath,
+    libcurl-hs,
+    libcurl-settings,
