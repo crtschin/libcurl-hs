@@ -1,0 +1,65 @@
+cabal-version: 3.8
+name: libcurl-bench
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+synopsis: Benchmarks of the libcurl clients in this repository
+description:
+  The same scenarios on libcurl-hs and http-client. One benchmark measures
+  time and allocation. The other measures each client's memory use with
+  thousands of slow streams open.
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+    -threaded
+    -rtsopts
+    "-with-rtsopts=-N4 -T"
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    LambdaCase
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+
+  hs-source-dirs: bench
+  other-modules:
+    Client
+    Client.All
+    Client.HttpClient
+    Client.LibcurlHs
+
+  build-depends:
+    async,
+    base,
+    bytestring,
+    http-client,
+    libcurl-hs,
+    libcurl-utils,
+    text,
+
+benchmark libcurl-compare
+  import: shared
+  type: exitcode-stdio-1.0
+  main-is: Compare.hs
+  build-depends:
+    stm,
+    tasty-bench,
+
+benchmark libcurl-residency
+  import: shared
+  type: exitcode-stdio-1.0
+  main-is: Residency.hs
+  build-depends:
+    process,
+    time,
+    unix,
