@@ -1,0 +1,56 @@
+cabal-version: 3.8
+name: libcurl-tests
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+author: Curtis Chin Jen Sem
+maintainer: csochinjensem@gmail.com
+build-type: Simple
+synopsis: The behaviour that every libcurl client in this repository shares
+description:
+  Scenarios written once and run on every libcurl client.
+
+common shared
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Wunused-packages
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    LambdaCase
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    PatternSynonyms
+
+test-suite libcurl-tests
+  import: shared
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  other-modules:
+    Client
+    Client.LibcurlHs
+    Scenarios
+
+  ghc-options:
+    -Werror=missing-fields
+    -threaded
+
+  build-depends:
+    async,
+    base,
+    bytestring,
+    case-insensitive,
+    directory,
+    filepath,
+    libcurl-bindings,
+    libcurl-hs,
+    libcurl-utils,
+    sandwich,
+    temporary,
+    text,

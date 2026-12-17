@@ -4,6 +4,7 @@ packages:
   libcurl-hs
   libcurl-settings
   libcurl-utils
+  libcurl-tests
 
 -- Not on Hackage. Keep the tag in step with the flake input.
 source-repository-package
