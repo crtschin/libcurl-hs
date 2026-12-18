@@ -1,23 +1,43 @@
 # libcurl Haskell library
 
-This repository contains code for interacting against curl's libcurl C API. It
-currently consists of 2 components.
+This repository contains Haskell libraries over curl's libcurl C API, from the
+generated bindings up to a high-level client:
 
-- `libcurl-bindings`.
-- `libcurl-linear`.
+- `libcurl-bindings` holds bindings generated using hs-bindgen from libcurl.
+- `libcurl-low` wraps them in checked, typed calls, and binds the variadic
+  functions that they leave out.
+- `libcurl-hs` is the high-level client.
 
-##  `libcurl-bindings`
+## `libcurl-bindings`
 
-This library contains automatically generated bindings based on the libcurl
-header files, using hs-bindgen and some custom codegen. The current version
-is based off of `curl@8.17.0`. As the bindings are generated based on this API
-version, caveats apply. While these bindings are approximately where I want them
-to be, the API, and especially the module layout, may shift.
+The bindings come from hs-bindgen plus some custom codegen, run against the
+headers of `curl@8.19.0`. As they're generated from that version, a libcurl from
+another release may not match them exactly.
 
-Regenerating bindings are done via `justfile generate`.
+Run `just generate` to regenerate them.
 
-##  `libcurl-linear`
+## `libcurl-hs`
 
-A very-much WIP attempt at writing a high-level Haskell-comfortable API based
-on libcurl, using linear types. Look at this at your own risk. It may not even
-compile at the moment of checkout.
+High-level package for calling libcurl in a somewhat ergonomic fashion.
+Supports composing libcurl settings into requests and transfer policies. Also
+supports lightweight concurrent downloads using green threads over curl's multi
+interface. A minimal program looks like the following:
+
+```haskell
+{-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedStrings #-}
+
+import Curl
+import Curl.HTTP qualified as HTTP
+import Curl.Session qualified as Session
+import Curl.URL qualified as URL
+
+main :: IO ()
+main = Session.with Session.defaultConfig $ \s -> do
+  u <- URL.parse "https://example.com"
+  r <- fetch s (HTTP.get u <> timeout 10)
+  print (r.code, r.body)
+```
+
+`libcurl-examples/cookbook/library.lhs` has a recipe for each common task,
+from JSON and forms to TLS, WebSockets, FTP and mail.
