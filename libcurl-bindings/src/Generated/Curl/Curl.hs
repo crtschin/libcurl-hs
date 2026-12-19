@@ -20,9 +20,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 module Generated.Curl.Curl
-    ( Generated.Curl.Curl.Sa_family_t(..)
-    , Generated.Curl.Curl.Sockaddr(..)
-    , Generated.Curl.Curl.CURL_TYPEOF_CURL_OFF_T(..)
+    ( Generated.Curl.Curl.CURL_TYPEOF_CURL_OFF_T(..)
     , Generated.Curl.Curl.Curl_off_t(..)
     , Generated.Curl.Curl.Curl_header(..)
     , Generated.Curl.Curl.cURLH_HEADER
@@ -1094,6 +1092,7 @@ module Generated.Curl.Curl
   where
 
 import qualified C.Expr.HostPlatform
+import qualified Curl.Bindings.LibC
 import qualified HsBindgen.Runtime.BitfieldPtr as BitfieldPtr
 import qualified HsBindgen.Runtime.CEnum as CEnum
 import qualified HsBindgen.Runtime.ConstantArray as CA
@@ -1106,168 +1105,6 @@ import qualified HsBindgen.Runtime.Struct as Struct
 import qualified HsBindgen.Runtime.Support as BG
 import qualified HsBindgen.Runtime.Support.CompatHasField as BG.CompatHasField
 import Prelude ((<*>), (>>), Bounded, Enum, Eq, IO, Int, Integral, Num, Ord, Read, Real, Show, fmap, pure, type (~))
-
-{-| __C declaration:__ @sa_family_t@
-
-    __defined at:__ @bits\/sockaddr.h 28:28@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype Sa_family_t = Sa_family_t
-  { unwrapSa_family_t :: BG.CUShort
-  }
-  deriving stock (Eq, BG.Generic, Ord, Read, Show)
-  deriving newtype
-    ( BG.Bitfield
-    , BG.Bits
-    , Bounded
-    , Enum
-    , BG.FiniteBits
-    , BG.HasFFIType
-    , Integral
-    , BG.Ix
-    , Num
-    , BG.Prim
-    , Marshal.ReadRaw
-    , Real
-    , Marshal.StaticSize
-    , BG.Storable
-    , Marshal.WriteRaw
-    )
-
-instance ( ty ~ BG.CUShort
-         ) => BG.CompatHasField.HasField "unwrapSa_family_t" Sa_family_t ty where
-
-  hasField =
-    \x0 ->
-      ( \y1 -> Sa_family_t {unwrapSa_family_t = y1}
-      , BG.getField @"unwrapSa_family_t" x0
-      )
-
-instance ( ty ~ BG.CUShort
-         ) => BG.HasField "unwrapSa_family_t" (BG.Ptr Sa_family_t) (BG.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (BG.Proxy @"unwrapSa_family_t")
-
-instance HasCField.HasCField Sa_family_t "unwrapSa_family_t" where
-
-  type CFieldType Sa_family_t "unwrapSa_family_t" =
-    BG.CUShort
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @struct sockaddr@
-
-    __defined at:__ @bits\/socket.h 184:39@
-
-    __exported by:__ @curl\/curl.h@
--}
-data Sockaddr = Sockaddr
-  { sockaddr_sa_family :: Sa_family_t
-    {- ^ __C declaration:__ @sa_family@
-
-         __defined at:__ @bits\/socket.h 186:5@
-
-         __exported by:__ @curl\/curl.h@
-    -}
-  , sockaddr_sa_data :: CA.ConstantArray 14 BG.CChar
-    {- ^ __C declaration:__ @sa_data@
-
-         __defined at:__ @bits\/socket.h 187:10@
-
-         __exported by:__ @curl\/curl.h@
-    -}
-  }
-  deriving stock (Eq, BG.Generic, Show)
-
-instance Marshal.StaticSize Sockaddr where
-
-  staticSizeOf = \_ -> (16 :: Int)
-
-  staticAlignment = \_ -> (2 :: Int)
-
-instance Marshal.ReadRaw Sockaddr where
-
-  readRaw =
-    \ptr0 ->
-          pure Sockaddr
-      <*> HasCField.readRaw (BG.Proxy @"sockaddr_sa_family") ptr0
-      <*> HasCField.readRaw (BG.Proxy @"sockaddr_sa_data") ptr0
-
-instance Marshal.WriteRaw Sockaddr where
-
-  writeRaw =
-    \ptr0 ->
-      \s1 ->
-        case s1 of
-          Sockaddr sockaddr_sa_family2 sockaddr_sa_data3 ->
-               HasCField.writeRaw (BG.Proxy @"sockaddr_sa_family") ptr0 sockaddr_sa_family2
-            >> HasCField.writeRaw (BG.Proxy @"sockaddr_sa_data") ptr0 sockaddr_sa_data3
-
-deriving via Marshal.EquivStorable Sockaddr instance BG.Storable Sockaddr
-
-deriving via Struct.IsStructViaReadRaw Sockaddr instance Struct.IsStruct Sockaddr
-
-{-| __C declaration:__ @sa_family@
-
-    __defined at:__ @bits\/socket.h 186:5@
-
-    __exported by:__ @curl\/curl.h@
--}
-instance ( ty ~ Sa_family_t
-         ) => BG.CompatHasField.HasField "sockaddr_sa_family" Sockaddr ty where
-
-  hasField =
-    \x0 ->
-      ( \y1 ->
-          Sockaddr {sockaddr_sa_family = y1, sockaddr_sa_data = BG.getField @"sockaddr_sa_data" x0}
-      , BG.getField @"sockaddr_sa_family" x0
-      )
-
-instance ( ty ~ Sa_family_t
-         ) => BG.HasField "sockaddr_sa_family" (BG.Ptr Sockaddr) (BG.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (BG.Proxy @"sockaddr_sa_family")
-
-instance HasCField.HasCField Sockaddr "sockaddr_sa_family" where
-
-  type CFieldType Sockaddr "sockaddr_sa_family" =
-    Sa_family_t
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @sa_data@
-
-    __defined at:__ @bits\/socket.h 187:10@
-
-    __exported by:__ @curl\/curl.h@
--}
-instance ( ty ~ CA.ConstantArray 14 BG.CChar
-         ) => BG.CompatHasField.HasField "sockaddr_sa_data" Sockaddr ty where
-
-  hasField =
-    \x0 ->
-      ( \y1 ->
-          Sockaddr { sockaddr_sa_data = y1
-                   , sockaddr_sa_family = BG.getField @"sockaddr_sa_family" x0
-                   }
-      , BG.getField @"sockaddr_sa_data" x0
-      )
-
-instance ( ty ~ CA.ConstantArray 14 BG.CChar
-         ) => BG.HasField "sockaddr_sa_data" (BG.Ptr Sockaddr) (BG.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (BG.Proxy @"sockaddr_sa_data")
-
-instance HasCField.HasCField Sockaddr "sockaddr_sa_data" where
-
-  type CFieldType Sockaddr "sockaddr_sa_data" =
-    CA.ConstantArray 14 BG.CChar
-
-  offset# = \_ -> \_ -> 2
 
 {-| __C declaration:__ @macro CURL_TYPEOF_CURL_OFF_T@
 
@@ -6022,7 +5859,7 @@ data Curl_sockaddr = Curl_sockaddr
 
          __exported by:__ @curl\/curl.h@
     -}
-  , curl_sockaddr_addr :: Sockaddr
+  , curl_sockaddr_addr :: Curl.Bindings.LibC.Sockaddr
     {- ^ __C declaration:__ @addr@
 
          __defined at:__ @curl\/curl.h 434:19@
@@ -6213,7 +6050,7 @@ instance HasCField.HasCField Curl_sockaddr "curl_sockaddr_addrlen" where
 
     __exported by:__ @curl\/curl.h@
 -}
-instance ( ty ~ Sockaddr
+instance ( ty ~ Curl.Bindings.LibC.Sockaddr
          ) => BG.CompatHasField.HasField "curl_sockaddr_addr" Curl_sockaddr ty where
 
   hasField =
@@ -6228,7 +6065,7 @@ instance ( ty ~ Sockaddr
       , BG.getField @"curl_sockaddr_addr" x0
       )
 
-instance ( ty ~ Sockaddr
+instance ( ty ~ Curl.Bindings.LibC.Sockaddr
          ) => BG.HasField "curl_sockaddr_addr" (BG.Ptr Curl_sockaddr) (BG.Ptr ty) where
 
   getField =
@@ -6237,7 +6074,7 @@ instance ( ty ~ Sockaddr
 instance HasCField.HasCField Curl_sockaddr "curl_sockaddr_addr" where
 
   type CFieldType Curl_sockaddr "curl_sockaddr_addr" =
-    Sockaddr
+    Curl.Bindings.LibC.Sockaddr
 
   offset# = \_ -> \_ -> 16
 

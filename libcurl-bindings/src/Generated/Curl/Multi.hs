@@ -20,9 +20,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 module Generated.Curl.Multi
-    ( Generated.Curl.Multi.C__Fd_mask(..)
-    , Generated.Curl.Multi.Fd_set(..)
-    , Generated.Curl.Multi.cURL_SOCKET_BAD
+    ( Generated.Curl.Multi.cURL_SOCKET_BAD
     , Generated.Curl.Multi.CURLM
     , Generated.Curl.Multi.CURLMcode(..)
     , pattern Generated.Curl.Multi.CURLM_CALL_MULTI_PERFORM
@@ -113,7 +111,6 @@ module Generated.Curl.Multi
 import qualified C.Expr.HostPlatform
 import qualified Generated.Curl.Curl
 import qualified HsBindgen.Runtime.CEnum as CEnum
-import qualified HsBindgen.Runtime.ConstantArray as CA
 import qualified HsBindgen.Runtime.HasCField as HasCField
 import qualified HsBindgen.Runtime.LibC
 import qualified HsBindgen.Runtime.Marshal as Marshal
@@ -122,127 +119,7 @@ import qualified HsBindgen.Runtime.Support
 import qualified HsBindgen.Runtime.Support as BG
 import qualified HsBindgen.Runtime.Support.CompatHasField as BG.CompatHasField
 import qualified HsBindgen.Runtime.Union as Union
-import Prelude ((<*>), (>>), Bounded, Enum, Eq, IO, Int, Integral, Num, Ord, Read, Real, Show, fmap, pure, type (~))
-
-{-| __C declaration:__ @__fd_mask@
-
-    __defined at:__ @sys\/select.h 49:18@
-
-    __exported by:__ @curl\/curl.h@
--}
-newtype C__Fd_mask = C__Fd_mask
-  { unwrapC__Fd_mask :: BG.CLong
-  }
-  deriving stock (Eq, BG.Generic, Ord, Read, Show)
-  deriving newtype
-    ( BG.Bitfield
-    , BG.Bits
-    , Bounded
-    , Enum
-    , BG.FiniteBits
-    , BG.HasFFIType
-    , Integral
-    , BG.Ix
-    , Num
-    , BG.Prim
-    , Marshal.ReadRaw
-    , Real
-    , Marshal.StaticSize
-    , BG.Storable
-    , Marshal.WriteRaw
-    )
-
-instance ( ty ~ BG.CLong
-         ) => BG.CompatHasField.HasField "unwrapC__Fd_mask" C__Fd_mask ty where
-
-  hasField =
-    \x0 ->
-      ( \y1 -> C__Fd_mask {unwrapC__Fd_mask = y1}
-      , BG.getField @"unwrapC__Fd_mask" x0
-      )
-
-instance ( ty ~ BG.CLong
-         ) => BG.HasField "unwrapC__Fd_mask" (BG.Ptr C__Fd_mask) (BG.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (BG.Proxy @"unwrapC__Fd_mask")
-
-instance HasCField.HasCField C__Fd_mask "unwrapC__Fd_mask" where
-
-  type CFieldType C__Fd_mask "unwrapC__Fd_mask" =
-    BG.CLong
-
-  offset# = \_ -> \_ -> 0
-
-{-| __C declaration:__ @struct fd_set@
-
-    __defined at:__ @sys\/select.h 59:9@
-
-    __exported by:__ @curl\/curl.h@
--}
-data Fd_set = Fd_set
-  { fd_set___fds_bits :: CA.ConstantArray 16 C__Fd_mask
-    {- ^ __C declaration:__ @__fds_bits@
-
-         __defined at:__ @sys\/select.h 67:15@
-
-         __exported by:__ @curl\/curl.h@
-    -}
-  }
-  deriving stock (Eq, BG.Generic, Show)
-
-instance Marshal.StaticSize Fd_set where
-
-  staticSizeOf = \_ -> (128 :: Int)
-
-  staticAlignment = \_ -> (8 :: Int)
-
-instance Marshal.ReadRaw Fd_set where
-
-  readRaw =
-    \ptr0 ->
-          pure Fd_set
-      <*> HasCField.readRaw (BG.Proxy @"fd_set___fds_bits") ptr0
-
-instance Marshal.WriteRaw Fd_set where
-
-  writeRaw =
-    \ptr0 ->
-      \s1 ->
-        case s1 of
-          Fd_set fd_set___fds_bits2 ->
-            HasCField.writeRaw (BG.Proxy @"fd_set___fds_bits") ptr0 fd_set___fds_bits2
-
-deriving via Marshal.EquivStorable Fd_set instance BG.Storable Fd_set
-
-deriving via Struct.IsStructViaReadRaw Fd_set instance Struct.IsStruct Fd_set
-
-{-| __C declaration:__ @__fds_bits@
-
-    __defined at:__ @sys\/select.h 67:15@
-
-    __exported by:__ @curl\/curl.h@
--}
-instance ( ty ~ CA.ConstantArray 16 C__Fd_mask
-         ) => BG.CompatHasField.HasField "fd_set___fds_bits" Fd_set ty where
-
-  hasField =
-    \x0 ->
-      (\y1 ->
-         Fd_set {fd_set___fds_bits = y1}, BG.getField @"fd_set___fds_bits" x0)
-
-instance ( ty ~ CA.ConstantArray 16 C__Fd_mask
-         ) => BG.HasField "fd_set___fds_bits" (BG.Ptr Fd_set) (BG.Ptr ty) where
-
-  getField =
-    HasCField.fromPtr (BG.Proxy @"fd_set___fds_bits")
-
-instance HasCField.HasCField Fd_set "fd_set___fds_bits" where
-
-  type CFieldType Fd_set "fd_set___fds_bits" =
-    CA.ConstantArray 16 C__Fd_mask
-
-  offset# = \_ -> \_ -> 0
+import Prelude ((<*>), (>>), Eq, IO, Int, Ord, Read, Show, fmap, pure, type (~))
 
 {-| __C declaration:__ @macro CURL_SOCKET_BAD@
 

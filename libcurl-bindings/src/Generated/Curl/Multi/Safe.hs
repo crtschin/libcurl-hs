@@ -28,6 +28,7 @@ module Generated.Curl.Multi.Safe
     )
   where
 
+import qualified Curl.Bindings.LibC
 import qualified Generated.Curl.Curl
 import qualified HsBindgen.Runtime.IncompleteArray as IA
 import qualified HsBindgen.Runtime.IsArray as IsA
@@ -289,9 +290,9 @@ foreign import ccall safe "hs_bindgen_98ffdf2c89a81228" hs_bindgen_98ffdf2c89a81
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_Safe_curl_multi_fdset@
 hs_bindgen_98ffdf2c89a81228 ::
      BG.Ptr CURLM
-  -> BG.Ptr Fd_set
-  -> BG.Ptr Fd_set
-  -> BG.Ptr Fd_set
+  -> BG.Ptr Curl.Bindings.LibC.Fd_set
+  -> BG.Ptr Curl.Bindings.LibC.Fd_set
+  -> BG.Ptr Curl.Bindings.LibC.Fd_set
   -> BG.Ptr BG.CInt
   -> IO CURLMcode
 hs_bindgen_98ffdf2c89a81228 =
@@ -311,11 +312,11 @@ hs_bindgen_98ffdf2c89a81228 =
 curl_multi_fdset ::
      BG.Ptr CURLM
      -- ^ __C declaration:__ @multi_handle@
-  -> BG.Ptr Fd_set
+  -> BG.Ptr Curl.Bindings.LibC.Fd_set
      -- ^ __C declaration:__ @read_fd_set@
-  -> BG.Ptr Fd_set
+  -> BG.Ptr Curl.Bindings.LibC.Fd_set
      -- ^ __C declaration:__ @write_fd_set@
-  -> BG.Ptr Fd_set
+  -> BG.Ptr Curl.Bindings.LibC.Fd_set
      -- ^ __C declaration:__ @exc_fd_set@
   -> BG.Ptr BG.CInt
      -- ^ __C declaration:__ @max_fd@

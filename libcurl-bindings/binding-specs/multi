@@ -4,15 +4,6 @@ version:
 hsmodule: Generated.Curl.Multi
 ctypes:
 - headers: curl/curl.h
-  cname: __fd_mask
-  hsname: C__Fd_mask
-- headers: curl/curl.h
-  cname: struct fd_set
-  hsname: Fd_set
-- headers: curl/curl.h
-  cname: fd_set
-  hsname: Fd_set
-- headers: curl/curl.h
   cname: CURLM
   hsname: CURLM
 - headers: curl/curl.h
@@ -216,40 +207,6 @@ hstypes:
   - StaticSize
   - Storable
   - WriteRaw
-- hsname: C__Fd_mask
-  representation:
-    newtype:
-      constructor: C__Fd_mask
-      fields:
-      - unwrapC__Fd_mask
-      ffitype:
-        hsmodule: HsBindgen.Runtime.Support
-        hsname: CLong
-  instances:
-  - Bitfield
-  - Bits
-  - Bounded
-  - Enum
-  - Eq
-  - FiniteBits
-  - Generic
-  - HasCField
-  - HasFFIType
-  - HasField
-  - HasFieldCompat
-  - HasFieldPtr
-  - Integral
-  - Ix
-  - Num
-  - Ord
-  - Prim
-  - Read
-  - ReadRaw
-  - Real
-  - Show
-  - StaticSize
-  - Storable
-  - WriteRaw
 - hsname: Curl_multi_timer_callback
   representation:
     newtype:
@@ -352,25 +309,6 @@ hstypes:
       - curl_waitfd_fd
       - curl_waitfd_events
       - curl_waitfd_revents
-  instances:
-  - Eq
-  - Generic
-  - HasCField
-  - HasField
-  - HasFieldCompat
-  - HasFieldPtr
-  - IsStruct
-  - ReadRaw
-  - Show
-  - StaticSize
-  - Storable
-  - WriteRaw
-- hsname: Fd_set
-  representation:
-    record:
-      constructor: Fd_set
-      fields:
-      - fd_set___fds_bits
   instances:
   - Eq
   - Generic

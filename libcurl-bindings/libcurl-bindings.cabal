@@ -29,6 +29,7 @@ library
 
   -- cabal-fmt: expand src
   exposed-modules:
+    Curl.Bindings.LibC
     Generated.Curl.Curl
     Generated.Curl.Curl.FunPtr
     Generated.Curl.Curl.Safe

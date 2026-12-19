@@ -1,0 +1,28 @@
+version:
+  hs_bindgen: 1.0.0.0
+  binding_specification: '1.0'
+hsmodule: Curl.Bindings.LibC
+ctypes:
+- headers: curl/curl.h
+  cname: struct sockaddr
+  hsname: Sockaddr
+- headers: curl/curl.h
+  cname: fd_set
+  hsname: Fd_set
+hstypes:
+- hsname: Sockaddr
+  instances:
+  - Eq
+  - ReadRaw
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw
+- hsname: Fd_set
+  instances:
+  - Eq
+  - ReadRaw
+  - Show
+  - StaticSize
+  - Storable
+  - WriteRaw

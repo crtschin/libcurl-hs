@@ -28,6 +28,7 @@ module Generated.Curl.Multi.FunPtr
     )
   where
 
+import qualified Curl.Bindings.LibC
 import qualified Generated.Curl.Curl
 import qualified HsBindgen.Runtime.IncompleteArray as IA
 import qualified HsBindgen.Runtime.IsArray as IsA
@@ -304,7 +305,7 @@ foreign import ccall unsafe "hs_bindgen_cac6cccb3012d05b" hs_bindgen_cac6cccb301
      IO (BG.FunPtr BG.Void)
 
 -- __unique:__ @org_libcurlbindgen_curl_Generated.Curl.Multi_get_curl_multi_fdset@
-hs_bindgen_cac6cccb3012d05b :: IO (BG.FunPtr (BG.Ptr CURLM -> BG.Ptr Fd_set -> BG.Ptr Fd_set -> BG.Ptr Fd_set -> BG.Ptr BG.CInt -> IO CURLMcode))
+hs_bindgen_cac6cccb3012d05b :: IO (BG.FunPtr (BG.Ptr CURLM -> BG.Ptr Curl.Bindings.LibC.Fd_set -> BG.Ptr Curl.Bindings.LibC.Fd_set -> BG.Ptr Curl.Bindings.LibC.Fd_set -> BG.Ptr BG.CInt -> IO CURLMcode))
 hs_bindgen_cac6cccb3012d05b =
   fmap BG.fromFFIType hs_bindgen_cac6cccb3012d05b_base
 
@@ -315,7 +316,7 @@ hs_bindgen_cac6cccb3012d05b =
 
     __exported by:__ @curl\/curl.h@
 -}
-curl_multi_fdset :: BG.FunPtr (BG.Ptr CURLM -> BG.Ptr Fd_set -> BG.Ptr Fd_set -> BG.Ptr Fd_set -> BG.Ptr BG.CInt -> IO CURLMcode)
+curl_multi_fdset :: BG.FunPtr (BG.Ptr CURLM -> BG.Ptr Curl.Bindings.LibC.Fd_set -> BG.Ptr Curl.Bindings.LibC.Fd_set -> BG.Ptr Curl.Bindings.LibC.Fd_set -> BG.Ptr BG.CInt -> IO CURLMcode)
 curl_multi_fdset =
   BG.unsafePerformIO hs_bindgen_cac6cccb3012d05b
 
