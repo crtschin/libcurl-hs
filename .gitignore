@@ -1,2 +1,4 @@
 dist-newstyle
-libcurl-bindings/postprocess/__pycache__
+.ghc.environment.*
+.pre-commit-config.yaml
+test_runs
