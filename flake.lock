@@ -80,15 +80,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793116578,
-        "narHash": "sha256-D63x2M9zt4/DzryI/fdn1SNr/oNm+E7DmV0usxhwO+8=",
+        "lastModified": 1791453288,
+        "narHash": "sha256-+1p6zsr4hZNIT7rMW+ebQyvCEHFijyIuDHMfjXV76V4=",
         "owner": "well-typed",
         "repo": "hs-bindgen",
-        "rev": "742ff899a7c580702078540f8b91ceddbede80ca",
+        "rev": "e00605c31a2c4c4e1730ed380e2eb47e031d28f6",
         "type": "github"
       },
       "original": {
         "owner": "well-typed",
+        "ref": "release-1.0.0.0",
         "repo": "hs-bindgen",
         "type": "github"
       }
