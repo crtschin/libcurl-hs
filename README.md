@@ -15,12 +15,12 @@ headers. Run `just generate` to regenerate them. The libraries need curl 8.18.0
 or newer.
 
 When built with nix, you can vary the libcurl version that's used to generate
-the bindings. The default overlay uses `curlFull`. To pick another curl, use
-`withCurl`:
+the bindings. The default overlay uses `curlFull`. To pick another curl, build
+an overlay with `lib.withCurl`:
 
 ```nix
 overlays = [
-  (libcurl-hs.overlays.withCurl (p: p.curlMinimal))
+  (libcurl-hs.lib.withCurl (p: p.curlMinimal))
   hs-bindgen.overlays.default
 ];
 ```

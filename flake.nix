@@ -176,10 +176,8 @@
       bySystem = lib.genAttrs systems perSystem;
     in
     {
-      overlays = {
-        inherit withCurl;
-        default = withCurl (pkgs: pkgs.curlFull);
-      };
+      lib = { inherit withCurl; };
+      overlays.default = withCurl (pkgs: pkgs.curlFull);
     }
     // lib.genAttrs [ "packages" "checks" "formatter" "devShells" ] (
       output: lib.mapAttrs (_: outputs: outputs.${output}) bySystem
