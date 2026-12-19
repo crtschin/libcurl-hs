@@ -3,20 +3,26 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
     hs-bindgen.url = "github:well-typed/hs-bindgen";
     hs-bindgen.inputs.nixpkgs.follows = "nixpkgs";
     git-hooks.url = "github:cachix/git-hooks.nix";
     git-hooks.inputs.nixpkgs.follows = "nixpkgs";
     # Keep the rev in step with the tag in cabal.project.
-    binding-combinators.url =
-      "github:well-typed/binding-combinators/befec8a75d2d71144c45a6dd7ce8fe9b364168c7";
+    binding-combinators.url = "github:well-typed/binding-combinators/befec8a75d2d71144c45a6dd7ce8fe9b364168c7";
     binding-combinators.flake = false;
   };
 
   outputs =
-    { self, nixpkgs, flake-utils, hs-bindgen, git-hooks, binding-combinators, }:
+    {
+      self,
+      nixpkgs,
+      hs-bindgen,
+      git-hooks,
+      binding-combinators,
+    }:
     let
+      inherit (nixpkgs) lib;
+
       workspace = [
         "libcurl-bindings"
         "libcurl-hs"
@@ -25,106 +31,157 @@
         "libcurl-settings"
         "libcurl-utils"
       ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
+      minCurl = "8.18.0";
 
-      out = system:
+      withCurl =
+        pick: final: prev:
+        let
+          inherit (final) lib;
+          inherit (final.haskell.lib.compose) overrideCabal;
+
+          picked = pick final;
+          curl =
+            lib.throwIfNot (lib.versionAtLeast picked.version minCurl)
+              "libcurl-hs needs curl ${minCurl} or newer, not ${picked.version}"
+              picked;
+
+          # Left alone, the libcurl pkg-config dependency resolves to the
+          # Haskell curl package.
+          linkCurl = drv: drv.override { inherit curl; };
+
+          generated =
+            final.runCommandCC "libcurl-bindings-src"
+              {
+                nativeBuildInputs = with final; [
+                  hs-bindgen-cli
+                  hsBindgenHook
+                  pkg-config
+                ];
+                buildInputs = [ curl ];
+              }
+              ''
+                cp -r --no-preserve=mode ${./libcurl-bindings} $out
+                cd $out && rm -rf src/Generated && bash ./generate-bindings
+              '';
+
+          # A test reads the setting keys from libcurl-settings's source.
+          libcurlHsSrc = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./libcurl-hs
+              ./libcurl-settings/src/Curl/Internal/Key.hs
+            ];
+          };
+
+          sources = final.haskell.lib.packageSourceOverrides (
+            lib.genAttrs workspace (name: ./${name}) // { inherit binding-combinators; }
+          );
+
+          tweaks = _: hprev: {
+            libcurl-bindings = overrideCabal {
+              src = generated;
+              configureFlags = [ "-fregenerated" ];
+            } (linkCurl hprev.libcurl-bindings);
+            libcurl-low = linkCurl hprev.libcurl-low;
+            libcurl-hs = overrideCabal {
+              src = libcurlHsSrc;
+              postUnpack = "sourceRoot+=/libcurl-hs";
+            } hprev.libcurl-hs;
+            # The doctests need cabal's environment file, and the test suites
+            # alone install nothing.
+            libcurl-examples = overrideCabal {
+              testTargets = [ "cookbook-library" ];
+              postInstall = "mkdir -p $out";
+            } hprev.libcurl-examples;
+          };
+        in
+        {
+          haskell = prev.haskell // {
+            packageOverrides = lib.composeManyExtensions [
+              prev.haskell.packageOverrides
+              sources
+              tweaks
+            ];
+          };
+        };
+
+      perSystem =
+        system:
         let
           pkgs = import nixpkgs {
             inherit system;
-            overlays = [ self.overlays.default hs-bindgen.overlays.default ];
+            overlays = [
+              self.overlays.default
+              hs-bindgen.overlays.default
+            ];
           };
+          hp = pkgs.haskell.packages.ghc912;
 
-          haskellPackages = pkgs.haskell.packages.ghc912;
-
-          libs = with pkgs; [ pkg-config hsBindgenHook hs-bindgen-cli ];
-          # openssh: the SSH tests start an unprivileged sshd.
-          tools = with pkgs; [ just perl openssh ];
-          haskellTools = with pkgs.haskellPackages; [
-            cabal-gild
-            eventlog2html
-            fourmolu
-            ghc-prof-flamegraph
-            ghcid
-            hp2pretty
-            nixfmt
-            profiteur
-            threadscope
-            # HLS must match the project's GHC.
-            haskellPackages.haskell-language-server
-          ];
+          bindings = pkgs.runCommand "libcurl-bindings-match" { } ''
+            diff -r ${./libcurl-bindings} ${hp.libcurl-bindings.src}
+            touch $out
+          '';
 
           pre-commit = git-hooks.lib.${system}.run {
             src = ./.;
+            hooks.cabal-gild.enable = true;
             hooks.fourmolu = {
               enable = true;
-              package = pkgs.haskellPackages.fourmolu;
-              # fourmolu can't parse literate Haskell.
-              excludes = [ "^libcurl-bindings/" "\\.lhs$" ];
-            };
-            hooks.cabal-gild = {
-              enable = true;
-              package = pkgs.haskellPackages.cabal-gild;
+              excludes = [
+                "^libcurl-bindings/"
+                "\\.lhs$"
+              ];
             };
           };
-        in {
-          packages =
-            pkgs.lib.genAttrs workspace (name: haskellPackages.${name});
 
-          checks.pre-commit = pre-commit;
-
-          formatter = pkgs.lib.getBin pkgs.haskellPackages.nixfmt;
-
-          devShells.default = haskellPackages.shellFor {
-            # cabal builds binding-combinators from its repository, so this only adds
-            # its dependencies.
-            packages = p:
-              map (name: p.${name}) workspace ++ [ p.binding-combinators ];
+          tools = with pkgs; [
+            hs-bindgen-cli
+            hsBindgenHook
+            just
+            nixfmt
+            openssh
+            perl
+            pkg-config
+            hp.cabal-install
+            hp.haskell-language-server
+          ];
+          profilers = with pkgs.haskellPackages; [
+            eventlog2html
+            ghc-prof-flamegraph
+            ghcid
+            hp2pretty
+            profiteur
+            threadscope
+          ];
+        in
+        {
+          packages = lib.getAttrs workspace hp;
+          checks = { inherit bindings pre-commit; };
+          formatter = pkgs.nixfmt;
+          devShells.default = hp.shellFor {
+            # cabal builds binding-combinators from its repository, so this only
+            # adds its dependencies.
+            packages = lib.attrVals (workspace ++ [ "binding-combinators" ]);
             withHoogle = true;
-            nativeBuildInputs = libs ++ tools ++ haskellTools
-              ++ [ haskellPackages.cabal-install ]
-              ++ pre-commit.enabledPackages;
-            shellHook = pre-commit.shellHook;
+            nativeBuildInputs = tools ++ profilers ++ pre-commit.enabledPackages;
+            inherit (pre-commit) shellHook;
           };
         };
-    in flake-utils.lib.eachDefaultSystem out // {
-      overlays.default = final: prev: {
-        haskell = prev.haskell // {
-          packageOverrides =
-            final.lib.composeExtensions prev.haskell.packageOverrides
-            (hfinal: hprev:
-              let
-                # Left alone, the libcurl pkg-config dependency resolves to the
-                # Haskell curl package, and the default curl lacks WebSockets.
-                withCurlFull = name:
-                  hfinal.callCabal2nix name ./${name} {
-                    curl = final.curlFull;
-                  };
-              in final.lib.genAttrs workspace
-              (name: hfinal.callCabal2nix name ./${name} { }) // {
-                binding-combinators =
-                  hfinal.callCabal2nix "binding-combinators" binding-combinators
-                  { };
-                libcurl-bindings = withCurlFull "libcurl-bindings";
-                libcurl-low = withCurlFull "libcurl-low";
-                # A test reads the setting keys from libcurl-settings's source.
-                libcurl-hs = final.haskell.lib.compose.overrideCabal (_: {
-                  src = final.lib.fileset.toSource {
-                    root = ./.;
-                    fileset = final.lib.fileset.unions [
-                      ./libcurl-hs
-                      ./libcurl-settings/src/Curl/Internal/Key.hs
-                    ];
-                  };
-                  postUnpack = "sourceRoot+=/libcurl-hs";
-                }) (hfinal.callCabal2nix "libcurl-hs" ./libcurl-hs { });
-                # Skips the doctests, as they need cabal's environment file.
-                # With only test suites, the package installs nothing to $out.
-                libcurl-examples = final.haskell.lib.compose.overrideCabal (_: {
-                  testTargets = [ "cookbook-library" ];
-                  postInstall = "mkdir -p $out";
-                }) (hfinal.callCabal2nix "libcurl-examples" ./libcurl-examples
-                  { });
-              });
-        };
+
+      bySystem = lib.genAttrs systems perSystem;
+    in
+    {
+      overlays = {
+        inherit withCurl;
+        default = withCurl (pkgs: pkgs.curlFull);
       };
-    };
+    }
+    // lib.genAttrs [ "packages" "checks" "formatter" "devShells" ] (
+      output: lib.mapAttrs (_: outputs: outputs.${output}) bySystem
+    );
 }

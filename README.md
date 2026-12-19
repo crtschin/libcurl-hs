@@ -10,11 +10,20 @@ generated bindings up to a high-level client:
 
 ## `libcurl-bindings`
 
-The bindings come from hs-bindgen plus some custom codegen, run against the
-headers of `curl@8.19.0`. As they're generated from that version, a libcurl from
-another release may not match them exactly.
+The bindings come from hs-bindgen plus some custom codegen, run against libcurl
+headers. Run `just generate` to regenerate them. The libraries need curl 8.18.0
+or newer.
 
-Run `just generate` to regenerate them.
+When built with nix, you can vary the libcurl version that's used to generate
+the bindings. The default overlay uses `curlFull`. To pick another curl, use
+`withCurl`:
+
+```nix
+overlays = [
+  (libcurl-hs.overlays.withCurl (p: p.curlMinimal))
+  hs-bindgen.overlays.default
+];
+```
 
 ## `libcurl-hs`
 
