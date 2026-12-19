@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 module_flags=(
     # C has one global namespace. The ID keeps the C wrappers' names unique.
